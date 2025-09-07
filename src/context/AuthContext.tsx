@@ -29,8 +29,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setUser(u)
       if (u) {
         try {
-          const snap = await getDoc(doc(db, 'users', u.uid))
-          const data = snap.exists() ? (snap.data() as any) : {}
+          const ref = doc(db, 'users', u.uid)
+          const snap = await getDoc(ref)
+          if (!snap.exists()) {
+            await setDoc(ref, { email: u.email, role: 'deptUser', departmentId: null })
+          }
+          const data = snap.exists() ? (snap.data() as any) : { email: u.email, role: 'deptUser', departmentId: null }
           const role: Role | null = data.role ?? 'deptUser'
           const departmentId: string | null = data.departmentId ?? null
           setProfile({ role, departmentId })
