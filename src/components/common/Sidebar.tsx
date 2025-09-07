@@ -20,13 +20,14 @@ export default function Sidebar() {
       <nav className="menu p-4 w-full">
         <h2 className="menu-title">MediTrack</h2>
         <ul>
-          {item('/devices', 'Devices', <Package size={18} />)}
-          {item('/reports/new', 'Report issue', <ClipboardList size={18} />)}
+          {role !== 'mgmt' && item('/devices', 'Devices', <Package size={18} />)}
+          {role !== 'mgmt' && item('/reports/new', 'Report issue', <ClipboardList size={18} />)}
           {(role === 'admin' || role === 'mgmt') && item('/admin', 'Dashboard', <LayoutDashboard size={18} />)}
           {role === 'admin' && item('/admin/devices', 'Manage devices', <Wrench size={18} />)}
           {role === 'admin' && item('/admin/departments', 'Departments', <Building2 size={18} />)}
           {role === 'admin' && item('/admin/users', 'Users', <Users size={18} />)}
-          {(role === 'admin' || role === 'mgmt') && item('/admin/reports', 'Reports', <ClipboardList size={18} />)}
+          {(role === 'admin' || role === 'mgmt') && item(role === 'mgmt' ? '/management/reports' : '/admin/reports', 'Reports', <ClipboardList size={18} />)}
+          {role === 'mgmt' && item('/management/devices', 'All Devices', <Package size={18} />)}
         </ul>
         <div className="mt-auto">
           <button className="btn btn-ghost w-full gap-2" onClick={() => signOutApp()}>
