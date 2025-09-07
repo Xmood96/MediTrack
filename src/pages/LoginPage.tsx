@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuthContext } from '../context/AuthContext'
+import { Mail, Lock, Eye, EyeOff } from 'lucide-react'
 
 export default function LoginPage() {
   const { signIn, user, role } = useAuthContext()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [showPass, setShowPass] = useState(false)
   const [loading, setLoading] = useState(false)
   const [err, setErr] = useState<string | null>(null)
   const nav = useNavigate()
@@ -31,22 +33,47 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-6 bg-base-200">
-      <form onSubmit={onSubmit} className="card bg-base-100 w-full max-w-sm shadow-xl">
-        <div className="card-body">
-          <h2 className="card-title">MediTrack Login</h2>
-          {err && <div className="alert alert-error"><span>{err}</span></div>}
-          <label className="form-control">
-            <span className="label-text">Email</span>
-            <input className="input input-bordered" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
-          </label>
-          <label className="form-control">
-            <span className="label-text">Password</span>
-            <input className="input input-bordered" type="password" value={password} onChange={(e) => setPassword(e.target.value)} required />
-          </label>
-          <button className="btn btn-primary" disabled={loading} type="submit">{loading ? 'Signing in...' : 'Sign In'}</button>
+    <div className="min-h-screen flex items-center justify-center p-4 md:p-6 bg-base-200">
+      <div className="w-full max-w-4xl grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="hidden md:flex flex-col justify-center p-6 bg-base-100 rounded-box shadow">
+          <div className="flex items-center gap-3">
+            <img src="/Logo.svg" alt="MediTrack" className="h-10 w-10" />
+            <h1 className="text-2xl font-semibold">MediTrack</h1>
+          </div>
+          <p className="mt-3 text-sm opacity-80">Manage hospital devices, monitor statuses, and track reports with a secure, mobile-first interface.</p>
+          <div className="mt-6 h-2 w-32 bg-primary rounded-full" />
         </div>
-      </form>
+        <form onSubmit={onSubmit} className="card bg-base-100 shadow-xl">
+          <div className="card-body gap-4">
+            <h2 className="card-title">Sign in to your account</h2>
+            {err && <div className="alert alert-error"><span>{err}</span></div>}
+
+            <label className="form-control relative">
+              <span className="label-text">Email</span>
+              <Mail className="absolute left-3 bottom-3 text-base-content/60" size={18} />
+              <input className="input input-bordered ps-10" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
+            </label>
+
+            <label className="form-control relative">
+              <span className="label-text">Password</span>
+              <Lock className="absolute left-3 bottom-3 text-base-content/60" size={18} />
+              <input className="input input-bordered ps-10 pe-10" type={showPass ? 'text' : 'password'} value={password} onChange={(e) => setPassword(e.target.value)} required />
+              <button type="button" aria-label="toggle password" onClick={() => setShowPass((s) => !s)} className="btn btn-ghost btn-xs absolute right-2 bottom-2">
+                {showPass ? <EyeOff size={18} /> : <Eye size={18} />}
+              </button>
+            </label>
+
+            <div className="flex items-center justify-between text-sm">
+              <div className="opacity-0">.</div>
+              <a className="link link-hover">Forgot password?</a>
+            </div>
+
+            <button className={`btn btn-primary ${loading ? 'btn-disabled loading' : ''}`} disabled={loading} type="submit">
+              {loading ? 'Signing in' : 'Sign In'}
+            </button>
+          </div>
+        </form>
+      </div>
     </div>
   )
 }
