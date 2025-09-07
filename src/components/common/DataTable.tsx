@@ -3,7 +3,7 @@ type Column<T> = { key: keyof T; header: string; render?: (row: T) => React.Reac
 export default function DataTable<T extends { id: string }>({ data, columns }: { data: T[]; columns: Column<T>[] }) {
   return (
     <div className="overflow-x-auto">
-      <table className="table table-zebra">
+      <table className="table table-zebra table-sm">
         <thead>
           <tr>
             {columns.map((c) => (
@@ -13,7 +13,7 @@ export default function DataTable<T extends { id: string }>({ data, columns }: {
         </thead>
         <tbody>
           {data.map((row) => (
-            <tr key={row.id}>
+            <tr key={row.id} className="hover">
               {columns.map((c) => (
                 <td key={String(c.key)}>{c.render ? c.render(row) : String(row[c.key])}</td>
               ))}
