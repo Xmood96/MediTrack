@@ -4,9 +4,14 @@ import { auth, db } from '../api/firebase'
 import { doc, getDoc } from 'firebase/firestore'
 import type { Role } from '../Types'
 
+export interface UserProfile {
+  role: Role | null
+  departmentId: string | null
+}
+
 export interface AuthState {
   user: FBUser | null
-  role: Role | null
+  profile: UserProfile
   loading: boolean
   signIn: (email: string, password: string) => Promise<void>
   signOutApp: () => Promise<void>
@@ -16,7 +21,7 @@ const AuthContext = createContext<AuthState | undefined>(undefined)
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<FBUser | null>(null)
-  const [role, setRole] = useState<Role | null>(null)
+  const [profile, setProfile] = useState<UserProfile>({ role: null, departmentId: null })
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
@@ -25,13 +30,15 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       if (u) {
         try {
           const snap = await getDoc(doc(db, 'users', u.uid))
-          const r = (snap.exists() ? (snap.data() as any).role : null) as Role | null
-          setRole(r ?? 'deptUser')
+          const data = snap.exists() ? (snap.data() as any) : {}
+          const role: Role | null = data.role ?? 'deptUser'
+          const departmentId: string | null = data.departmentId ?? null
+          setProfile({ role, departmentId })
         } catch {
-          setRole('deptUser')
+          setProfile({ role: 'deptUser', departmentId: null })
         }
       } else {
-        setRole(null)
+        setProfile({ role: null, departmentId: null })
       }
       setLoading(false)
     })
@@ -40,7 +47,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const value = useMemo<AuthState>(() => ({
     user,
-    role,
+    profile,
     loading,
     async signIn(email: string, password: string) {
       await signInWithEmailAndPassword(auth, email, password)
@@ -48,7 +55,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     async signOutApp() {
       await signOut(auth)
     },
-  }), [user, role, loading])
+  }), [user, profile, loading])
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
 }
