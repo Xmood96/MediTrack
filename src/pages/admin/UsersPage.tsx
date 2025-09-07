@@ -1,0 +1,95 @@
+import { useEffect, useMemo, useState } from 'react'
+import Sidebar from '../../components/common/Sidebar'
+import BottomNav from '../../components/common/BottomNav'
+import DataTable from '../../components/common/DataTable'
+import Header from '../../components/common/Header'
+import { listUsers, setUserRole, createUserRecord } from '../../api/userService'
+import { listDepartments } from '../../api/departmentService'
+import type { Role, Department } from '../../Types'
+import Modal from '../../components/common/Modal'
+import { Plus, Search } from 'lucide-react'
+
+export default function UsersPage() {
+  const [items, setItems] = useState<any[]>([])
+  const [q, setQ] = useState('')
+  const [open, setOpen] = useState(false)
+  const [email, setEmail] = useState('')
+  const [role, setRole] = useState<Role>('deptUser')
+  const [departmentId, setDepartmentId] = useState('')
+  const [departments, setDepartments] = useState<Department[]>([])
+
+  async function load() { setItems(await listUsers()) }
+  useEffect(() => { load(); listDepartments().then(setDepartments) }, [])
+
+  const filtered = useMemo(() => {
+    const s = q.trim().toLowerCase()
+    if (!s) return items
+    return items.filter((u) => [u.email, u.role, u.departmentId].some((v: string) => (v || '').toLowerCase().includes(s)))
+  }, [items, q])
+
+  async function save(e: React.FormEvent) {
+    e.preventDefault()
+    await createUserRecord(email, email, role, departmentId || undefined)
+    setEmail(''); setRole('deptUser'); setDepartmentId(''); setOpen(false); load()
+  }
+
+  return (
+    <div className="flex">
+      <Sidebar />
+      <div className="flex-1 min-h-screen">
+        <Header />
+        <main className="p-4 md:p-6 space-y-4">
+          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+            <h1 className="text-xl font-semibold">Users</h1>
+            <div className="flex items-center gap-2">
+              <label className="input input-bordered flex items-center gap-2">
+                <Search size={16} />
+                <input className="grow" placeholder="Search users" value={q} onChange={(e) => setQ(e.target.value)} />
+              </label>
+              <button className="btn btn-primary gap-2" onClick={() => setOpen(true)}><Plus size={16} /> Add</button>
+            </div>
+          </div>
+          <DataTable data={filtered} columns={[
+            { key: 'email', header: 'Email' },
+            { key: 'departmentId', header: 'Department' },
+            { key: 'role', header: 'Role', render: (r) => (
+              <select className="select select-bordered select-sm" defaultValue={r.role} onChange={async (e) => { await setUserRole(r.id, e.target.value as Role); load() }}>
+                <option value="deptUser">Department User</option>
+                <option value="mgmt">Management</option>
+                <option value="admin">Admin</option>
+              </select>
+            ) },
+          ]} />
+        </main>
+      </div>
+      <BottomNav />
+
+      <Modal open={open} title="Add User" onClose={() => setOpen(false)}>
+        <form onSubmit={save} className="space-y-4">
+          <label className="form-control">
+            <span className="label-text">Email</span>
+            <input className="input input-bordered" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
+          </label>
+          <label className="form-control">
+            <span className="label-text">Role</span>
+            <select className="select select-bordered" value={role} onChange={(e) => setRole(e.target.value as Role)}>
+              <option value="deptUser">Department User</option>
+              <option value="mgmt">Management</option>
+              <option value="admin">Admin</option>
+            </select>
+          </label>
+          <label className="form-control">
+            <span className="label-text">Department</span>
+            <select className="select select-bordered" value={departmentId} onChange={(e) => setDepartmentId(e.target.value)}>
+              <option value="">None</option>
+              {departments.map((d) => (
+                <option key={d.id} value={d.id}>{d.name}</option>
+              ))}
+            </select>
+          </label>
+          <button className="btn btn-primary" type="submit">Save</button>
+        </form>
+      </Modal>
+    </div>
+  )
+}
