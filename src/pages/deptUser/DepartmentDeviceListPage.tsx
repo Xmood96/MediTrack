@@ -4,9 +4,8 @@ import DeviceList from '../../components/DeptUser/DeviceList'
 import { useAuthContext } from '../../context/AuthContext'
 
 export default function DepartmentDeviceListPage() {
-  const { user } = useAuthContext()
-  // In a real app, departmentId comes from user profile
-  const departmentId = ''
+  const { profile } = useAuthContext()
+  const departmentId = profile.departmentId || ''
   return (
     <div className="flex">
       <Sidebar />
