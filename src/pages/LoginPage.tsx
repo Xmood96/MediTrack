@@ -33,7 +33,7 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4 md:p-6 bg-base-200">
+    <div className="min-h-screen flex items-center justify-center p-4 md:p-6 bg-gradient-to-br from-sky-50 to-base-200">
       <div className="w-full max-w-4xl grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="hidden md:flex flex-col justify-center p-6 bg-base-100 rounded-box shadow">
           <div className="flex items-center gap-3">
@@ -48,23 +48,27 @@ export default function LoginPage() {
             <h2 className="card-title">Sign in to your account</h2>
             {err && <div className="alert alert-error"><span>{err}</span></div>}
 
-            <label className="form-control relative">
+            <label className="form-control">
               <span className="label-text">Email</span>
-              <Mail className="absolute left-3 bottom-3 text-base-content/60" size={18} />
-              <input className="input input-bordered ps-10" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
+              <div className="relative">
+                <span className="pointer-events-none absolute inset-y-0 left-3 flex items-center text-base-content/60"><Mail size={18} /></span>
+                <input className="input input-bordered ps-10 w-full" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
+              </div>
             </label>
 
-            <label className="form-control relative">
+            <label className="form-control">
               <span className="label-text">Password</span>
-              <Lock className="absolute left-3 bottom-3 text-base-content/60" size={18} />
-              <input className="input input-bordered ps-10 pe-10" type={showPass ? 'text' : 'password'} value={password} onChange={(e) => setPassword(e.target.value)} required />
-              <button type="button" aria-label="toggle password" onClick={() => setShowPass((s) => !s)} className="btn btn-ghost btn-xs absolute right-2 bottom-2">
-                {showPass ? <EyeOff size={18} /> : <Eye size={18} />}
-              </button>
+              <div className="relative">
+                <span className="pointer-events-none absolute inset-y-0 left-3 flex items-center text-base-content/60"><Lock size={18} /></span>
+                <input className="input input-bordered ps-10 pe-10 w-full" type={showPass ? 'text' : 'password'} value={password} onChange={(e) => setPassword(e.target.value)} required />
+                <button type="button" aria-label="toggle password" onClick={() => setShowPass((s) => !s)} className="btn btn-ghost btn-xs absolute inset-y-0 right-2 my-auto">
+                  {showPass ? <EyeOff size={18} /> : <Eye size={18} />}
+                </button>
+              </div>
             </label>
 
             <div className="flex items-center justify-between text-sm">
-              <div className="opacity-0">.</div>
+              <div />
               <a className="link link-hover">Forgot password?</a>
             </div>
 
