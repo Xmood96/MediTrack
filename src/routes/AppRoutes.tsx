@@ -5,6 +5,7 @@ import AdminDashboardPage from '../pages/admin/AdminDashboardPage'
 import ManageDevicesPage from '../pages/admin/ManageDevicesPage'
 import DepartmentDeviceListPage from '../pages/deptUser/DepartmentDeviceListPage'
 import SubmitReportPage from '../pages/deptUser/SubmitReportPage'
+import type { Role } from '../Types'
 
 export default function AppRoutes() {
   return (
@@ -12,12 +13,12 @@ export default function AppRoutes() {
       <Routes>
         <Route path="/login" element={<LoginPage />} />
 
-        <Route element={<ProtectedRoute allow={["admin"] as any} />}> 
+        <Route element={<ProtectedRoute allow={['admin'] as Role[]} />}>
           <Route path="/admin" element={<AdminDashboardPage />} />
           <Route path="/admin/devices" element={<ManageDevicesPage />} />
         </Route>
 
-        <Route element={<ProtectedRoute allow={["deptUser", "admin", "mgmt"] as any} />}> 
+        <Route element={<ProtectedRoute allow={['deptUser', 'admin', 'mgmt'] as Role[]} />}>
           <Route path="/devices" element={<DepartmentDeviceListPage />} />
           <Route path="/reports/new" element={<SubmitReportPage />} />
         </Route>
