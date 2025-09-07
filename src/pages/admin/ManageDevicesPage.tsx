@@ -43,10 +43,14 @@ export default function ManageDevicesPage() {
             </div>
           </div>
           <DataTable data={filtered} columns={[
-            { key: 'name', header: 'Name' },
-            { key: 'deviceCode', header: 'Code' },
-            { key: 'status', header: 'Status' },
-            { key: 'departmentId', header: 'Department' },
+            { key: 'deviceCode', header: 'DEVICE CODE' },
+            { key: 'name', header: 'DEVICE NAME' },
+            { key: 'vendor', header: 'MANUFACTURE' },
+            { key: 'model', header: 'MODEL' },
+            { key: 'serialNumber', header: 'SERIAL NUMBER' },
+            { key: 'departmentId', header: 'DEPARTMENT', render: (r) => deptMap[r.departmentId] || r.departmentId },
+            { key: 'ppm', header: 'PPM' },
+            { key: 'nextPpm', header: 'NEXTPPM', render: (r) => r.nextPpm ? new Date(r.nextPpm).toLocaleDateString() : '' },
             { key: 'id', header: 'Actions', render: (r) => (
               <div className="flex gap-2">
                 <button className="btn btn-ghost btn-xs" onClick={() => { setEdit(r); setOpen(true) }}><Pencil size={16} /></button>
