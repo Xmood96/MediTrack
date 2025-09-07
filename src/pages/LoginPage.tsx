@@ -14,10 +14,10 @@ export default function LoginPage() {
 
   useEffect(() => {
     if (user) {
-      if (role === 'admin') nav('/admin', { replace: true })
+      if (profile.role === 'admin') nav('/admin', { replace: true })
       else nav('/devices', { replace: true })
     }
-  }, [user, role, nav])
+  }, [user, profile.role, nav])
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault()
