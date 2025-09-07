@@ -1,37 +1,62 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import Sidebar from '../../components/common/Sidebar'
 import BottomNav from '../../components/common/BottomNav'
 import DataTable from '../../components/common/DataTable'
 import DeviceForm from '../../components/admin/DeviceForm'
-import { listDevices } from '../../api/deviceService'
+import { listDevices, removeDevice } from '../../api/deviceService'
 import type { Device } from '../../Types'
 import Modal from '../../components/common/Modal'
+import Header from '../../components/common/Header'
+import { Pencil, Trash2, Plus, Search } from 'lucide-react'
 
 export default function ManageDevicesPage() {
   const [items, setItems] = useState<Device[]>([])
   const [open, setOpen] = useState(false)
+  const [edit, setEdit] = useState<Device | null>(null)
+  const [q, setQ] = useState('')
 
   async function load() { setItems(await listDevices()) }
   useEffect(() => { load() }, [])
 
+  const filtered = useMemo(() => {
+    const s = q.trim().toLowerCase()
+    if (!s) return items
+    return items.filter((d) => [d.name, d.deviceCode, d.departmentId].some((v) => (v || '').toLowerCase().includes(s)))
+  }, [items, q])
+
   return (
     <div className="flex">
       <Sidebar />
-      <main className="flex-1 p-4 md:p-6 space-y-4">
-        <div className="flex justify-between items-center">
-          <h1 className="text-xl font-semibold">Manage Devices</h1>
-          <button className="btn btn-primary" onClick={() => setOpen(true)}>Add device</button>
-        </div>
-        <DataTable data={items} columns={[
-          { key: 'name', header: 'Name' },
-          { key: 'deviceCode', header: 'Code' },
-          { key: 'status', header: 'Status' },
-          { key: 'departmentId', header: 'Department' },
-        ]} />
-      </main>
+      <div className="flex-1 min-h-screen">
+        <Header />
+        <main className="p-4 md:p-6 space-y-4">
+          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+            <h1 className="text-xl font-semibold">Manage Devices</h1>
+            <div className="flex items-center gap-2">
+              <label className="input input-bordered flex items-center gap-2">
+                <Search size={16} />
+                <input className="grow" placeholder="Search devices" value={q} onChange={(e) => setQ(e.target.value)} />
+              </label>
+              <button className="btn btn-primary gap-2" onClick={() => { setEdit(null); setOpen(true) }}><Plus size={16} /> Add</button>
+            </div>
+          </div>
+          <DataTable data={filtered} columns={[
+            { key: 'name', header: 'Name' },
+            { key: 'deviceCode', header: 'Code' },
+            { key: 'status', header: 'Status' },
+            { key: 'departmentId', header: 'Department' },
+            { key: 'id', header: 'Actions', render: (r) => (
+              <div className="flex gap-2">
+                <button className="btn btn-ghost btn-xs" onClick={() => { setEdit(r); setOpen(true) }}><Pencil size={16} /></button>
+                <button className="btn btn-ghost btn-xs text-error" onClick={async () => { await removeDevice(r.id); load() }}><Trash2 size={16} /></button>
+              </div>
+            ) },
+          ]} />
+        </main>
+      </div>
       <BottomNav />
-      <Modal open={open} title="New Device" onClose={() => setOpen(false)}>
-        <DeviceForm onSaved={() => { setOpen(false); load() }} />
+      <Modal open={open} title={edit ? 'Edit Device' : 'New Device'} onClose={() => setOpen(false)}>
+        <DeviceForm initial={edit || undefined} onSaved={() => { setOpen(false); setEdit(null); load() }} />
       </Modal>
     </div>
   )
