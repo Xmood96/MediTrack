@@ -1,0 +1,85 @@
+import { db, storage } from './firebase'
+import {
+  collection,
+  addDoc,
+  getDocs,
+  getDoc,
+  doc,
+  updateDoc,
+  deleteDoc,
+  query,
+  where,
+  orderBy,
+  Timestamp,
+} from 'firebase/firestore'
+import { ref, uploadBytes, getDownloadURL } from 'firebase/storage'
+import type { Device } from '../Types'
+
+const col = collection(db, 'devices')
+
+export async function listDevices(params?: {
+  departmentId?: string
+  status?: Device['status']
+}): Promise<Device[]> {
+  const qs = [] as any[]
+  if (params?.departmentId) qs.push(where('departmentId', '==', params.departmentId))
+  if (params?.status) qs.push(where('status', '==', params.status))
+  const q = qs.length ? query(col, ...qs, orderBy('createdAt', 'desc')) : query(col, orderBy('createdAt', 'desc'))
+  const snap = await getDocs(q)
+  return snap.docs.map((d) => toDevice(d.id, d.data() as any))
+}
+
+export async function getDevice(id: string): Promise<Device | null> {
+  const snap = await getDoc(doc(col, id))
+  if (!snap.exists()) return null
+  return toDevice(snap.id, snap.data() as any)
+}
+
+export async function createDevice(input: Omit<Device, 'id' | 'createdAt' | 'updatedAt'> & { files?: File[] }): Promise<string> {
+  const attachments = input.files?.length ? await uploadFiles(input.files) : []
+  const now = Timestamp.now().toDate()
+  const { files, ...rest } = input
+  const refDoc = await addDoc(col, { ...rest, attachments, createdAt: now, updatedAt: now })
+  return refDoc.id
+}
+
+export async function updateDevice(id: string, patch: Partial<Device> & { newFiles?: File[] }) {
+  const additional = patch.newFiles?.length ? await uploadFiles(patch.newFiles) : []
+  const { newFiles, attachments, ...rest } = patch as any
+  await updateDoc(doc(col, id), { ...rest, attachments: additional.length ? additional : attachments, updatedAt: Timestamp.now().toDate() })
+}
+
+export async function removeDevice(id: string) {
+  await deleteDoc(doc(col, id))
+}
+
+async function uploadFiles(files: File[]) {
+  const out: { name: string; url: string }[] = []
+  for (const file of files) {
+    const r = ref(storage, `attachments/${Date.now()}-${file.name}`)
+    await uploadBytes(r, file)
+    const url = await getDownloadURL(r)
+    out.push({ name: file.name, url })
+  }
+  return out
+}
+
+function toDevice(id: string, data: any): Device {
+  return {
+    id,
+    name: data.name,
+    deviceCode: data.deviceCode,
+    departmentId: data.departmentId,
+    location: data.location,
+    vendor: data.vendor,
+    model: data.model,
+    serialNumber: data.serialNumber,
+    purchaseDate: data.purchaseDate ? new Date(data.purchaseDate) : undefined,
+    warrantyEnd: data.warrantyEnd ? new Date(data.warrantyEnd) : undefined,
+    status: data.status,
+    attachments: data.attachments,
+    createdBy: data.createdBy,
+    createdAt: data.createdAt ? new Date(data.createdAt) : new Date(),
+    updatedAt: data.updatedAt ? new Date(data.updatedAt) : new Date(),
+  }
+}
