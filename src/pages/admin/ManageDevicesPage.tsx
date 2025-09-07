@@ -4,7 +4,8 @@ import BottomNav from '../../components/common/BottomNav'
 import DataTable from '../../components/common/DataTable'
 import DeviceForm from '../../components/admin/DeviceForm'
 import { listDevices, removeDevice } from '../../api/deviceService'
-import type { Device } from '../../Types'
+import { listDepartments } from '../../api/departmentService'
+import type { Device, Department } from '../../Types'
 import Modal from '../../components/common/Modal'
 import Header from '../../components/common/Header'
 import { Pencil, Trash2, Plus, Search } from 'lucide-react'
@@ -14,14 +15,15 @@ export default function ManageDevicesPage() {
   const [open, setOpen] = useState(false)
   const [edit, setEdit] = useState<Device | null>(null)
   const [q, setQ] = useState('')
+  const [deptMap, setDeptMap] = useState<Record<string, string>>({})
 
   async function load() { setItems(await listDevices()) }
-  useEffect(() => { load() }, [])
+  useEffect(() => { load(); listDepartments().then((ds: Department[]) => setDeptMap(Object.fromEntries(ds.map(d => [d.id, d.name])))) }, [])
 
   const filtered = useMemo(() => {
     const s = q.trim().toLowerCase()
     if (!s) return items
-    return items.filter((d) => [d.name, d.deviceCode, d.departmentId].some((v) => (v || '').toLowerCase().includes(s)))
+    return items.filter((d) => [d.name, d.deviceCode, d.vendor, d.model, d.serialNumber, d.departmentId].some((v) => (v || '').toLowerCase().includes(s)))
   }, [items, q])
 
   return (
