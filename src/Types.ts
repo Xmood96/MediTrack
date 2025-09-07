@@ -11,6 +11,8 @@ export interface Device {
   vendor?: string;
   model?: string;
   serialNumber?: string;
+  ppm?: number;
+  nextPpm?: Date;
   purchaseDate?: Date;
   warrantyEnd?: Date;
   status: 'active' | 'out_of_service' | 'retired';
@@ -43,5 +45,3 @@ export interface User {
   createdAt: Date;
   updatedAt: Date;
 }
-
-
