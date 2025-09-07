@@ -43,15 +43,27 @@ export default function DeviceForm({
     <form onSubmit={submit} className="space-y-4">
       <div className="grid gap-4 grid-cols-1 md:grid-cols-2">
         <label className="form-control">
-          <span className="label-text">Name</span>
+          <span className="label-text">DEVICE CODE</span>
+          <input className="input input-bordered" value={form.deviceCode || ''} onChange={(e) => setForm({ ...form, deviceCode: e.target.value })} required />
+        </label>
+        <label className="form-control">
+          <span className="label-text">DEVICE NAME</span>
           <input className="input input-bordered" value={form.name || ''} onChange={(e) => setForm({ ...form, name: e.target.value })} required />
         </label>
         <label className="form-control">
-          <span className="label-text">Device Code</span>
-          <input className="input input-bordered" value={form.deviceCode || ''} onChange={(e) => setForm({ ...form, deviceCode: e.target.value })} />
+          <span className="label-text">MANUFACTURE</span>
+          <input className="input input-bordered" value={form.vendor || ''} onChange={(e) => setForm({ ...form, vendor: e.target.value })} />
         </label>
         <label className="form-control">
-          <span className="label-text">Department</span>
+          <span className="label-text">MODEL</span>
+          <input className="input input-bordered" value={form.model || ''} onChange={(e) => setForm({ ...form, model: e.target.value })} />
+        </label>
+        <label className="form-control">
+          <span className="label-text">SERIAL NUMBER</span>
+          <input className="input input-bordered" value={form.serialNumber || ''} onChange={(e) => setForm({ ...form, serialNumber: e.target.value })} />
+        </label>
+        <label className="form-control">
+          <span className="label-text">DEPARTMENT</span>
           <select className="select select-bordered" value={form.departmentId || ''} onChange={(e) => setForm({ ...form, departmentId: e.target.value })} required>
             <option value="" disabled>Select department</option>
             {depts.map((d) => (
@@ -60,16 +72,12 @@ export default function DeviceForm({
           </select>
         </label>
         <label className="form-control">
-          <span className="label-text">Status</span>
-          <select className="select select-bordered" value={form.status || 'active'} onChange={(e) => setForm({ ...form, status: e.target.value as Device['status'] })}>
-            <option value="active">Active</option>
-            <option value="out_of_service">Out of service</option>
-            <option value="retired">Retired</option>
-          </select>
+          <span className="label-text">PPM</span>
+          <input type="number" min={0} className="input input-bordered" value={form.ppm ?? ''} onChange={(e) => setForm({ ...form, ppm: e.target.value === '' ? undefined : Number(e.target.value) })} />
         </label>
         <label className="form-control">
-          <span className="label-text">Warranty End</span>
-          <input type="date" className="input input-bordered" value={form.warrantyEnd ? new Date(form.warrantyEnd).toISOString().substring(0,10) : ''} onChange={(e) => setForm({ ...form, warrantyEnd: new Date(e.target.value) })} />
+          <span className="label-text">NEXTPPM</span>
+          <input type="date" className="input input-bordered" value={form.nextPpm ? new Date(form.nextPpm).toISOString().substring(0,10) : ''} onChange={(e) => setForm({ ...form, nextPpm: new Date(e.target.value) })} />
         </label>
       </div>
       <label className="form-control">
