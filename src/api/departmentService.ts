@@ -1,0 +1,23 @@
+import { db } from './firebase'
+import { collection, getDocs, addDoc, updateDoc, deleteDoc, doc, query, orderBy } from 'firebase/firestore'
+import type { Department } from '../Types'
+
+const col = collection(db, 'departments')
+
+export async function listDepartments(): Promise<Department[]> {
+  const snap = await getDocs(query(col, orderBy('name')))
+  return snap.docs.map((d) => ({ id: d.id, ...(d.data() as any) }))
+}
+
+export async function createDepartment(input: Omit<Department, 'id'>) {
+  const refDoc = await addDoc(col, input)
+  return refDoc.id
+}
+
+export async function updateDepartment(id: string, patch: Partial<Department>) {
+  await updateDoc(doc(col, id), patch)
+}
+
+export async function removeDepartment(id: string) {
+  await deleteDoc(doc(col, id))
+}
