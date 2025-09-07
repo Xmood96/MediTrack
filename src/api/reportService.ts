@@ -1,0 +1,47 @@
+import { db } from './firebase'
+import { collection, addDoc, getDocs, getDoc, doc, updateDoc, deleteDoc, query, where, orderBy, Timestamp } from 'firebase/firestore'
+
+export interface ReportInput {
+  deviceId: string
+  departmentId: string
+  raisedBy: string
+  priority: 'low' | 'medium' | 'high'
+  subject: string
+  description?: string
+}
+
+const col = collection(db, 'reports')
+
+export async function listReports(departmentId?: string) {
+  const q = departmentId
+    ? query(col, where('departmentId', '==', departmentId), orderBy('createdAt', 'desc'))
+    : query(col, orderBy('createdAt', 'desc'))
+  const snap = await getDocs(q)
+  return snap.docs.map((d) => ({ id: d.id, ...(d.data() as any) }))
+}
+
+export async function getReport(id: string) {
+  const snap = await getDoc(doc(col, id))
+  if (!snap.exists()) return null
+  return { id: snap.id, ...(snap.data() as any) }
+}
+
+export async function createReport(input: ReportInput) {
+  const now = Timestamp.now().toDate()
+  const refDoc = await addDoc(col, {
+    ...input,
+    status: 'open',
+    timeline: [{ by: input.raisedBy, at: now, note: 'Report created', statusChange: 'open' }],
+    createdAt: now,
+    updatedAt: now,
+  })
+  return refDoc.id
+}
+
+export async function updateReport(id: string, patch: any) {
+  await updateDoc(doc(col, id), { ...patch, updatedAt: Timestamp.now().toDate() })
+}
+
+export async function removeReport(id: string) {
+  await deleteDoc(doc(col, id))
+}
