@@ -26,6 +26,7 @@ export default function Sidebar() {
           {role === 'admin' && item('/admin/devices', 'Manage devices', <Wrench size={18} />)}
           {role === 'admin' && item('/admin/departments', 'Departments', <Building2 size={18} />)}
           {role === 'admin' && item('/admin/users', 'Users', <Users size={18} />)}
+          {(role === 'admin' || role === 'mgmt') && item('/admin/reports', 'Reports', <ClipboardList size={18} />)}
         </ul>
         <div className="mt-auto">
           <button className="btn btn-ghost w-full gap-2" onClick={() => signOutApp()}>
