@@ -3,8 +3,13 @@ import LoginPage from '../pages/LoginPage'
 import ProtectedRoute from './ProtectedRoute'
 import AdminDashboardPage from '../pages/admin/AdminDashboardPage'
 import ManageDevicesPage from '../pages/admin/ManageDevicesPage'
+import DepartmentsPage from '../pages/admin/DepartmentsPage'
+import UsersPage from '../pages/admin/UsersPage'
+import ReportsPage from '../pages/admin/ReportsPage'
 import DepartmentDeviceListPage from '../pages/deptUser/DepartmentDeviceListPage'
 import SubmitReportPage from '../pages/deptUser/SubmitReportPage'
+import ManagementDevicesPage from '../pages/management/ManagementDevicesPage'
+import ManagementReportsPage from '../pages/management/ManagementReportsPage'
 import type { Role } from '../Types'
 
 export default function AppRoutes() {
