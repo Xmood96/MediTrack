@@ -4,7 +4,7 @@ import { useAuthContext } from '../context/AuthContext'
 import { Mail, Lock, Eye, EyeOff } from 'lucide-react'
 
 export default function LoginPage() {
-  const { signIn, user, role } = useAuthContext()
+  const { signIn, user, profile } = useAuthContext()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [showPass, setShowPass] = useState(false)
