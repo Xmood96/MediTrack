@@ -4,9 +4,8 @@ import ReportForm from '../../components/DeptUser/ReportForm'
 import { useAuthContext } from '../../context/AuthContext'
 
 export default function SubmitReportPage() {
-  const { user } = useAuthContext()
-  // In a real app, departmentId comes from user profile
-  const departmentId = ''
+  const { user, profile } = useAuthContext()
+  const departmentId = profile.departmentId || ''
   return (
     <div className="flex">
       <Sidebar />
