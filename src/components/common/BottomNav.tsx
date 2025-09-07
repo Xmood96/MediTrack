@@ -21,6 +21,12 @@ export default function BottomNav() {
           <Link to="/admin/users" className={active('/admin/users')}><Users size={18} /><span className="btm-nav-label">Users</span></Link>
         </>
       )}
+      {role === 'mgmt' && (
+        <>
+          <Link to="/management/devices" className={active('/management/devices')}><Package size={18} /><span className="btm-nav-label">Devices</span></Link>
+          <Link to="/management/reports" className={active('/management/reports')}><ClipboardList size={18} /><span className="btm-nav-label">Reports</span></Link>
+        </>
+      )}
     </div>
   )
 }
