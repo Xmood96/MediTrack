@@ -1,12 +1,21 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { useAuthContext } from '../context/AuthContext'
 
 export default function LoginPage() {
-  const { signIn } = useAuthContext()
+  const { signIn, user, role } = useAuthContext()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [loading, setLoading] = useState(false)
   const [err, setErr] = useState<string | null>(null)
+  const nav = useNavigate()
+
+  useEffect(() => {
+    if (user) {
+      if (role === 'admin') nav('/admin', { replace: true })
+      else nav('/devices', { replace: true })
+    }
+  }, [user, role, nav])
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault()
