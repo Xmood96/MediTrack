@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react'
 import { onAuthStateChanged, signInWithEmailAndPassword, signOut, type User as FBUser } from 'firebase/auth'
 import { auth, db } from '../api/firebase'
-import { doc, getDoc, setDoc } from 'firebase/firestore'
+import { doc, getDoc, setDoc, collection, getDocs, query, where, limit } from 'firebase/firestore'
 import type { Role } from '../Types'
 
 export interface UserProfile {
@@ -34,7 +34,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           if (!snap.exists()) {
             await setDoc(ref, { email: u.email, role: 'deptUser', departmentId: null })
           }
-          const data = snap.exists() ? (snap.data() as any) : { email: u.email, role: 'deptUser', departmentId: null }
+          const admins = await getDocs(query(collection(db, 'users'), where('role', '==', 'admin'), limit(1)))
+          if (admins.empty) {
+            await setDoc(ref, { role: 'admin' }, { merge: true })
+          }
+          const latest = await getDoc(ref)
+          const data = latest.exists() ? (latest.data() as any) : { email: u.email, role: 'deptUser', departmentId: null }
           const role: Role | null = data.role ?? 'deptUser'
           const departmentId: string | null = data.departmentId ?? null
           setProfile({ role, departmentId })
