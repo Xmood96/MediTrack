@@ -74,6 +74,8 @@ function toDevice(id: string, data: any): Device {
     vendor: data.vendor,
     model: data.model,
     serialNumber: data.serialNumber,
+    ppm: typeof data.ppm === 'number' ? data.ppm : data.ppm ? Number(data.ppm) : undefined,
+    nextPpm: data.nextPpm ? new Date(data.nextPpm) : undefined,
     purchaseDate: data.purchaseDate ? new Date(data.purchaseDate) : undefined,
     warrantyEnd: data.warrantyEnd ? new Date(data.warrantyEnd) : undefined,
     status: data.status,
