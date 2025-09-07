@@ -1,9 +1,10 @@
 import { Link, useLocation } from 'react-router-dom'
 import { useAuthContext } from '../../context/AuthContext'
-import { LayoutDashboard, Wrench, ClipboardList, Package } from 'lucide-react'
+import { LayoutDashboard, Wrench, ClipboardList, Package, Users, Building2 } from 'lucide-react'
 
 export default function BottomNav() {
-  const { role } = useAuthContext()
+  const { profile } = useAuthContext()
+  const role = profile.role
   const { pathname } = useLocation()
   const active = (p: string) => (pathname === p ? 'active' : '')
   return (
@@ -14,7 +15,11 @@ export default function BottomNav() {
         <Link to="/admin" className={active('/admin')}><LayoutDashboard size={18} /><span className="btm-nav-label">Dashboard</span></Link>
       )}
       {role === 'admin' && (
-        <Link to="/admin/devices" className={active('/admin/devices')}><Wrench size={18} /><span className="btm-nav-label">Manage</span></Link>
+        <>
+          <Link to="/admin/devices" className={active('/admin/devices')}><Wrench size={18} /><span className="btm-nav-label">Manage</span></Link>
+          <Link to="/admin/departments" className={active('/admin/departments')}><Building2 size={18} /><span className="btm-nav-label">Depts</span></Link>
+          <Link to="/admin/users" className={active('/admin/users')}><Users size={18} /><span className="btm-nav-label">Users</span></Link>
+        </>
       )}
     </div>
   )
