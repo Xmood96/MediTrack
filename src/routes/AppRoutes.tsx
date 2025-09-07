@@ -21,11 +21,16 @@ export default function AppRoutes() {
         <Route element={<ProtectedRoute allow={['admin'] as Role[]} />}>
           <Route path="/admin" element={<AdminDashboardPage />} />
           <Route path="/admin/devices" element={<ManageDevicesPage />} />
+          <Route path="/admin/departments" element={<DepartmentsPage />} />
+          <Route path="/admin/users" element={<UsersPage />} />
+          <Route path="/admin/reports" element={<ReportsPage />} />
         </Route>
 
         <Route element={<ProtectedRoute allow={['deptUser', 'admin', 'mgmt'] as Role[]} />}>
           <Route path="/devices" element={<DepartmentDeviceListPage />} />
           <Route path="/reports/new" element={<SubmitReportPage />} />
+          <Route path="/management/devices" element={<ManagementDevicesPage />} />
+          <Route path="/management/reports" element={<ManagementReportsPage />} />
         </Route>
 
         <Route path="/" element={<Navigate to="/devices" replace />} />
