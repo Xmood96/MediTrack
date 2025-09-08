@@ -1,39 +1,227 @@
 import { useEffect, useMemo, useState } from 'react'
-import { watchReports } from '../../api/reportService'
+import { watchReports, updateReport } from '../../api/reportService'
 import DataTable from '../common/DataTable'
 import { Search } from 'lucide-react'
+import Modal from '../common/Modal'
+import { listDepartments } from '../../api/departmentService'
+import { listUsers } from '../../api/userService'
+import { listSpareParts, updateSparePart } from '../../api/sparePartService'
+import { getDevice } from '../../api/deviceService'
+import { useAuthContext } from '../../context/AuthContext'
 
 export default function Reports() {
+  const { user } = useAuthContext()
   const [rows, setRows] = useState<any[]>([])
   const [q, setQ] = useState('')
+  const [statusFilter, setStatusFilter] = useState<string>('')
+  const [deptMap, setDeptMap] = useState<Record<string, any>>({})
+  const [techUsers, setTechUsers] = useState<any[]>([])
+  const [spareParts, setSpareParts] = useState<any[]>([])
+
+  const [page, setPage] = useState(0)
+  const pageSize = 10
+
+  const [selected, setSelected] = useState<any | null>(null)
+  const [open, setOpen] = useState(false)
+  const [assignedTo, setAssignedTo] = useState<string | ''>('')
+  const [newStatus, setNewStatus] = useState<string>('')
+  const [note, setNote] = useState<string>('')
+  const [deviceName, setDeviceName] = useState<string>('')
+  const [spareSelection, setSpareSelection] = useState<{ id: string; name: string; qty: number }[]>([])
+  const [spareQuery, setSpareQuery] = useState<string>('')
+
   useEffect(() => {
     const unsub = watchReports(undefined, setRows)
     return () => unsub()
   }, [])
 
+  useEffect(() => {
+    listDepartments().then((ds) => {
+      const m: Record<string, any> = {}
+      ds.forEach((d: any) => { m[d.id] = d })
+      setDeptMap(m)
+    }).catch(() => {})
+    listUsers().then((us) => setTechUsers(us.filter((u: any) => u.role === 'tech' && u.active !== false))).catch(() => {})
+    listSpareParts().then((s) => setSpareParts(s)).catch(() => {})
+  }, [])
+
   const filtered = useMemo(() => {
     const s = q.trim().toLowerCase()
-    if (!s) return rows
-    return rows.filter((r) => [r.subject, r.priority, r.status, r.departmentId].some((v: string) => (v || '').toLowerCase().includes(s)))
-  }, [rows, q])
+    return rows.filter((r) => {
+      if (statusFilter && r.status !== statusFilter) return false
+      if (!s) return true
+      return [r.subject, r.priority, r.status, (deptMap[r.departmentId]?.code || deptMap[r.departmentId]?.name || r.departmentId || '')].some((v: string) => (v || '').toLowerCase().includes(s))
+    })
+  }, [rows, q, statusFilter, deptMap])
+
+  const pageCount = Math.max(1, Math.ceil(filtered.length / pageSize))
+  useEffect(() => { if (page >= pageCount) setPage(0) }, [pageCount])
+  const pageRows = filtered.slice(page * pageSize, page * pageSize + pageSize)
+
+  const priorityColor = (p: string) => {
+    if (p === 'high') return 'bg-red-100 text-red-700'
+    if (p === 'medium') return 'bg-yellow-100 text-yellow-700'
+    return 'bg-green-100 text-green-700'
+  }
+  const statusColor = (s: string) => {
+    if (s === 'open') return 'bg-blue-100 text-blue-700'
+    if (s === 'in_progress') return 'bg-orange-100 text-orange-700'
+    if (s === 'resolved') return 'bg-green-100 text-green-700'
+    return 'bg-gray-100 text-gray-700'
+  }
+
+  const openReport = async (r: any) => {
+    setSelected(r)
+    setAssignedTo(r.assignedTo || '')
+    setNewStatus(r.status || '')
+    setNote('')
+    setSpareSelection([])
+    setOpen(true)
+    if (r.deviceId) {
+      try {
+        const d = await getDevice(r.deviceId)
+        setDeviceName(d?.name || '')
+      } catch { setDeviceName('') }
+    } else setDeviceName('')
+  }
+
+  const addSpare = (p: any) => {
+    if (!p) return
+    const exists = spareSelection.find((s) => s.id === p.id)
+    if (exists) return
+    setSpareSelection((s) => [...s, { id: p.id, name: p.name, qty: 1 }])
+  }
+  const updateSpareQty = (id: string, qty: number) => {
+    setSpareSelection((s) => s.map((x) => x.id === id ? { ...x, qty: Math.max(0, qty) } : x))
+  }
+  const removeSpare = (id: string) => setSpareSelection((s) => s.filter((x) => x.id !== id))
+
+  const save = async () => {
+    if (!selected) return
+    try {
+      const by = user?.email || 'system'
+      const timeline = Array.isArray(selected.timeline) ? [...selected.timeline] : []
+      if (note) timeline.push({ by, at: new Date(), note, statusChange: newStatus })
+      const patch: any = { updatedAt: new Date(), status: newStatus }
+      if (assignedTo) patch.assignedTo = assignedTo
+      patch.timeline = timeline
+      await updateReport(selected.id, patch)
+      // if closed, deduct spare parts
+      if (newStatus === 'closed' && spareSelection.length) {
+        // refresh spare parts list to get latest quantities
+        const latestParts = await listSpareParts()
+        for (const sp of spareSelection) {
+          const p = latestParts.find((x: any) => x.id === sp.id)
+          if (!p) continue
+          const newQty = Math.max(0, (Number(p.quantity) || 0) - Number(sp.qty || 0))
+          await updateSparePart(sp.id, { quantity: newQty })
+        }
+      }
+      setOpen(false)
+    } catch (err) {
+      console.error('Failed to update report', err)
+      alert('Failed to update report')
+    }
+  }
 
   return (
     <div className="card bg-base-100 shadow">
       <div className="card-body">
         <div className="flex items-center justify-between">
           <h3 className="card-title">Reports</h3>
-          <label className="input input-bordered flex items-center gap-2 max-w-xs">
-            <Search size={16} />
-            <input className="grow" placeholder="Search reports" value={q} onChange={(e) => setQ(e.target.value)} />
-          </label>
+          <div className="flex items-center gap-3">
+            <label className="input input-bordered flex items-center gap-2 max-w-xs">
+              <Search size={16} />
+              <input className="grow" placeholder="Search reports" value={q} onChange={(e) => setQ(e.target.value)} />
+            </label>
+            <select className="select select-bordered" value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}>
+              <option value="">All statuses</option>
+              <option value="open">Open</option>
+              <option value="in_progress">In progress</option>
+              <option value="resolved">Resolved</option>
+              <option value="closed">Closed</option>
+            </select>
+          </div>
         </div>
-        <DataTable data={filtered} columns={[
-          { key: 'subject', header: 'Subject' },
-          { key: 'priority', header: 'Priority' },
-          { key: 'status', header: 'Status' },
-          { key: 'departmentId', header: 'Department' },
+
+        <DataTable data={pageRows} columns={[
+          { key: 'subject', header: 'Subject', render: (r) => <div className="font-medium">{r.subject}</div> },
+          { key: 'priority', header: 'Priority', render: (r) => <span className={`px-2 py-1 rounded text-xs font-semibold ${priorityColor(r.priority)}`}>{r.priority}</span> },
+          { key: 'status', header: 'Status', render: (r) => <span className={`px-2 py-1 rounded text-xs font-semibold ${statusColor(r.status)}`}>{r.status.replace('_', ' ')}</span> },
+          { key: 'departmentId', header: 'Department', render: (r) => (deptMap[r.departmentId]?.code || deptMap[r.departmentId]?.name || r.departmentId) },
+          { key: 'createdAt', header: 'Created', render: (r) => (r.createdAt ? new Date(r.createdAt).toLocaleString() : '') },
+          { key: 'id', header: 'Action', render: (r) => <button className="btn btn-sm btn-ghost" onClick={() => openReport(r)}>Open</button> },
         ]} />
+
+        <div className="flex items-center justify-between mt-2">
+          <div className="text-sm">Page {page + 1} of {pageCount}</div>
+          <div className="btn-group">
+            <button className="btn btn-sm" onClick={() => setPage((p) => Math.max(0, p - 1))} disabled={page === 0}>Prev</button>
+            <button className="btn btn-sm" onClick={() => setPage((p) => Math.min(pageCount - 1, p + 1))} disabled={page >= pageCount - 1}>Next</button>
+          </div>
+        </div>
       </div>
+
+      <Modal open={open} title={selected ? `Report: ${selected.subject}` : 'Report'} onClose={() => setOpen(false)}>
+        {selected && (
+          <div className="space-y-3">
+            <div className="text-sm">Device: <span className="font-semibold">{deviceName || selected.deviceId || '-'}</span></div>
+            <div className="text-sm">Department: <span className="font-semibold">{deptMap[selected.departmentId]?.code || deptMap[selected.departmentId]?.name || selected.departmentId}</span></div>
+            <div className="text-sm">Priority: <span className={`px-2 py-1 rounded text-xs font-semibold ${priorityColor(selected.priority)}`}>{selected.priority}</span></div>
+            <div className="text-sm">Status: <span className={`px-2 py-1 rounded text-xs font-semibold ${statusColor(selected.status)}`}>{selected.status}</span></div>
+            <div className="pt-2">
+              <label className="label"><span className="label-text">Assign to (tech)</span></label>
+              <select className="select select-bordered w-full" value={assignedTo} onChange={(e) => setAssignedTo(e.target.value)}>
+                <option value="">Manager handle</option>
+                {techUsers.map((t) => <option key={t.id} value={t.id}>{t.name || t.email}</option>)}
+              </select>
+            </div>
+
+            <div>
+              <label className="label"><span className="label-text">Add spare parts</span></label>
+              <input placeholder="Search spare parts by name" className="input input-bordered w-full mb-2" value={spareQuery} onChange={(e) => setSpareQuery(e.target.value)} />
+              <div className="max-h-40 overflow-auto border rounded p-2">
+                {spareParts.filter((p) => p.name.toLowerCase().includes(spareQuery.trim().toLowerCase())).map((p) => (
+                  <div key={p.id} className="flex items-center justify-between py-1">
+                    <div className="text-sm">{p.name} <span className="opacity-60 text-xs">({p.quantity})</span></div>
+                    <button className="btn btn-xs btn-outline" onClick={() => addSpare(p)}>Add</button>
+                  </div>
+                ))}
+                {!spareParts.length && <div className="text-sm opacity-70">No spare parts</div>}
+              </div>
+              <div className="mt-2 space-y-2">
+                {spareSelection.map((s) => (
+                  <div key={s.id} className="flex items-center gap-2">
+                    <div className="grow">{s.name}</div>
+                    <input type="number" min={0} className="input input-sm w-20" value={String(s.qty)} onChange={(e) => updateSpareQty(s.id, Number(e.target.value))} />
+                    <button className="btn btn-xs btn-error" onClick={() => removeSpare(s.id)}>Remove</button>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <label className="label"><span className="label-text">Status</span></label>
+              <select className="select select-bordered w-full" value={newStatus} onChange={(e) => setNewStatus(e.target.value)}>
+                <option value="open">Open</option>
+                <option value="in_progress">In progress</option>
+                <option value="resolved">Resolved</option>
+                <option value="closed">Closed</option>
+              </select>
+            </div>
+
+            <div>
+              <label className="label"><span className="label-text">Note</span></label>
+              <textarea className="textarea textarea-bordered w-full" value={note} onChange={(e) => setNote(e.target.value)} />
+            </div>
+
+            <div className="flex items-center justify-end gap-2">
+              <button className="btn" onClick={() => setOpen(false)}>Cancel</button>
+              <button className="btn btn-primary" onClick={save}>Save</button>
+            </div>
+          </div>
+        )}
+      </Modal>
     </div>
   )
 }
