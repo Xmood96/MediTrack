@@ -1,39 +1,40 @@
 import { useEffect, useMemo, useState } from 'react'
-import { listDevices } from '../../api/deviceService'
-import { listReports } from '../../api/reportService'
+import { watchDevices } from '../../api/deviceService'
+import { watchReports } from '../../api/reportService'
 import { Wrench, Package, Activity, ShieldAlert, Plus, Users, ClipboardList, Building2 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
 export default function Dashboard() {
-  const [loading, setLoading] = useState(true)
-  const [stats, setStats] = useState({ devices: 0, active: 0, out: 0, retired: 0 })
-  const [deptCounts, setDeptCounts] = useState<{ dept: string; count: number }[]>([])
-  const [alerts, setAlerts] = useState<{ id: string; name: string; warrantyEnd?: Date }[]>([])
-  const [recent, setRecent] = useState<any[]>([])
+  const [devices, setDevices] = useState<any[]>([])
+  const [reports, setReports] = useState<any[]>([])
 
   useEffect(() => {
-    async function load() {
-      setLoading(true)
-      const ds = await listDevices()
-      const rs = await listReports()
-      setStats({
-        devices: ds.length,
-        active: ds.filter((d) => d.status === 'active').length,
-        out: ds.filter((d) => d.status === 'out_of_service').length,
-        retired: ds.filter((d) => d.status === 'retired').length,
-      })
-      const map = new Map<string, number>()
-      rs.forEach((r: any) => map.set(r.departmentId, (map.get(r.departmentId) || 0) + 1))
-      setDeptCounts(Array.from(map.entries()).map(([dept, count]) => ({ dept, count })))
-      const now = new Date(); const soon = new Date(now.getTime() + 3 * 86400000)
-      setAlerts(ds.filter((d) => d.warrantyEnd && d.warrantyEnd <= soon).map((d) => ({ id: d.id, name: d.name, warrantyEnd: d.warrantyEnd })))
-      setRecent(rs.slice(0, 5))
-      setLoading(false)
-    }
-    load()
+    const unsubDevices = watchDevices(undefined, setDevices)
+    const unsubReports = watchReports(undefined, setReports)
+    return () => { unsubDevices(); unsubReports() }
   }, [])
 
+  const stats = useMemo(() => ({
+    devices: devices.length,
+    active: devices.filter((d) => d.status === 'active').length,
+    out: devices.filter((d) => d.status === 'out_of_service').length,
+    retired: devices.filter((d) => d.status === 'retired').length,
+  }), [devices])
+
+  const deptCounts = useMemo(() => {
+    const map = new Map<string, number>()
+    reports.forEach((r: any) => map.set(r.departmentId, (map.get(r.departmentId) || 0) + 1))
+    return Array.from(map.entries()).map(([dept, count]) => ({ dept, count }))
+  }, [reports])
+
   const max = useMemo(() => Math.max(1, ...deptCounts.map((d) => d.count)), [deptCounts])
+
+  const alerts = useMemo(() => {
+    const now = new Date(); const soon = new Date(now.getTime() + 3 * 86400000)
+    return devices.filter((d) => d.warrantyEnd && d.warrantyEnd <= soon).slice(0, 10)
+  }, [devices])
+
+  const recent = useMemo(() => reports.slice(0, 5), [reports])
 
   return (
     <div className="space-y-6">
@@ -87,7 +88,7 @@ export default function Dashboard() {
               {alerts.map((a) => (
                 <li key={a.id} className="flex items-center justify-between text-sm">
                   <span className="truncate">{a.name}</span>
-                  <span className="badge badge-warning">{a.warrantyEnd?.toLocaleDateString()}</span>
+                  <span className="badge badge-warning">{new Date(a.warrantyEnd).toLocaleDateString()}</span>
                 </li>
               ))}
               {!alerts.length && <div className="text-sm opacity-70">No imminent expiries</div>}
@@ -104,7 +105,7 @@ export default function Dashboard() {
                 <tbody>
                   {recent.map((r) => (
                     <tr key={r.id} className="hover">
-                      <td>{r.subject}</td><td>{r.priority}</td><td>{r.status}</td><td>{r.departmentId}</td>
+                      <td>{r.subject}</td><td>{r.priority}</}</td><td>{r.status}</td><td>{r.departmentId}</td>
                     </tr>
                   ))}
                   {!recent.length && <tr><td colSpan={4} className="text-sm opacity-70">No reports</td></tr>}
@@ -114,8 +115,6 @@ export default function Dashboard() {
           </div>
         </div>
       </div>
-
-      {loading && <div className="skeleton h-24 w-full" />}
     </div>
   )
 }
