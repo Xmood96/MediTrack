@@ -11,7 +11,6 @@ export default function DeviceForm({
   onSaved: () => void
 }) {
   const [form, setForm] = useState<Partial<Device>>({ status: 'active' })
-  const [files, setFiles] = useState<File[]>([])
   const [depts, setDepts] = useState<Department[]>([])
   const [saving, setSaving] = useState(false)
 
@@ -29,9 +28,9 @@ export default function DeviceForm({
     setSaving(true)
     try {
       if (initial?.id) {
-        await updateDevice(initial.id, { ...(form as Device), newFiles: files })
+        await updateDevice(initial.id, { ...(form as Device) })
       } else {
-        await createDevice({ ...(form as Device), files } as any)
+        await createDevice({ ...(form as Device) } as any)
       }
       onSaved()
     } finally {
@@ -73,17 +72,13 @@ export default function DeviceForm({
         </label>
         <label className="form-control">
           <span className="label-text">PPM</span>
-          <input type="number" min={0} className="input input-bordered" value={form.ppm ?? ''} onChange={(e) => setForm({ ...form, ppm: e.target.value === '' ? undefined : Number(e.target.value) })} />
+          <input type="date" className="input input-bordered" value={form.ppm ? new Date(form.ppm).toISOString().substring(0,10) : ''} onChange={(e) => setForm({ ...form, ppm: e.target.value ? new Date(e.target.value) : undefined })} />
         </label>
         <label className="form-control">
           <span className="label-text">NEXTPPM</span>
           <input type="date" className="input input-bordered" value={form.nextPpm ? new Date(form.nextPpm).toISOString().substring(0,10) : ''} onChange={(e) => setForm({ ...form, nextPpm: new Date(e.target.value) })} />
         </label>
       </div>
-      <label className="form-control">
-        <span className="label-text">Attachments</span>
-        <input type="file" multiple className="file-input file-input-bordered" onChange={(e) => setFiles(Array.from(e.target.files || []))} />
-      </label>
       <button className="btn btn-primary" disabled={saving} type="submit">{saving ? 'Saving...' : 'Save'}</button>
     </form>
   )
