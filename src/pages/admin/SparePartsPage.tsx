@@ -7,7 +7,12 @@ import Modal from '../../components/common/Modal'
 import { listSpareParts, watchSpareParts, createSparePart, updateSparePart, removeSparePart } from '../../api/sparePartService'
 import { Plus, Search } from 'lucide-react'
 
+import { useAuthContext } from '../../context/AuthContext'
+
 export default function SparePartsPage() {
+  const { profile } = useAuthContext()
+  const isMgmt = profile.role === 'mgmt'
+
   const [items, setItems] = useState<any[]>([])
   const [q, setQ] = useState('')
   const [open, setOpen] = useState(false)
