@@ -13,6 +13,7 @@ export default function DeviceList({ departmentId }: { departmentId?: string }) 
   const [status, setStatus] = useState<Device['status'] | ''>('')
   const [q, setQ] = useState('')
   const [hiddenDeptIds, setHiddenDeptIds] = useState<Set<string>>(new Set())
+  const [deptMap, setDeptMap] = useState<Record<string, Department>>({})
 
   useEffect(() => {
     const unsub = watchDevices({ departmentId, status: status || undefined }, setData)
