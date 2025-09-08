@@ -1,16 +1,20 @@
 import { useAuthContext } from '../../context/AuthContext'
 import { LogOut, UserCircle, Moon, Sun, ClipboardList, Wrench } from 'lucide-react'
 import { useEffect, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { watchReports } from '../../api/reportService'
-import { watchDevices } from '../../api/deviceService'
+import { watchDevices, getDevice } from '../../api/deviceService'
 import { listDepartments } from '../../api/departmentService'
 
 export default function Header() {
+  const navigate = useNavigate()
   const { user, signOutApp, profile } = useAuthContext()
   const [theme, setTheme] = useState<string>(() => localStorage.getItem('theme') || 'meditrack')
   const [reportItems, setReportItems] = useState<any[]>([])
   const [ppmItems, setPpmItems] = useState<any[]>([])
   const [deptName, setDeptName] = useState<string>('')
+  const [deptMap, setDeptMap] = useState<Record<string,string>>({})
+  const [deviceNames, setDeviceNames] = useState<Record<string,string>>({})
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme)
@@ -38,12 +42,30 @@ export default function Header() {
       const unsubR = watchReports(undefined, (rs) => {
         const open = rs.filter((r: any) => r.status === 'open').slice(0, 5)
         setReportItems(open)
+        // fetch device names for open reports
+        const ids = Array.from(new Set(open.map((r: any) => r.deviceId).filter(Boolean)))
+        const missing = ids.filter((id) => !deviceNames[id])
+        if (missing.length) {
+          Promise.all(missing.map((id) => getDevice(id).catch(() => null))).then((res) => {
+            const map: Record<string,string> = {}
+            missing.forEach((id, idx) => { const d = res[idx]; map[id] = d ? d.name : id })
+            setDeviceNames((prev) => ({ ...prev, ...map }))
+          })
+        }
       })
       const unsubD = watchDevices(undefined, (ds) => {
         const now = new Date(); const soon = new Date(now.getTime() + 7 * 86400000)
         const near = ds.filter((d: any) => d.nextPpm && new Date(d.nextPpm) <= soon).slice(0, 5)
         setPpmItems(near)
       })
+
+      // load departments map for admin
+      listDepartments().then((ds) => {
+        const m: Record<string,string> = {}
+        ds.forEach((d: any) => { m[d.id] = d.name })
+        setDeptMap(m)
+      }).catch(() => {})
+
       return () => { unsubR(); unsubD() }
     }
   }, [profile.role])
