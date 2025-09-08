@@ -96,11 +96,20 @@ export function watchDevices(
   params: { departmentId?: string; status?: Device['status'] } | undefined,
   cb: (devices: Device[]) => void
 ) {
-  const q = buildDeviceQuery(params)
-  return onSnapshot(q as any, (snap) => {
-    const items = snap.docs.map((d) => toDevice(d.id, d.data() as any))
-    cb(items)
-  })
+  try {
+    const q = buildDeviceQuery(params)
+    const unsub = onSnapshot(q as any, (snap) => {
+      const items = snap.docs.map((d) => toDevice(d.id, d.data() as any))
+      cb(items)
+    }, (error) => {
+      console.error('Realtime devices subscription failed. Check Firebase config and network.', error)
+      cb([])
+    })
+    return unsub
+  } catch (err) {
+    console.error('Failed to start realtime devices listener', err)
+    return () => {}
+  }
 }
 
 function buildDeviceQuery(params?: { departmentId?: string; status?: Device['status'] }): Query {
