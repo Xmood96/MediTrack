@@ -140,7 +140,6 @@ function sanitizeDates(obj: any) {
   return out
 }
 
-import { listDevices } from './deviceService'
 
 export function watchDevices(
   params: { departmentId?: string; status?: Device['status'] } | undefined,
