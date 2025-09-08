@@ -66,8 +66,8 @@ export default function DeviceForm({
           <span className="label-text">DEPARTMENT</span>
           <select className="select select-bordered" value={form.departmentId || ''} onChange={(e) => setForm({ ...form, departmentId: e.target.value })} required>
             <option value="" disabled>Select department</option>
-            {depts.filter((d) => d.hidden !== true).map((d) => (
-              <option key={d.id} value={d.id}>{d.name}</option>
+            {depts.filter((d) => d.hidden !== true).map((d, i) => (
+              <option key={`${d.id ?? 'dept'}-${i}`} value={d.id}>{d.name}</option>
             ))}
           </select>
         </label>
