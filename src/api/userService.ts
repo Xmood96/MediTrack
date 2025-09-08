@@ -24,13 +24,25 @@ export async function setUserRole(id: string, role: Role) {
   }
 }
 
+export async function setUserActive(id: string, active: boolean) {
+  await updateDoc(doc(col, id), { active })
+}
+
+export async function updateUser(id: string, patch: Partial<{ email: string; role: Role; departmentId: string; active: boolean }>) {
+  await updateDoc(doc(col, id), patch as any)
+}
+
+export async function removeUser(id: string) {
+  // Soft delete by deactivating the user
+  await updateDoc(doc(col, id), { active: false, deleted: true })
+}
+
 export async function createUserRecord(id: string, email: string, role: Role, departmentId?: string, password?: string) {
-  // Note: Password creation in Firebase Auth requires server-side or switching sessions. Here we only store profile data.
   let deptId: string | null = departmentId || null
   if (role === 'mgmt' || role === 'tech') {
     deptId = await getOrCreateAdministrationDepartmentId()
   }
-  await setDoc(doc(col, id), { email, role, departmentId: deptId })
+  await setDoc(doc(col, id), { email, role, departmentId: deptId, active: true })
 }
 
 export function watchUsers(cb: (rows: any[]) => void) {
