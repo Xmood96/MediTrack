@@ -11,6 +11,7 @@ import {
   where,
   orderBy,
   Timestamp,
+  limit,
 } from 'firebase/firestore'
 import { onSnapshot, Query } from 'firebase/firestore'
 import { ref, uploadBytes, getDownloadURL } from 'firebase/storage'
