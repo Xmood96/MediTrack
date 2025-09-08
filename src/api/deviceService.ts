@@ -97,6 +97,29 @@ async function uploadFiles(files: File[]) {
   }
 }
 
+function sanitizeDates(obj: any) {
+  const out = { ...obj }
+  const dateKeys = ['ppm', 'nextPpm', 'purchaseDate', 'warrantyEnd', 'createdAt', 'updatedAt']
+  for (const k of dateKeys) {
+    if (!(k in out)) continue
+    const v = out[k]
+    if (v === undefined || v === null || v === '') {
+      delete out[k]
+      continue
+    }
+    let d: Date | null = null
+    if (v instanceof Date) d = v
+    else if (typeof v === 'object' && v && typeof v.toDate === 'function') d = v.toDate()
+    else d = new Date(v)
+    if (!d || Number.isNaN(d.getTime())) {
+      delete out[k]
+    } else {
+      out[k] = d
+    }
+  }
+  return out
+}
+
 export function watchDevices(
   params: { departmentId?: string; status?: Device['status'] } | undefined,
   cb: (devices: Device[]) => void
