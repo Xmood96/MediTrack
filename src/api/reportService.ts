@@ -43,7 +43,7 @@ export async function listReports(departmentId?: string) {
       ? query(col, where('departmentId', '==', departmentId), orderBy('createdAt', 'desc'))
       : query(col, orderBy('createdAt', 'desc'))
     const snap = await getDocs(q)
-    return snap.docs.map((d) => ({ id: d.id, ...(d.data() as any) }))
+    return snap.docs.map((d) => ({ id: d.id, ...(normalizeReportData(d.data() as any)) }))
   } catch (err) {
     console.error('Failed to fetch reports from Firestore. Check Firebase config and network.', err)
     return []
@@ -53,7 +53,7 @@ export async function listReports(departmentId?: string) {
 export async function getReport(id: string) {
   const snap = await getDoc(doc(col, id))
   if (!snap.exists()) return null
-  return { id: snap.id, ...(snap.data() as any) }
+  return { id: snap.id, ...(normalizeReportData(snap.data() as any)) }
 }
 
 export async function createReport(input: ReportInput) {
@@ -81,7 +81,7 @@ export function watchReports(departmentId: string | undefined, cb: (rows: any[])
     const q = departmentId
       ? query(col, where('departmentId', '==', departmentId), orderBy('createdAt', 'desc'))
       : query(col, orderBy('createdAt', 'desc'))
-    const unsub = onSnapshot(q, (snap) => cb(snap.docs.map((d) => ({ id: d.id, ...(d.data() as any) }))), (err) => {
+    const unsub = onSnapshot(q, (snap) => cb(snap.docs.map((d) => ({ id: d.id, ...(normalizeReportData(d.data() as any)) }))), (err) => {
       console.error('Realtime reports subscription failed. Check Firebase config and network.', err)
       try {
         const m = String(err?.message || err)
