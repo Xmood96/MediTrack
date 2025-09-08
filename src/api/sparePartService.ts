@@ -6,9 +6,11 @@ const col = collection(db, 'spare_parts')
 
 export interface SparePartInput { name: string; quantity: number }
 
+import { withRetry } from './retry'
+
 export async function listSpareParts() {
   try {
-    const snap = await getDocs(query(col, orderBy('name')))
+    const snap = await withRetry(() => getDocs(query(col, orderBy('name'))))
     return snap.docs.map((d) => ({ id: d.id, ...(d.data() as any) }))
   } catch (err) {
     console.error('Failed to fetch spare parts', err)
