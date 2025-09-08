@@ -1,8 +1,8 @@
 import { useAuthContext } from '../../context/AuthContext'
 import { LogOut, UserCircle, Moon, Sun, ClipboardList, Wrench } from 'lucide-react'
 import { useEffect, useState } from 'react'
-import { listReports } from '../../api/reportService'
-import { listDevices } from '../../api/deviceService'
+import { watchReports } from '../../api/reportService'
+import { watchDevices } from '../../api/deviceService'
 
 export default function Header() {
   const { user, signOutApp, profile } = useAuthContext()
@@ -17,15 +17,16 @@ export default function Header() {
 
   useEffect(() => {
     if (profile.role === 'admin') {
-      ;(async () => {
-        const rs = await listReports()
+      const unsubR = watchReports(undefined, (rs) => {
         const open = rs.filter((r: any) => r.status === 'open').slice(0, 5)
         setReportItems(open)
-        const ds = await listDevices()
+      })
+      const unsubD = watchDevices(undefined, (ds) => {
         const now = new Date(); const soon = new Date(now.getTime() + 7 * 86400000)
         const near = ds.filter((d: any) => d.nextPpm && new Date(d.nextPpm) <= soon).slice(0, 5)
         setPpmItems(near)
-      })()
+      })
+      return () => { unsubR(); unsubD() }
     }
   }, [profile.role])
 
