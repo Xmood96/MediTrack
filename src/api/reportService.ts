@@ -13,11 +13,16 @@ export interface ReportInput {
 const col = collection(db, 'reports')
 
 export async function listReports(departmentId?: string) {
-  const q = departmentId
-    ? query(col, where('departmentId', '==', departmentId), orderBy('createdAt', 'desc'))
-    : query(col, orderBy('createdAt', 'desc'))
-  const snap = await getDocs(q)
-  return snap.docs.map((d) => ({ id: d.id, ...(d.data() as any) }))
+  try {
+    const q = departmentId
+      ? query(col, where('departmentId', '==', departmentId), orderBy('createdAt', 'desc'))
+      : query(col, orderBy('createdAt', 'desc'))
+    const snap = await getDocs(q)
+    return snap.docs.map((d) => ({ id: d.id, ...(d.data() as any) }))
+  } catch (err) {
+    console.error('Failed to fetch reports from Firestore. Check Firebase config and network.', err)
+    return []
+  }
 }
 
 export async function getReport(id: string) {
