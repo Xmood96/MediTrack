@@ -24,6 +24,9 @@ export default function DeviceList({ departmentId }: { departmentId?: string }) 
     listDepartments().then((ds: Department[]) => {
       if (!mounted) return
       setHiddenDeptIds(new Set(ds.filter(d => d.hidden === true).map(d => d.id)))
+      const m: Record<string, Department> = {}
+      ds.forEach((d) => { m[d.id] = d })
+      setDeptMap(m)
     })
     return () => { mounted = false }
   }, [])
