@@ -8,6 +8,8 @@ export interface ReportInput {
   priority: 'low' | 'medium' | 'high'
   subject: string
   description?: string
+  assignedTo?: string
+  spareParts?: { id: string; name: string; qty: number }[]
 }
 
 const col = collection(db, 'reports')
