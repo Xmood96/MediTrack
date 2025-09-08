@@ -44,7 +44,7 @@ export async function listReports(departmentId?: string) {
     const q = departmentId
       ? query(col, where('departmentId', '==', departmentId), orderBy('createdAt', 'desc'))
       : query(col, orderBy('createdAt', 'desc'))
-    const snap = await getDocs(q)
+    const snap = await (await import('./retry')).withRetry(() => getDocs(q))
     return snap.docs.map((d) => ({ id: d.id, ...(normalizeReportData(d.data() as any)) }))
   } catch (err) {
     console.error('Failed to fetch reports from Firestore. Check Firebase config and network.', err)
