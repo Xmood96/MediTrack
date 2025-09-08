@@ -19,7 +19,11 @@ export default function UsersPage() {
   const [departments, setDepartments] = useState<Department[]>([])
 
   async function load() { setItems(await listUsers()) }
-  useEffect(() => { load(); listDepartments().then(setDepartments) }, [])
+  useEffect(() => {
+    const unsub = watchUsers(setItems)
+    listDepartments().then(setDepartments)
+    return () => unsub()
+  }, [])
 
   const filtered = useMemo(() => {
     const s = q.trim().toLowerCase()
