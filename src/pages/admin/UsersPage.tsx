@@ -3,7 +3,7 @@ import Sidebar from '../../components/common/Sidebar'
 import BottomNav from '../../components/common/BottomNav'
 import DataTable from '../../components/common/DataTable'
 import Header from '../../components/common/Header'
-import { listUsers, setUserRole, createUserRecord, watchUsers } from '../../api/userService'
+import { listUsers, setUserRole, createUserRecord, watchUsers, updateUser, removeUser, setUserActive } from '../../api/userService'
 import { listDepartments, getOrCreateAdministrationDepartmentId } from '../../api/departmentService'
 import type { Role, Department } from '../../Types'
 import Modal from '../../components/common/Modal'
@@ -18,6 +18,7 @@ export default function UsersPage() {
   const [role, setRole] = useState<Role>('deptUser')
   const [departmentId, setDepartmentId] = useState('')
   const [departments, setDepartments] = useState<Department[]>([])
+  const [editId, setEditId] = useState<string | null>(null)
 
   async function load() { setItems(await listUsers()) }
   useEffect(() => {
@@ -34,14 +35,18 @@ export default function UsersPage() {
 
   async function save(e: React.FormEvent) {
     e.preventDefault()
-    if (!password) return
+    if (!password && !editId) return
     if (role === 'deptUser' && !departmentId) return
     let deptId = departmentId || undefined
     if (role === 'mgmt' || role === 'tech') {
       deptId = await getOrCreateAdministrationDepartmentId()
     }
-    await createUserRecord(email, email, role, deptId, password)
-    setEmail(''); setPassword(''); setRole('deptUser'); setDepartmentId(''); setOpen(false); load()
+    if (editId) {
+      await updateUser(editId, { email, role, departmentId: deptId || '' })
+    } else {
+      await createUserRecord(email, email, role, deptId, password)
+    }
+    setEmail(''); setPassword(''); setRole('deptUser'); setDepartmentId(''); setEditId(null); setOpen(false); load()
   }
 
   return (
@@ -71,21 +76,32 @@ export default function UsersPage() {
                 <option value="admin">Admin</option>
               </select>
             ) },
+            { key: 'id', header: 'Active', render: (r) => (
+              <input type="checkbox" className="toggle toggle-sm" checked={r.active !== false} onChange={async (e) => { await setUserActive(r.id, e.target.checked); load() }} />
+            ) },
+            { key: 'updatedAt', header: 'Actions', render: (r) => (
+              <div className="flex gap-2">
+                <button className="btn btn-ghost btn-xs" onClick={() => { setEditId(r.id); setEmail(r.email); setRole(r.role); setDepartmentId(r.departmentId || ''); setOpen(true) }}>Edit</button>
+                <button className="btn btn-ghost btn-xs text-error" onClick={async () => { if (confirm('Deactivate this user?')) { await removeUser(r.id); load() } }}>Delete</button>
+              </div>
+            ) },
           ]} />
         </main>
       </div>
       <BottomNav />
 
-      <Modal open={open} title="Add User" onClose={() => setOpen(false)}>
+      <Modal open={open} title={editId ? 'Edit User' : 'Add User'} onClose={() => { setOpen(false); setEditId(null) }}>
         <form onSubmit={save} className="space-y-4">
           <label className="form-control">
             <span className="label-text">Email</span>
             <input className="input input-bordered" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
           </label>
-          <label className="form-control">
-            <span className="label-text">Password</span>
-            <input className="input input-bordered" type="password" value={password} onChange={(e) => setPassword(e.target.value)} required />
-          </label>
+          {!editId && (
+            <label className="form-control">
+              <span className="label-text">Password</span>
+              <input className="input input-bordered" type="password" value={password} onChange={(e) => setPassword(e.target.value)} required />
+            </label>
+          )}
           <label className="form-control">
             <span className="label-text">Role</span>
             <select className="select select-bordered" value={role} onChange={(e) => setRole(e.target.value as Role)}>
