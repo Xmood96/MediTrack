@@ -61,8 +61,8 @@ export default function Header() {
               </div>
               <div tabIndex={0} className="dropdown-content menu bg-base-100 rounded-box z-[1] w-72 p-2 shadow">
                 <div className="menu-title">Upcoming PPM (7 days)</div>
-                {ppmItems.map((d) => (
-                  <div key={d.id} className="px-2 py-1 text-sm">
+                {ppmItems.map((d, i) => (
+                  <div key={`${d.id ?? 'ppm'}-${i}`} className="px-2 py-1 text-sm">
                     <div className="font-medium truncate">{d.name}</div>
                     <div className="opacity-70">Due {new Date(d.nextPpm).toLocaleDateString()}</div>
                   </div>
