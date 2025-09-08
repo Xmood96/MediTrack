@@ -85,7 +85,23 @@ export default function DeviceList({ departmentId }: { departmentId?: string }) 
         </div>
       </div>
 
-      <DataTable data={pageRows} columns={[
+      <DataTable data={pageRows} columns={isMgmt ? [
+        { key: 'name', header: 'Name', render: (r) => (
+          <div>
+            <div className="font-medium">{r.name}</div>
+            {soonExpiring.has(r.id) && <div className="badge badge-warning badge-sm mt-1">Warranty expiring</div>}
+          </div>
+        ) },
+        { key: 'departmentId', header: 'Department', render: (r) => (deptMap[r.departmentId]?.code || deptMap[r.departmentId]?.name || r.departmentId) },
+        { key: 'ppm', header: 'PPM', render: (r) => (r.ppm ? new Date(r.ppm).toLocaleDateString() : '-') },
+        { key: 'nextPpm', header: 'Next PPM', render: (r) => (r.nextPpm ? new Date(r.nextPpm).toLocaleDateString() : '-') },
+        { key: 'location', header: 'Location' },
+        { key: 'vendor', header: 'Vendor' },
+        { key: 'model', header: 'Model' },
+        { key: 'status', header: 'Status', render: (r) => (
+          <span className={`badge ${r.status === 'active' ? 'badge-success' : r.status === 'out_of_service' ? 'badge-warning' : 'badge-ghost'}`}>{r.status}</span>
+        ) },
+      ] : [
         { key: 'name', header: 'Name', render: (r) => (
           <div>
             <div className="font-medium">{r.name}</div>
