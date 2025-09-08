@@ -33,6 +33,72 @@ export default function ManageDevicesPage() {
     return () => unsub()
   }, [])
 
+  function escapeHtml(s: string) {
+    return s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
+  }
+
+  function exportPdf() {
+    try {
+      const list = selectedDept ? items.filter(d => d.departmentId === selectedDept && !hiddenDeptIds.has(d.departmentId)) : items.filter(d => !hiddenDeptIds.has(d.departmentId))
+      const deptName = selectedDept ? (deptMap[selectedDept] || selectedDept) : 'All Departments'
+      const rows = list.map(d => `
+        <tr>
+          <td>${escapeHtml(d.deviceCode || '')}</td>
+          <td>${escapeHtml(d.name || '')}</td>
+          <td>${escapeHtml(d.vendor || '')}</td>
+          <td>${escapeHtml(d.model || '')}</td>
+          <td>${escapeHtml(d.serialNumber || '')}</td>
+          <td>${escapeHtml(deptMap[d.departmentId] || d.departmentId)}</td>
+        </tr>
+      `).join('\n')
+
+      const html = `<!doctype html>
+        <html>
+        <head>
+          <meta charset="utf-8" />
+          <title>Devices - ${escapeHtml(deptName)}</title>
+          <style>
+            body { font-family: Arial, Helvetica, sans-serif; padding: 20px; }
+            h1 { margin-bottom: 0.5rem }
+            table { width: 100%; border-collapse: collapse; margin-top: 10px }
+            th, td { border: 1px solid #ddd; padding: 8px; font-size: 12px }
+            th { background: #f4f4f4; }
+          </style>
+        </head>
+        <body>
+          <h1>Devices - ${escapeHtml(deptName)}</h1>
+          <div>Generated: ${new Date().toLocaleString()}</div>
+          <table>
+            <thead>
+              <tr>
+                <th>Device Code</th>
+                <th>Name</th>
+                <th>Vendor</th>
+                <th>Model</th>
+                <th>Serial</th>
+                <th>Department</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rows}
+            </tbody>
+          </table>
+        </body>
+        </html>`
+
+      const w = window.open('', '_blank')
+      if (!w) { alert('Please allow popups to export PDF') ; return }
+      w.document.open()
+      w.document.write(html)
+      w.document.close()
+      w.focus()
+      setTimeout(() => { w.print(); }, 500)
+    } catch (err) {
+      console.error('Failed to export devices to PDF', err)
+      alert('Failed to export PDF')
+    }
+  }
+
   const visible = useMemo(() => items.filter((d) => !hiddenDeptIds.has(d.departmentId)), [items, hiddenDeptIds])
 
   const filtered = useMemo(() => {
