@@ -1,5 +1,5 @@
 import { db } from './firebase'
-import { collection, getDocs, addDoc, updateDoc, deleteDoc, doc, query, orderBy, onSnapshot } from 'firebase/firestore'
+import { collection, getDocs, addDoc, updateDoc, deleteDoc, doc, query, orderBy, onSnapshot, where, limit } from 'firebase/firestore'
 import type { Department } from '../Types'
 
 const col = collection(db, 'departments')
@@ -30,4 +30,21 @@ export async function removeDepartment(id: string) {
 export function watchDepartments(cb: (rows: Department[]) => void) {
   const q = query(col, orderBy('name'))
   return onSnapshot(q, (snap) => cb(snap.docs.map((d) => ({ id: d.id, ...(d.data() as any) } as Department))))
+}
+
+export async function getOrCreateAdministrationDepartmentId(): Promise<string> {
+  try {
+    const existing = await getDocs(query(col, where('name', '==', 'Administration'), limit(1)))
+    if (!existing.empty) {
+      const d = existing.docs[0]
+      // Ensure it's marked hidden and active
+      await updateDoc(doc(col, d.id), { hidden: true, active: true })
+      return d.id
+    }
+    const ref = await addDoc(col, { name: 'Administration', code: 'ADMIN', active: true, hidden: true } as Omit<Department, 'id'>)
+    return ref.id
+  } catch (err) {
+    console.error('Failed to get or create Administration department', err)
+    throw err
+  }
 }
