@@ -16,19 +16,25 @@ export default function ManageDevicesPage() {
   const [edit, setEdit] = useState<Device | null>(null)
   const [q, setQ] = useState('')
   const [deptMap, setDeptMap] = useState<Record<string, string>>({})
+  const [hiddenDeptIds, setHiddenDeptIds] = useState<Set<string>>(new Set())
 
   async function load() { setItems(await listDevices()) }
   useEffect(() => {
     const unsub = watchDevices(undefined, setItems)
-    listDepartments().then((ds: Department[]) => setDeptMap(Object.fromEntries(ds.map(d => [d.id, d.name]))))
+    listDepartments().then((ds: Department[]) => {
+      setDeptMap(Object.fromEntries(ds.map(d => [d.id, d.name])))
+      setHiddenDeptIds(new Set(ds.filter(d => d.hidden === true).map(d => d.id)))
+    })
     return () => unsub()
   }, [])
 
+  const visible = useMemo(() => items.filter((d) => !hiddenDeptIds.has(d.departmentId)), [items, hiddenDeptIds])
+
   const filtered = useMemo(() => {
     const s = q.trim().toLowerCase()
-    if (!s) return items
-    return items.filter((d) => [d.name, d.deviceCode, d.vendor, d.model, d.serialNumber, d.departmentId].some((v) => (v || '').toLowerCase().includes(s)))
-  }, [items, q])
+    if (!s) return visible
+    return visible.filter((d) => [d.name, d.deviceCode, d.vendor, d.model, d.serialNumber, d.departmentId].some((v) => (v || '').toLowerCase().includes(s)))
+  }, [visible, q])
 
   return (
     <div className="flex">
