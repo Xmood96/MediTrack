@@ -42,6 +42,7 @@ export default function Sidebar() {
           {role === 'mgmt' && <Item to="/management/devices" label="All Devices" icon={<Package size={18} />} />}
           {role !== 'mgmt' && <Item to="/devices" label="Devices" icon={<Package size={18} />} />}
           {role !== 'mgmt' && <Item to="/reports/new" label="Report issue" icon={<ClipboardList size={18} />} />}
+          {role === 'deptUser' && <Item to="/reports" label="My Reports" icon={<ClipboardList size={18} />} />}
         </ul>
         <div className="mt-auto">
           <button className={`btn btn-ghost ${collapsed ? 'btn-square' : 'w-full gap-2'}`} onClick={() => signOutApp()}>
