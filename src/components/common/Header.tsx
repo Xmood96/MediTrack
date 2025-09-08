@@ -45,8 +45,8 @@ export default function Header() {
               </div>
               <div tabIndex={0} className="dropdown-content menu bg-base-100 rounded-box z-[1] w-72 p-2 shadow">
                 <div className="menu-title">Open reports</div>
-                {reportItems.map((r) => (
-                  <div key={r.id} className="px-2 py-1 text-sm">
+                {reportItems.map((r, i) => (
+                  <div key={`${r.id ?? 'report'}-${i}`} className="px-2 py-1 text-sm">
                     <div className="font-medium truncate">{r.subject}</div>
                     <div className="opacity-70">{r.priority} · {r.departmentId}</div>
                   </div>
