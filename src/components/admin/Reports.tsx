@@ -223,8 +223,8 @@ export default function Reports() {
             {/* always show description if exists */}
             {selected.description && <div className="text-sm"><strong>Description:</strong> <div className="mt-1 text-gray-700">{selected.description}</div></div>}
 
-            {/* if report already closed -> read-only summary + export */}
-            {selected.status === 'closed' ? (
+            {/* if report already closed OR mgmt user -> read-only summary + export */}
+            {(selected.status === 'closed' || readonlyForMgmt) ? (
               <div className="space-y-2">
                 <div className="text-sm">Device code: <span className="font-semibold">{deviceCodes[selected.deviceId] || selected.deviceId || '-'}</span></div>
                 <div className="text-sm">Device name: <span className="font-semibold">{deviceName || '-'}</span></div>
