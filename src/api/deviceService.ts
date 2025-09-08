@@ -62,7 +62,10 @@ export async function updateDevice(id: string, patch: Partial<Device> & { newFil
   try {
     const additional = patch.newFiles?.length ? await uploadFiles(patch.newFiles) : []
     const { newFiles, attachments, ...rest } = patch as any
-    await updateDoc(doc(col, id), { ...rest, attachments: additional.length ? additional : attachments, updatedAt: Timestamp.now().toDate() })
+    const cleaned: any = {}
+    Object.keys(rest).forEach((k) => { if (rest[k] !== undefined) cleaned[k] = rest[k] })
+    const toUpdate = { ...cleaned, attachments: additional.length ? additional : attachments, updatedAt: Timestamp.now().toDate() }
+    await updateDoc(doc(col, id), toUpdate)
   } catch (err) {
     console.error('Failed to update device', err)
     throw err
