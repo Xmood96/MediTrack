@@ -3,17 +3,35 @@ import { LogOut, UserCircle, Moon, Sun, ClipboardList, Wrench } from 'lucide-rea
 import { useEffect, useState } from 'react'
 import { watchReports } from '../../api/reportService'
 import { watchDevices } from '../../api/deviceService'
+import { listDepartments } from '../../api/departmentService'
 
 export default function Header() {
   const { user, signOutApp, profile } = useAuthContext()
   const [theme, setTheme] = useState<string>(() => localStorage.getItem('theme') || 'meditrack')
   const [reportItems, setReportItems] = useState<any[]>([])
   const [ppmItems, setPpmItems] = useState<any[]>([])
+  const [deptName, setDeptName] = useState<string>('')
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme)
     localStorage.setItem('theme', theme)
   }, [theme])
+
+  useEffect(() => {
+    // load department name for dept users
+    let mounted = true
+    if (profile.departmentId) {
+      listDepartments().then((ds) => {
+        if (!mounted) return
+        const d = ds.find((x) => x.id === profile.departmentId)
+        setDeptName(d?.name || '')
+      }).catch(() => { if (mounted) setDeptName('') })
+    } else {
+      setDeptName('')
+    }
+    return () => { mounted = false }
+  }, [profile.departmentId])
+
 
   useEffect(() => {
     if (profile.role === 'admin') {
