@@ -145,11 +145,11 @@ export default function DeviceForm({
         </label>
         <label className="form-control">
           <span className="label-text">PPM</span>
-          <input type="date" className="input input-bordered" value={form.ppm ? new Date(form.ppm).toISOString().substring(0,10) : ''} onChange={(e) => setForm({ ...form, ppm: e.target.value ? new Date(e.target.value) : undefined })} />
+          <input type="date" className="input input-bordered" value={formatForDateInput(form.ppm)} onChange={(e) => setForm({ ...form, ppm: e.target.value ? new Date(e.target.value) : undefined })} />
         </label>
         <label className="form-control">
           <span className="label-text">NEXTPPM</span>
-          <input type="date" className="input input-bordered" value={form.nextPpm ? new Date(form.nextPpm).toISOString().substring(0,10) : ''} onChange={(e) => setForm({ ...form, nextPpm: new Date(e.target.value) })} />
+          <input type="date" className="input input-bordered" value={formatForDateInput(form.nextPpm)} onChange={(e) => setForm({ ...form, nextPpm: e.target.value ? new Date(e.target.value) : undefined })} />
         </label>
       </div>
       <button className="btn btn-primary" disabled={saving || saved} type="submit">
