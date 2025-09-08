@@ -53,8 +53,8 @@ export default function Dashboard() {
               <Link className="btn btn-ghost btn-sm gap-2" to="/admin/reports"><ClipboardList size={16} /> View all</Link>
             </div>
             <div className="mt-4 space-y-2">
-              {deptCounts.map((d) => (
-                <div key={d.dept} className="flex items-center gap-3">
+              {deptCounts.map((d, i) => (
+                <div key={`${String(d.dept ?? 'dept')}-${i}`} className="flex items-center gap-3">
                   <span className="w-28 text-sm truncate">{d.dept}</span>
                   <div className="h-3 bg-base-200 rounded w-full">
                     <div className="h-3 bg-primary rounded" style={{ width: `${(d.count / max) * 100}%` }} />
