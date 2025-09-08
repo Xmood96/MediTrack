@@ -34,17 +34,17 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4 md:p-6 bg-gradient-to-br from-sky-50 to-base-200">
+    <div className="min-h-screen flex items-center justify-center p-4 md:p-6 bg-gradient-to-br from-primary/10 to-secondary/10">
       <div className="w-full max-w-4xl grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="hidden md:flex flex-col justify-center p-6 bg-base-100 rounded-box shadow">
+        <motion.div initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.35 }} className="hidden md:flex flex-col justify-center p-6 bg-base-100 rounded-box shadow">
           <div className="flex items-center gap-3">
             <img src="/Logo.svg" alt="MediTrack" className="h-10 w-10" />
             <h1 className="text-2xl font-semibold">MediTrack</h1>
           </div>
           <p className="mt-3 text-sm opacity-80">Manage hospital devices, monitor statuses, and track reports with a secure, mobile-first interface.</p>
           <div className="mt-6 h-2 w-32 bg-primary rounded-full" />
-        </div>
-        <form onSubmit={onSubmit} className="card bg-base-100 shadow-xl">
+        </motion.div>
+        <motion.form initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.45 }} onSubmit={onSubmit} className="card bg-base-100 shadow-xl">
           <div className="card-body gap-4">
             <h2 className="card-title">Sign in to your account</h2>
             {err && <div className="alert alert-error"><span>{err}</span></div>}
@@ -77,7 +77,7 @@ export default function LoginPage() {
               {loading ? 'Signing in' : 'Sign In'}
             </button>
           </div>
-        </form>
+        </motion.form>
       </div>
     </div>
   )
