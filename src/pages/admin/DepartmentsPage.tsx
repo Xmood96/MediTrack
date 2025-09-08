@@ -36,7 +36,7 @@ export default function DepartmentsPage() {
   async function save(e: React.FormEvent) {
     e.preventDefault()
     if (edit) await updateDepartment(edit.id, { name, code, active })
-    else await createDepartment({ id: '', name, code, active })
+    else await createDepartment({ name, code, active })
     setOpen(false); setEdit(null); load()
   }
 
