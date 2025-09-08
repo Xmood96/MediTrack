@@ -4,7 +4,7 @@ import BottomNav from '../../components/common/BottomNav'
 import DataTable from '../../components/common/DataTable'
 import Header from '../../components/common/Header'
 import { listUsers, setUserRole, createUserRecord, watchUsers } from '../../api/userService'
-import { listDepartments } from '../../api/departmentService'
+import { listDepartments, getOrCreateAdministrationDepartmentId } from '../../api/departmentService'
 import type { Role, Department } from '../../Types'
 import Modal from '../../components/common/Modal'
 import { Plus, Search } from 'lucide-react'
@@ -14,6 +14,7 @@ export default function UsersPage() {
   const [q, setQ] = useState('')
   const [open, setOpen] = useState(false)
   const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
   const [role, setRole] = useState<Role>('deptUser')
   const [departmentId, setDepartmentId] = useState('')
   const [departments, setDepartments] = useState<Department[]>([])
@@ -33,8 +34,14 @@ export default function UsersPage() {
 
   async function save(e: React.FormEvent) {
     e.preventDefault()
-    await createUserRecord(email, email, role, departmentId || undefined)
-    setEmail(''); setRole('deptUser'); setDepartmentId(''); setOpen(false); load()
+    if (!password) return
+    if (role === 'deptUser' && !departmentId) return
+    let deptId = departmentId || undefined
+    if (role === 'mgmt' || role === 'tech') {
+      deptId = await getOrCreateAdministrationDepartmentId()
+    }
+    await createUserRecord(email, email, role, deptId, password)
+    setEmail(''); setPassword(''); setRole('deptUser'); setDepartmentId(''); setOpen(false); load()
   }
 
   return (
@@ -60,6 +67,7 @@ export default function UsersPage() {
               <select className="select select-bordered select-sm" defaultValue={r.role} onChange={async (e) => { await setUserRole(r.id, e.target.value as Role); load() }}>
                 <option value="deptUser">Department User</option>
                 <option value="mgmt">Management</option>
+                <option value="tech">Technician</option>
                 <option value="admin">Admin</option>
               </select>
             ) },
@@ -75,18 +83,23 @@ export default function UsersPage() {
             <input className="input input-bordered" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
           </label>
           <label className="form-control">
+            <span className="label-text">Password</span>
+            <input className="input input-bordered" type="password" value={password} onChange={(e) => setPassword(e.target.value)} required />
+          </label>
+          <label className="form-control">
             <span className="label-text">Role</span>
             <select className="select select-bordered" value={role} onChange={(e) => setRole(e.target.value as Role)}>
               <option value="deptUser">Department User</option>
               <option value="mgmt">Management</option>
+              <option value="tech">Technician</option>
               <option value="admin">Admin</option>
             </select>
           </label>
           <label className="form-control">
             <span className="label-text">Department</span>
-            <select className="select select-bordered" value={departmentId} onChange={(e) => setDepartmentId(e.target.value)}>
-              <option value="">None</option>
-              {departments.map((d) => (
+            <select className="select select-bordered" value={departmentId} onChange={(e) => setDepartmentId(e.target.value)} required={role === 'deptUser'} disabled={role === 'mgmt' || role === 'tech'}>
+              <option value="">{role === 'deptUser' ? 'Select department' : 'None'}</option>
+              {departments.filter((d) => d.hidden !== true).map((d) => (
                 <option key={d.id} value={d.id}>{d.name}</option>
               ))}
             </select>
