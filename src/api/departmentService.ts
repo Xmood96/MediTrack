@@ -7,7 +7,7 @@ const col = collection(db, 'departments')
 export async function listDepartments(): Promise<Department[]> {
   try {
     const snap = await getDocs(query(col, orderBy('name')))
-    return snap.docs.map((d) => ({ id: d.id, ...(d.data() as any) }))
+    return snap.docs.map((d) => ({ ...(d.data() as any), id: d.id }))
   } catch (err) {
     console.error('Failed to fetch departments from Firestore. Check Firebase config and network.', err)
     return []
@@ -30,7 +30,7 @@ export async function removeDepartment(id: string) {
 export function watchDepartments(cb: (rows: Department[]) => void) {
   try {
     const q = query(col, orderBy('name'))
-    const unsub = onSnapshot(q, (snap) => cb(snap.docs.map((d) => ({ id: d.id, ...(d.data() as any) } as Department))), (err) => {
+    const unsub = onSnapshot(q, (snap) => cb(snap.docs.map((d) => ({ ...(d.data() as any), id: d.id } as Department))), (err) => {
       console.error('Realtime departments subscription failed. Check Firebase config and network.', err)
       cb([])
     })
