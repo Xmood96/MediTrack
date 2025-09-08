@@ -1,5 +1,5 @@
 import { db } from './firebase'
-import { collection, addDoc, getDocs, getDoc, doc, updateDoc, deleteDoc, query, where, orderBy, Timestamp } from 'firebase/firestore'
+import { collection, addDoc, getDocs, getDoc, doc, updateDoc, deleteDoc, query, where, orderBy, Timestamp, onSnapshot } from 'firebase/firestore'
 
 export interface ReportInput {
   deviceId: string
@@ -49,4 +49,11 @@ export async function updateReport(id: string, patch: any) {
 
 export async function removeReport(id: string) {
   await deleteDoc(doc(col, id))
+}
+
+export function watchReports(departmentId: string | undefined, cb: (rows: any[]) => void) {
+  const q = departmentId
+    ? query(col, where('departmentId', '==', departmentId), orderBy('createdAt', 'desc'))
+    : query(col, orderBy('createdAt', 'desc'))
+  return onSnapshot(q, (snap) => cb(snap.docs.map((d) => ({ id: d.id, ...(d.data() as any) }))))
 }
