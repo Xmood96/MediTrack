@@ -221,7 +221,7 @@ export default function Reports() {
                   <div className="text-sm">Notes:
                     <ul className="list-disc pl-5 mt-1 text-sm">
                       {selected.timeline.map((t: any, idx: number) => (
-                        <li key={idx}>{t.note ? `${t.note} — ${t.by || ''} (${t.at ? new Date(t.at).toLocaleString() : ''})` : (t.statusChange ? `Status: ${t.statusChange} — ${t.by || ''} (${t.at ? new Date(t.at).toLocaleString() : ''})` : '')}</li>
+                        <li key={idx}>{t.note ? `${t.note} — ${resolveActor(t.by)} (${t.at ? new Date(t.at).toLocaleString() : ''})` : (t.statusChange ? `Status: ${t.statusChange} — ${resolveActor(t.by)} (${t.at ? new Date(t.at).toLocaleString() : ''})` : '')}</li>
                       ))}
                     </ul>
                   </div>
