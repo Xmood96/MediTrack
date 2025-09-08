@@ -18,20 +18,24 @@ export default function UsersPage() {
   const [role, setRole] = useState<Role>('deptUser')
   const [departmentId, setDepartmentId] = useState('')
   const [departments, setDepartments] = useState<Department[]>([])
+  const [deptCodeMap, setDeptCodeMap] = useState<Record<string,string>>({})
   const [editId, setEditId] = useState<string | null>(null)
 
   async function load() { setItems(await listUsers()) }
   useEffect(() => {
     const unsub = watchUsers(setItems)
-    listDepartments().then(setDepartments)
+    listDepartments().then((ds) => {
+      setDepartments(ds)
+      setDeptCodeMap(Object.fromEntries(ds.map(d => [d.id, d.code || ''])))
+    })
     return () => unsub()
   }, [])
 
   const filtered = useMemo(() => {
     const s = q.trim().toLowerCase()
     if (!s) return items
-    return items.filter((u) => [u.email, u.role, u.departmentId].some((v: string) => (v || '').toLowerCase().includes(s)))
-  }, [items, q])
+    return items.filter((u) => [u.email, u.role, (deptCodeMap[u.departmentId] || u.departmentId)].some((v: string) => (v || '').toLowerCase().includes(s)))
+  }, [items, q, deptCodeMap])
 
   async function save(e: React.FormEvent) {
     e.preventDefault()
