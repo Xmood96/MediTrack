@@ -51,7 +51,7 @@ export async function findDeviceByCode(deviceCode: string, departmentId?: string
     qs.push(where('deviceCode', '==', deviceCode))
     if (departmentId) qs.push(where('departmentId', '==', departmentId))
     const q = query(col, ...qs, limit(1))
-    const snap = await getDocs(q)
+    const snap = await withRetry(() => getDocs(q))
     if (snap.empty) return null
     const d = snap.docs[0]
     return toDevice(d.id, d.data() as any)
