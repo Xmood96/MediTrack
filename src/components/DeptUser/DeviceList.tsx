@@ -10,7 +10,8 @@ export default function DeviceList({ departmentId }: { departmentId?: string }) 
   const [q, setQ] = useState('')
 
   useEffect(() => {
-    listDevices({ departmentId, status: status || undefined }).then(setData)
+    const unsub = watchDevices({ departmentId, status: status || undefined }, setData)
+    return () => unsub()
   }, [departmentId, status])
 
   const soonExpiring = useMemo(() => {
