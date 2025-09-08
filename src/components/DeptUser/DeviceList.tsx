@@ -41,6 +41,23 @@ export default function DeviceList({ departmentId }: { departmentId?: string }) 
     return visible.filter((d) => [d.name, d.deviceCode, d.location, d.vendor, d.model].some((v) => (v || '').toLowerCase().includes(s)))
   }, [visible, q])
 
+  const [page, setPage] = useState(0)
+  const pageSize = 10
+  const pageCount = Math.max(1, Math.ceil(filtered.length / pageSize))
+  const pageRows = filtered.slice(page * pageSize, page * pageSize + pageSize)
+
+  useEffect(() => { if (page >= pageCount) setPage(0) }, [pageCount])
+
+  const exportList = () => {
+    const rows = filtered
+    const html = `<!doctype html><html><head><meta charset="utf-8"><title>Devices</title><style>body{font-family:Arial,Helvetica,sans-serif;padding:20px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #ddd;padding:8px;text-align:left}th{background:#f7f7f7}</style></head><body><h1>Devices</h1><table><thead><tr><th>Name</th><th>Code</th><th>Status</th></tr></thead><tbody>${rows.map(d=>`<tr><td>${d.name}</td><td>${d.deviceCode||''}</td><td>${d.status}</td></tr>`).join('')}</tbody></table></body></html>`
+    const w = window.open('', '_blank')
+    if (!w) return
+    w.document.write(html)
+    w.document.close()
+    w.print()
+  }
+
   return (
     <div className="space-y-4">
       <div className="flex flex-col md:flex-row gap-2 md:items-end">
@@ -57,9 +74,12 @@ export default function DeviceList({ departmentId }: { departmentId?: string }) 
           <Search size={16} />
           <input className="grow" placeholder="Search devices" value={q} onChange={(e) => setQ(e.target.value)} />
         </label>
+        <div className="ml-auto flex items-center gap-2">
+          <button className="btn btn-sm" onClick={exportList}>Export PDF</button>
+        </div>
       </div>
 
-      <DataTable data={filtered} columns={[
+      <DataTable data={pageRows} columns={[
         { key: 'name', header: 'Name', render: (r) => (
           <div>
             <div className="font-medium">{r.name}</div>
@@ -71,6 +91,14 @@ export default function DeviceList({ departmentId }: { departmentId?: string }) 
           <span className={`badge ${r.status === 'active' ? 'badge-success' : r.status === 'out_of_service' ? 'badge-warning' : 'badge-ghost'}`}>{r.status}</span>
         ) },
       ]} />
+
+      <div className="flex items-center justify-between mt-2">
+        <div className="text-sm">Page {page + 1} of {pageCount}</div>
+        <div className="btn-group">
+          <button className="btn btn-sm" onClick={() => setPage((p) => Math.max(0, p - 1))} disabled={page === 0}>Prev</button>
+          <button className="btn btn-sm" onClick={() => setPage((p) => Math.min(pageCount - 1, p + 1))} disabled={page >= pageCount - 1}>Next</button>
+        </div>
+      </div>
     </div>
   )
 }
