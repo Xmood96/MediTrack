@@ -23,6 +23,26 @@ export default function DeviceForm({
     listDepartments().then(setDepts)
   }, [])
 
+  // Strip any existing department code prefix (e.g. HDU-) from a deviceCode
+  function stripDeptPrefix(code?: string) {
+    if (!code) return ''
+    const c = code
+    for (const d of depts) {
+      if (d.code && c.toUpperCase().startsWith(`${d.code.toUpperCase()}-`)) {
+        return c.substring(d.code.length + 1)
+      }
+    }
+    return c
+  }
+
+  function onDepartmentChange(deptId: string) {
+    const dept = depts.find((d) => d.id === deptId)
+    const deptCode = dept?.code?.trim() || ''
+    const raw = stripDeptPrefix(form.deviceCode)
+    const newDeviceCode = raw ? (deptCode ? `${deptCode}-${raw}` : raw) : ''
+    setForm({ ...form, departmentId: deptId, deviceCode: newDeviceCode })
+  }
+
   async function submit(e: React.FormEvent) {
     e.preventDefault()
     setSaving(true)
@@ -63,7 +83,7 @@ export default function DeviceForm({
         </label>
         <label className="form-control">
           <span className="label-text">DEPARTMENT</span>
-          <select className="select select-bordered" value={form.departmentId || ''} onChange={(e) => setForm({ ...form, departmentId: e.target.value })} required>
+          <select className="select select-bordered" value={form.departmentId || ''} onChange={(e) => onDepartmentChange(e.target.value)} required>
             <option value="" disabled>Select department</option>
             {depts.filter((d) => d.hidden !== true).map((d, i) => (
               <option key={`${d.id ?? 'dept'}-${i}`} value={d.id}>{d.name}</option>
