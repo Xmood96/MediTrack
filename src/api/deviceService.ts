@@ -140,34 +140,58 @@ function sanitizeDates(obj: any) {
   return out
 }
 
+import { listDevices } from './deviceService'
+
 export function watchDevices(
   params: { departmentId?: string; status?: Device['status'] } | undefined,
   cb: (devices: Device[]) => void
 ) {
   try {
     const q = buildDeviceQuery(params)
+    let cleanup = () => {}
     const unsub = onSnapshot(q as any, (snap) => {
       const items = snap.docs.map((d) => toDevice(d.id, d.data() as any))
       cb(items)
     }, (error) => {
-      console.error('Realtime devices subscription failed. Check Firebase config and network.', error)
+      console.error('Realtime devices subscription failed. Falling back to polling. Check Firebase config and network.', error)
+      // try extract index url
       try {
         const m = String(error?.message || error)
         const urlMatch = m.match(/https?:\/\/[^\s)]+/)
         if (urlMatch) {
           console.error('Firestore index required. Create it here:', urlMatch[0])
-        } else if (m.toLowerCase().includes('index')) {
-          console.error('Firestore composite index required for this query. Visit the Firebase console to create the index.')
         }
-      } catch (e) {
-        // ignore
+      } catch (e) { /* ignore */ }
+      // start polling fallback
+      let mounted = true
+      const poll = async () => {
+        try {
+          const rows = await listDevices(params)
+          if (mounted) cb(rows)
+        } catch (e) {
+          // ignore polling errors
+        }
       }
-      cb([])
+      poll()
+      const id = window.setInterval(poll, 5000)
+      cleanup = () => { try { unsub() } catch {} ; mounted = false; clearInterval(id) }
     })
-    return unsub
+    // default cleanup before error callback replaces it
+    cleanup = () => { try { unsub() } catch {} }
+    return () => cleanup()
   } catch (err) {
     console.error('Failed to start realtime devices listener', err)
-    return () => {}
+    // fallback to polling only
+    let mounted = true
+    const poll = async () => {
+      try {
+        const rows = await listDevices(params)
+        if (mounted) cb(rows)
+      } catch (e) {}
+    }
+    poll()
+    const id = window.setInterval(poll, 5000)
+    return () => { mounted = false; clearInterval(id) }
   }
 }
 
