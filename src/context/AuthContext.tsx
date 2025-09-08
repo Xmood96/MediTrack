@@ -7,6 +7,7 @@ import type { Role } from '../Types'
 export interface UserProfile {
   role: Role | null
   departmentId: string | null
+  active: boolean
 }
 
 export interface AuthState {
@@ -21,7 +22,7 @@ const AuthContext = createContext<AuthState | undefined>(undefined)
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<FBUser | null>(null)
-  const [profile, setProfile] = useState<UserProfile>({ role: null, departmentId: null })
+  const [profile, setProfile] = useState<UserProfile>({ role: null, departmentId: null, active: true })
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
@@ -32,22 +33,23 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           const ref = doc(db, 'users', u.uid)
           const snap = await getDoc(ref)
           if (!snap.exists()) {
-            await setDoc(ref, { email: u.email, role: 'deptUser', departmentId: null })
+            await setDoc(ref, { email: u.email, role: 'deptUser', departmentId: null, active: true })
           }
           const admins = await getDocs(query(collection(db, 'users'), where('role', '==', 'admin'), limit(1)))
           if (admins.empty) {
             await setDoc(ref, { role: 'admin' }, { merge: true })
           }
           const latest = await getDoc(ref)
-          const data = latest.exists() ? (latest.data() as any) : { email: u.email, role: 'deptUser', departmentId: null }
+          const data = latest.exists() ? (latest.data() as any) : { email: u.email, role: 'deptUser', departmentId: null, active: true }
           const role: Role | null = data.role ?? 'deptUser'
           const departmentId: string | null = data.departmentId ?? null
-          setProfile({ role, departmentId })
+          const active: boolean = data.active !== false
+          setProfile({ role, departmentId, active })
         } catch {
           setProfile({ role: 'deptUser', departmentId: null })
         }
       } else {
-        setProfile({ role: null, departmentId: null })
+        setProfile({ role: null, departmentId: null, active: true })
       }
       setLoading(false)
     })
