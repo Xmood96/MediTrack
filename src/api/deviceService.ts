@@ -79,14 +79,19 @@ export async function removeDevice(id: string) {
 }
 
 async function uploadFiles(files: File[]) {
-  const out: { name: string; url: string }[] = []
-  for (const file of files) {
-    const r = ref(storage, `attachments/${Date.now()}-${file.name}`)
-    await uploadBytes(r, file)
-    const url = await getDownloadURL(r)
-    out.push({ name: file.name, url })
+  try {
+    const out: { name: string; url: string }[] = []
+    for (const file of files) {
+      const r = ref(storage, `attachments/${Date.now()}-${file.name}`)
+      await uploadBytes(r, file)
+      const url = await getDownloadURL(r)
+      out.push({ name: file.name, url })
+    }
+    return out
+  } catch (err) {
+    console.error('Failed to upload files to Firebase Storage', err)
+    return []
   }
-  return out
 }
 
 function toDevice(id: string, data: any): Device {
