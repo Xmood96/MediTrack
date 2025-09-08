@@ -27,6 +27,7 @@ export default function Reports() {
   const [newStatus, setNewStatus] = useState<string>('')
   const [note, setNote] = useState<string>('')
   const [deviceName, setDeviceName] = useState<string>('')
+  const [deviceCodes, setDeviceCodes] = useState<Record<string,string>>({})
   const [spareSelection, setSpareSelection] = useState<{ id: string; name: string; qty: number }[]>([])
   const [spareQuery, setSpareQuery] = useState<string>('')
 
