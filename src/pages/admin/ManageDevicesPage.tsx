@@ -18,7 +18,11 @@ export default function ManageDevicesPage() {
   const [deptMap, setDeptMap] = useState<Record<string, string>>({})
 
   async function load() { setItems(await listDevices()) }
-  useEffect(() => { load(); listDepartments().then((ds: Department[]) => setDeptMap(Object.fromEntries(ds.map(d => [d.id, d.name])))) }, [])
+  useEffect(() => {
+    const unsub = watchDevices(undefined, setItems)
+    listDepartments().then((ds: Department[]) => setDeptMap(Object.fromEntries(ds.map(d => [d.id, d.name]))))
+    return () => unsub()
+  }, [])
 
   const filtered = useMemo(() => {
     const s = q.trim().toLowerCase()
@@ -62,7 +66,7 @@ export default function ManageDevicesPage() {
       </div>
       <BottomNav />
       <Modal open={open} title={edit ? 'Edit Device' : 'New Device'} onClose={() => setOpen(false)}>
-        <DeviceForm initial={edit || undefined} onSaved={() => { setOpen(false); setEdit(null); load() }} />
+        <DeviceForm initial={edit || undefined} onSaved={() => { setOpen(false); setEdit(null); }} />
       </Modal>
     </div>
   )
