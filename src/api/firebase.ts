@@ -7,7 +7,7 @@ const firebaseConfig = {
   apiKey: 'AIzaSyCAKDtEGNZ7dWkD7n2ySUkShlb-lkLk9aA',
   authDomain: 'meditrack-sa.firebaseapp.com',
   projectId: 'meditrack-sa',
-  storageBucket: 'meditrack-sa.firebasestorage.app',
+  storageBucket: 'meditrack-sa.appspot.com',
   messagingSenderId: '117548795716',
   appId: '1:117548795716:web:2dfcc4a8717ab283d43911',
   measurementId: 'G-R2RLMV8V4C',
