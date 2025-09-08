@@ -33,7 +33,7 @@ export default function Sidebar() {
           </button>
         </div>
         <ul>
-          {(role === 'admin' || role === 'mgmt') && <Item to="/admin" label="Dashboard" icon={<LayoutDashboard size={18} />} />}
+
           {role === 'admin' && <Item to="/admin/devices" label="Manage devices" icon={<Wrench size={18} />} />}
           {role === 'admin' && <Item to="/admin/departments" label="Departments" icon={<Building2 size={18} />} />}
           {role === 'admin' && <Item to="/admin/users" label="Users" icon={<Users size={18} />} />}
