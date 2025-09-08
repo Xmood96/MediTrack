@@ -11,12 +11,14 @@ import SubmitReportPage from '../pages/deptUser/SubmitReportPage'
 import ManagementDevicesPage from '../pages/management/ManagementDevicesPage'
 import ManagementReportsPage from '../pages/management/ManagementReportsPage'
 import type { Role } from '../Types'
+import AccountInactivePage from '../pages/AccountInactivePage'
 
 export default function AppRoutes() {
   return (
     <BrowserRouter>
       <Routes>
         <Route path="/login" element={<LoginPage />} />
+        <Route path="/account-inactive" element={<AccountInactivePage />} />
 
         <Route element={<ProtectedRoute allow={['admin'] as Role[]} />}>
           <Route path="/admin" element={<AdminDashboardPage />} />
