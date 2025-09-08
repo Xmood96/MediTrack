@@ -60,13 +60,21 @@ export async function getReport(id: string) {
 
 export async function createReport(input: ReportInput) {
   const now = Timestamp.now().toDate()
-  const refDoc = await addDoc(col, {
-    ...input,
+  const docData: any = {
+    deviceId: input.deviceId,
+    departmentId: input.departmentId,
+    raisedBy: input.raisedBy,
+    priority: input.priority,
+    subject: input.subject,
+    description: input.description || '',
     status: 'open',
     timeline: [{ by: input.raisedBy, at: now, note: 'Report created', statusChange: 'open' }],
     createdAt: now,
     updatedAt: now,
-  })
+  }
+  if (input.assignedTo) docData.assignedTo = input.assignedTo
+  if (input.spareParts) docData.spareParts = input.spareParts
+  const refDoc = await addDoc(col, docData)
   return refDoc.id
 }
 
