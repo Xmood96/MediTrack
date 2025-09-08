@@ -5,6 +5,7 @@ import { listDepartments } from '../../api/departmentService'
 import { listUsers } from '../../api/userService'
 import { listSpareParts } from '../../api/sparePartService'
 import { useAuthContext } from '../../context/AuthContext'
+import ErrorBanner from '../common/ErrorBanner'
 
 export default function ReportForm({ departmentId, deviceId, raisedBy, onSubmitted }: { departmentId: string; deviceId?: string; raisedBy: string; onSubmitted: () => void }) {
   const { profile, user } = useAuthContext()
@@ -14,6 +15,7 @@ export default function ReportForm({ departmentId, deviceId, raisedBy, onSubmitt
   const [description, setDescription] = useState('')
   const [priority, setPriority] = useState<'low' | 'medium' | 'high'>('medium')
   const [saving, setSaving] = useState(false)
+  const [error, setError] = useState('')
 
   const [deptCode, setDeptCode] = useState('')
   const [rawCode, setRawCode] = useState('')
@@ -30,18 +32,41 @@ export default function ReportForm({ departmentId, deviceId, raisedBy, onSubmitt
   const [devicesList, setDevicesList] = useState<any[]>([])
 
   useEffect(() => {
-    listDepartments().then((ds) => {
-      const d = ds.find((x) => x.id === departmentId)
-      setDeptCode(d?.code?.trim() || '')
-    })
+    let mounted = true
+    ;(async () => {
+      try {
+        const ds = await listDepartments()
+        if (!mounted) return
+        const d = ds.find((x) => x.id === departmentId)
+        setDeptCode(d?.code?.trim() || '')
+      } catch (err: any) {
+        console.error('Failed to load departments', err)
+        setError('Network error: Failed to reach Firestore. Check your network or Firebase configuration.')
+      }
+    })()
+    return () => { mounted = false }
   }, [departmentId])
 
   useEffect(() => {
-    if (isAdmin) {
-      listUsers().then((us) => setTechUsers(us.filter((u: any) => u.role === 'tech' && u.active !== false))).catch(() => {})
-      listSpareParts().then((s) => setSpareParts(s)).catch(() => {})
-      listDevices({ departmentId }).then((ds) => setDevicesList(ds)).catch(() => {})
-    }
+    if (!isAdmin) return
+    let mounted = true
+    ;(async () => {
+      try {
+        const us = await listUsers()
+        if (!mounted) return
+        setTechUsers(us.filter((u: any) => u.role === 'tech' && u.active !== false))
+        const s = await listSpareParts()
+        if (!mounted) return
+        setSpareParts(s)
+        const ds = await listDevices({ departmentId })
+        if (!mounted) return
+        setDevicesList(ds)
+      } catch (err: any) {
+        console.error('Failed to load admin data for report form', err)
+        setError('Network error: Failed to reach Firestore. Check your network or Firebase configuration.')
+      }
+    })()
+    return () => { mounted = false }
   }, [isAdmin, departmentId])
 
   useEffect(() => {
@@ -54,7 +79,7 @@ export default function ReportForm({ departmentId, deviceId, raisedBy, onSubmitt
         if (canceled) return
         if (dev) setMatchedDevice(dev)
         else setMatchedDevice(null)
-      }).catch(() => { if (!canceled) setMatchedDevice(null) })
+      }).catch((err) => { if (!canceled) { console.error('Device lookup failed', err); setMatchedDevice(null); setError('Network error: Failed to reach Firestore. Check your network or Firebase configuration.') } })
     } else {
       setMatchedDevice(null)
     }
@@ -98,11 +123,16 @@ export default function ReportForm({ departmentId, deviceId, raisedBy, onSubmitt
       onSubmitted()
       setSubject(''); setDescription(''); setPriority('medium'); setRawCode(''); setDisplayCode(''); setMatchedDevice(null)
       setAssignedTo(''); setSpareSelection([])
+      setError('')
+    } catch (err: any) {
+      console.error('Failed to submit report', err)
+      setError('Failed to submit report. Check network or try again.')
     } finally { setSaving(false) }
   }
 
   return (
     <form onSubmit={submit} className="space-y-4">
+      {error && <ErrorBanner message={error} />}
       <label className="form-control">
         <span className="label-text">Device Code</span>
         <input className="input input-bordered" value={displayCode} onChange={(e) => onCodeInput(e.target.value)} placeholder={deptCode ? `${deptCode}-001` : 'Device code'} />
