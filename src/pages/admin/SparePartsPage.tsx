@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import Sidebar from '../../components/common/Sidebar'
 import BottomNav from '../../components/common/BottomNav'
 import DataTable from '../../components/common/DataTable'
@@ -14,6 +15,8 @@ export default function SparePartsPage() {
   const [editId, setEditId] = useState<string | null>(null)
   const [name, setName] = useState('')
   const [quantity, setQuantity] = useState<number | ''>('')
+  const [pageSize, setPageSize] = useState(10)
+  const [currentPage, setCurrentPage] = useState(1)
 
   async function load() { setItems(await listSpareParts()) }
   useEffect(() => {
@@ -27,6 +30,14 @@ export default function SparePartsPage() {
     return items.filter((r) => [r.name, String(r.quantity)].some((v: string) => (v || '').toLowerCase().includes(s)))
   }, [items, q])
 
+  // pagination
+  useEffect(() => { setCurrentPage(1) }, [q, pageSize])
+  const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize))
+  const pageData = useMemo(() => {
+    const start = (currentPage - 1) * pageSize
+    return filtered.slice(start, start + pageSize)
+  }, [filtered, currentPage, pageSize])
+
   async function save(e: React.FormEvent) {
     e.preventDefault()
     const qty = quantity === '' ? 0 : Number(quantity)
@@ -34,6 +45,64 @@ export default function SparePartsPage() {
     if (editId) await updateSparePart(editId, { name, quantity: qty })
     else await createSparePart({ name, quantity: qty })
     setEditId(null); setName(''); setQuantity(''); setOpen(false); load()
+  }
+
+  function escapeHtml(s: string) {
+    return s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
+  }
+
+  function exportPdf() {
+    try {
+      const rows = (filtered).map(r => `
+        <tr>
+          <td>${escapeHtml(r.name || '')}</td>
+          <td>${escapeHtml(String(r.quantity || ''))}</td>
+          <td>${escapeHtml(r.createdAt ? new Date(r.createdAt).toLocaleString() : '')}</td>
+        </tr>
+      `).join('\n')
+
+      const html = `<!doctype html>
+        <html>
+        <head>
+          <meta charset="utf-8" />
+          <title>Spare Parts</title>
+          <style>
+            body { font-family: Arial, Helvetica, sans-serif; padding: 20px; }
+            h1 { margin-bottom: 0.5rem }
+            table { width: 100%; border-collapse: collapse; margin-top: 10px }
+            th, td { border: 1px solid #ddd; padding: 8px; font-size: 12px }
+            th { background: #f4f4f4; }
+          </style>
+        </head>
+        <body>
+          <h1>Spare Parts</h1>
+          <div>Generated: ${new Date().toLocaleString()}</div>
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Quantity</th>
+                <th>Created</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rows}
+            </tbody>
+          </table>
+        </body>
+        </html>`
+
+      const w = window.open('', '_blank')
+      if (!w) { alert('Please allow popups to export PDF') ; return }
+      w.document.open()
+      w.document.write(html)
+      w.document.close()
+      w.focus()
+      setTimeout(() => { w.print(); }, 500)
+    } catch (err) {
+      console.error('Failed to export spare parts to PDF', err)
+      alert('Failed to export PDF')
+    }
   }
 
   return (
