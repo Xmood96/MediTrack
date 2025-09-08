@@ -28,8 +28,17 @@ export async function removeDepartment(id: string) {
 }
 
 export function watchDepartments(cb: (rows: Department[]) => void) {
-  const q = query(col, orderBy('name'))
-  return onSnapshot(q, (snap) => cb(snap.docs.map((d) => ({ id: d.id, ...(d.data() as any) } as Department))))
+  try {
+    const q = query(col, orderBy('name'))
+    const unsub = onSnapshot(q, (snap) => cb(snap.docs.map((d) => ({ id: d.id, ...(d.data() as any) } as Department))), (err) => {
+      console.error('Realtime departments subscription failed. Check Firebase config and network.', err)
+      cb([])
+    })
+    return unsub
+  } catch (err) {
+    console.error('Failed to start realtime departments listener', err)
+    return () => {}
+  }
 }
 
 export async function getOrCreateAdministrationDepartmentId(): Promise<string> {
