@@ -86,6 +86,8 @@ export default function ManageDevicesPage() {
                 </select>
               </label>
 
+              <button className="btn btn-outline gap-2" onClick={() => exportPdf()}><svg width="16" height="16" className="lucide lucide-file-text"><path d="" /></svg> Export PDF</button>
+
               <button className="btn btn-primary gap-2" onClick={() => { setEdit(null); setOpen(true) }}><Plus size={16} /> Add</button>
             </div>
           </div>
