@@ -152,17 +152,21 @@ export default function SparePartsPage() {
       <BottomNav />
 
       <Modal open={open} title={editId ? 'Edit Spare part' : 'Add Spare part'} onClose={() => { setOpen(false); setEditId(null) }}>
-        <form onSubmit={save} className="space-y-4">
-          <label className="form-control">
-            <span className="label-text">Name</span>
-            <input className="input input-bordered" value={name} onChange={(e) => setName(e.target.value)} required />
-          </label>
-          <label className="form-control">
-            <span className="label-text">Quantity</span>
-            <input type="number" min={0} className="input input-bordered" value={quantity} onChange={(e) => setQuantity(e.target.value === '' ? '' : Number(e.target.value))} required />
-          </label>
-          <button className="btn btn-primary" type="submit">Save</button>
-        </form>
+        {!isMgmt ? (
+          <form onSubmit={save} className="space-y-4">
+            <label className="form-control">
+              <span className="label-text">Name</span>
+              <input className="input input-bordered" value={name} onChange={(e) => setName(e.target.value)} required />
+            </label>
+            <label className="form-control">
+              <span className="label-text">Quantity</span>
+              <input type="number" min={0} className="input input-bordered" value={quantity} onChange={(e) => setQuantity(e.target.value === '' ? '' : Number(e.target.value))} required />
+            </label>
+            <button className="btn btn-primary" type="submit">Save</button>
+          </form>
+        ) : (
+          <div className="text-sm">Management users cannot modify spare parts here. Please contact an admin for changes.</div>
+        )}
       </Modal>
     </div>
   )
