@@ -10,7 +10,8 @@ import { getDevice } from '../../api/deviceService'
 import { useAuthContext } from '../../context/AuthContext'
 
 export default function Reports() {
-  const { user } = useAuthContext()
+  const { user, profile } = useAuthContext()
+  const readonlyForMgmt = profile.role === 'mgmt'
   const [rows, setRows] = useState<any[]>([])
   const [q, setQ] = useState('')
   const [statusFilter, setStatusFilter] = useState<string>('')
