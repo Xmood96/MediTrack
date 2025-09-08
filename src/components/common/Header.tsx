@@ -1,14 +1,33 @@
 import { useAuthContext } from '../../context/AuthContext'
-import { LogOut, UserCircle, Moon, Sun } from 'lucide-react'
+import { LogOut, UserCircle, Moon, Sun, ClipboardList, Wrench } from 'lucide-react'
 import { useEffect, useState } from 'react'
+import { listReports } from '../../api/reportService'
+import { listDevices } from '../../api/deviceService'
 
 export default function Header() {
-  const { user, signOutApp } = useAuthContext()
+  const { user, signOutApp, profile } = useAuthContext()
   const [theme, setTheme] = useState<string>(() => localStorage.getItem('theme') || 'meditrack')
+  const [reportItems, setReportItems] = useState<any[]>([])
+  const [ppmItems, setPpmItems] = useState<any[]>([])
+
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme)
     localStorage.setItem('theme', theme)
   }, [theme])
+
+  useEffect(() => {
+    if (profile.role === 'admin') {
+      ;(async () => {
+        const rs = await listReports()
+        const open = rs.filter((r: any) => r.status === 'open').slice(0, 5)
+        setReportItems(open)
+        const ds = await listDevices()
+        const now = new Date(); const soon = new Date(now.getTime() + 7 * 86400000)
+        const near = ds.filter((d: any) => d.nextPpm && new Date(d.nextPpm) <= soon).slice(0, 5)
+        setPpmItems(near)
+      })()
+    }
+  }, [profile.role])
 
   const toggleTheme = () => setTheme((t) => (t === 'meditrack' ? 'meditrack-dark' : 'meditrack'))
 
@@ -16,6 +35,43 @@ export default function Header() {
     <header className="navbar bg-base-100 border-b sticky top-0 z-40">
       <div className="flex-1 px-2 text-lg font-semibold">MediTrack</div>
       <div className="flex-none flex items-center gap-1">
+        {profile.role === 'admin' && (
+          <>
+            <div className="dropdown dropdown-end">
+              <div tabIndex={0} role="button" className="btn btn-ghost btn-circle indicator" aria-label="Reports notifications">
+                <span className="indicator-item badge badge-primary badge-sm">{reportItems.length}</span>
+                <ClipboardList size={18} />
+              </div>
+              <div tabIndex={0} className="dropdown-content menu bg-base-100 rounded-box z-[1] w-72 p-2 shadow">
+                <div className="menu-title">Open reports</div>
+                {reportItems.map((r) => (
+                  <div key={r.id} className="px-2 py-1 text-sm">
+                    <div className="font-medium truncate">{r.subject}</div>
+                    <div className="opacity-70">{r.priority} · {r.departmentId}</div>
+                  </div>
+                ))}
+                {!reportItems.length && <div className="px-2 py-2 text-sm opacity-70">No open reports</div>}
+              </div>
+            </div>
+            <div className="dropdown dropdown-end">
+              <div tabIndex={0} role="button" className="btn btn-ghost btn-circle indicator" aria-label="PPM notifications">
+                <span className="indicator-item badge badge-warning badge-sm">{ppmItems.length}</span>
+                <Wrench size={18} />
+              </div>
+              <div tabIndex={0} className="dropdown-content menu bg-base-100 rounded-box z-[1] w-72 p-2 shadow">
+                <div className="menu-title">Upcoming PPM (7 days)</div>
+                {ppmItems.map((d) => (
+                  <div key={d.id} className="px-2 py-1 text-sm">
+                    <div className="font-medium truncate">{d.name}</div>
+                    <div className="opacity-70">Due {new Date(d.nextPpm).toLocaleDateString()}</div>
+                  </div>
+                ))}
+                {!ppmItems.length && <div className="px-2 py-2 text-sm opacity-70">No upcoming PPM</div>}
+              </div>
+            </div>
+          </>
+        )}
+
         <button className="btn btn-ghost btn-circle" aria-label="Toggle theme" onClick={toggleTheme}>
           {theme === 'meditrack' ? <Moon size={18} /> : <Sun size={18} />}
         </button>
