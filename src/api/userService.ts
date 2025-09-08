@@ -5,8 +5,13 @@ import type { Role } from '../Types'
 const col = collection(db, 'users')
 
 export async function listUsers() {
-  const snap = await getDocs(query(col, orderBy('email')))
-  return snap.docs.map((d) => ({ id: d.id, ...(d.data() as any) }))
+  try {
+    const snap = await getDocs(query(col, orderBy('email')))
+    return snap.docs.map((d) => ({ id: d.id, ...(d.data() as any) }))
+  } catch (err) {
+    console.error('Failed to fetch users from Firestore. Check Firebase config and network.', err)
+    return []
+  }
 }
 
 export async function setUserRole(id: string, role: Role) {
