@@ -92,24 +92,44 @@ export function watchReports(departmentId: string | undefined, cb: (rows: any[])
     const q = departmentId
       ? query(col, where('departmentId', '==', departmentId), orderBy('createdAt', 'desc'))
       : query(col, orderBy('createdAt', 'desc'))
+    let cleanup = () => {}
     const unsub = onSnapshot(q, (snap) => cb(snap.docs.map((d) => ({ id: d.id, ...(normalizeReportData(d.data() as any)) }))), (err) => {
-      console.error('Realtime reports subscription failed. Check Firebase config and network.', err)
+      console.error('Realtime reports subscription failed. Falling back to polling. Check Firebase config and network.', err)
       try {
         const m = String(err?.message || err)
         const urlMatch = m.match(/https?:\/\/[^\s)]+/)
         if (urlMatch) {
           console.error('Firestore index required. Create it here:', urlMatch[0])
-        } else if (m.toLowerCase().includes('index')) {
-          console.error('Firestore composite index required for this query. Visit the Firebase console to create the index.')
         }
-      } catch (e) {
-        // ignore
+      } catch (e) { /* ignore */ }
+      // start polling fallback
+      let mounted = true
+      const poll = async () => {
+        try {
+          const rows = await listReports(departmentId)
+          if (mounted) cb(rows)
+        } catch (e) {
+          // ignore
+        }
       }
-      cb([])
+      poll()
+      const id = window.setInterval(poll, 5000)
+      cleanup = () => { try { unsub() } catch {} ; mounted = false; clearInterval(id) }
     })
-    return unsub
+    cleanup = () => { try { unsub() } catch {} }
+    return () => cleanup()
   } catch (err) {
     console.error('Failed to start realtime reports listener', err)
-    return () => {}
+    // fallback to polling only
+    let mounted = true
+    const poll = async () => {
+      try {
+        const rows = await listReports(departmentId)
+        if (mounted) cb(rows)
+      } catch (e) {}
+    }
+    poll()
+    const id = window.setInterval(poll, 5000)
+    return () => { mounted = false; clearInterval(id) }
   }
 }
