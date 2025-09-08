@@ -8,10 +8,17 @@ function App() {
   const [error, setError] = useState('')
 
   useEffect(() => {
+    const shouldIgnore = (m: string) => {
+      const mm = m.toLowerCase()
+      if (mm.includes('readablestream') || mm.includes('getreader') || mm.includes('readablestreamdefaultreader')) return true
+      return false
+    }
+
     const onRejection = (ev: PromiseRejectionEvent) => {
       try {
         const reason = (ev && (ev.reason || ev.detail)) || ev
         const msg = typeof reason === 'string' ? reason : (reason && reason.message) || String(reason)
+        if (shouldIgnore(msg)) return console.warn('Ignored internal stream error:', msg)
         if (msg.toLowerCase().includes('failed to fetch') || msg.toLowerCase().includes('network')) {
           setError('Network error: Failed to reach Firestore. Check your network, firewall, or Firebase configuration.')
         } else {
@@ -24,6 +31,7 @@ function App() {
     const onError = (ev: ErrorEvent) => {
       try {
         const msg = ev?.message || 'An unexpected error occurred'
+        if (shouldIgnore(msg)) return console.warn('Ignored internal stream error:', msg)
         if (msg.toLowerCase().includes('failed to fetch') || msg.toLowerCase().includes('network')) {
           setError('Network error: Failed to reach Firestore. Check your network, firewall, or Firebase configuration.')
         } else {
