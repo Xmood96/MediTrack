@@ -43,7 +43,12 @@ export default function Reports() {
       ds.forEach((d: any) => { m[d.id] = d })
       setDeptMap(m)
     }).catch(() => {})
-    listUsers().then((us) => setTechUsers(us.filter((u: any) => u.role === 'tech' && u.active !== false))).catch(() => {})
+    listUsers().then((us) => {
+      setTechUsers(us.filter((u: any) => u.role === 'tech' && u.active !== false))
+      const um: Record<string, any> = {}
+      us.forEach((u: any) => { um[u.id] = u })
+      setUsersMap(um)
+    }).catch(() => {})
     listSpareParts().then((s) => setSpareParts(s)).catch(() => {})
   }, [])
 
