@@ -37,7 +37,7 @@ export default function Sidebar() {
           {role === 'admin' && <Item to="/admin/devices" label="Manage devices" icon={<Wrench size={18} />} />}
           {role === 'admin' && <Item to="/admin/departments" label="Departments" icon={<Building2 size={18} />} />}
           {role === 'admin' && <Item to="/admin/users" label="Users" icon={<Users size={18} />} />}
-          {role === 'admin' && <Item to="/admin/spare-parts" label="Spare parts" icon={<Boxes size={18} />} />}
+          {(role === 'admin' || role === 'mgmt') && <Item to="/admin/spare-parts" label="Spare parts" icon={<Boxes size={18} />} />}
           {(role === 'admin' || role === 'mgmt') && <Item to={role === 'mgmt' ? '/management/reports' : '/admin/reports'} label="Reports" icon={<ClipboardList size={18} />} />}
           {role === 'mgmt' && <Item to="/management/devices" label="All Devices" icon={<Package size={18} />} />}
           {(role === 'admin') && <Item to="/devices" label="Devices" icon={<Package size={18} />} />}
