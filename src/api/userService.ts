@@ -46,6 +46,15 @@ export async function createUserRecord(id: string, email: string, role: Role, de
 }
 
 export function watchUsers(cb: (rows: any[]) => void) {
-  const q = query(col, orderBy('email'))
-  return onSnapshot(q, (snap) => cb(snap.docs.map((d) => ({ id: d.id, ...(d.data() as any) }))))
+  try {
+    const q = query(col, orderBy('email'))
+    const unsub = onSnapshot(q, (snap) => cb(snap.docs.map((d) => ({ id: d.id, ...(d.data() as any) }))), (err) => {
+      console.error('Realtime users subscription failed. Check Firebase config and network.', err)
+      cb([])
+    })
+    return unsub
+  } catch (err) {
+    console.error('Failed to start realtime users listener', err)
+    return () => {}
+  }
 }
