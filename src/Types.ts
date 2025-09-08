@@ -1,6 +1,6 @@
 export type Role = 'admin' | 'deptUser' | 'mgmt' | 'tech';
 
-export interface Department { id: string; name: string; code?: string; active: boolean; }
+export interface Department { id: string; name: string; code?: string; active: boolean; hidden?: boolean; }
 
 export interface Device {
   id: string;
