@@ -32,6 +32,10 @@ export default function AppRoutes() {
           <Route path="/admin/reports" element={<ReportsPage />} />
         </Route>
 
+        <Route element={<ProtectedRoute allow={['admin','mgmt'] as Role[]} />}>
+          <Route path="/admin/spare-parts" element={<SparePartsPage />} />
+        </Route>
+
         <Route element={<ProtectedRoute allow={['deptUser', 'admin', 'mgmt'] as Role[]} />}>
           <Route path="/devices" element={<DepartmentDeviceListPage />} />
           <Route path="/reports" element={<ReportsListPage />} />
