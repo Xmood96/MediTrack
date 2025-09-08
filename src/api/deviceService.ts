@@ -150,6 +150,17 @@ export function watchDevices(
       cb(items)
     }, (error) => {
       console.error('Realtime devices subscription failed. Check Firebase config and network.', error)
+      try {
+        const m = String(error?.message || error)
+        const urlMatch = m.match(/https?:\/\/[^\s)]+/)
+        if (urlMatch) {
+          console.error('Firestore index required. Create it here:', urlMatch[0])
+        } else if (m.toLowerCase().includes('index')) {
+          console.error('Firestore composite index required for this query. Visit the Firebase console to create the index.')
+        }
+      } catch (e) {
+        // ignore
+      }
       cb([])
     })
     return unsub
