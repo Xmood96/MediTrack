@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuthContext } from '../context/AuthContext'
 import { Mail, Lock, Eye, EyeOff } from 'lucide-react'
+import { motion } from 'framer-motion'
 
 export default function LoginPage() {
   const { signIn, user, profile } = useAuthContext()
