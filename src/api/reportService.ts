@@ -52,8 +52,17 @@ export async function removeReport(id: string) {
 }
 
 export function watchReports(departmentId: string | undefined, cb: (rows: any[]) => void) {
-  const q = departmentId
-    ? query(col, where('departmentId', '==', departmentId), orderBy('createdAt', 'desc'))
-    : query(col, orderBy('createdAt', 'desc'))
-  return onSnapshot(q, (snap) => cb(snap.docs.map((d) => ({ id: d.id, ...(d.data() as any) }))))
+  try {
+    const q = departmentId
+      ? query(col, where('departmentId', '==', departmentId), orderBy('createdAt', 'desc'))
+      : query(col, orderBy('createdAt', 'desc'))
+    const unsub = onSnapshot(q, (snap) => cb(snap.docs.map((d) => ({ id: d.id, ...(d.data() as any) }))), (err) => {
+      console.error('Realtime reports subscription failed. Check Firebase config and network.', err)
+      cb([])
+    })
+    return unsub
+  } catch (err) {
+    console.error('Failed to start realtime reports listener', err)
+    return () => {}
+  }
 }
