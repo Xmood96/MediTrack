@@ -45,6 +45,12 @@ export default function Reports() {
     listSpareParts().then((s) => setSpareParts(s)).catch(() => {})
   }, [])
 
+  const spareFiltered = useMemo(() => {
+    const q = spareQuery.trim().toLowerCase()
+    if (!q) return []
+    return spareParts.filter((p) => p.name.toLowerCase().includes(q))
+  }, [spareParts, spareQuery])
+
   const filtered = useMemo(() => {
     const s = q.trim().toLowerCase()
     return rows.filter((r) => {
@@ -180,14 +186,17 @@ export default function Reports() {
             <div>
               <label className="label"><span className="label-text">Add spare parts</span></label>
               <input placeholder="Search spare parts by name" className="input input-bordered w-full mb-2" value={spareQuery} onChange={(e) => setSpareQuery(e.target.value)} />
-              <div className="max-h-40 overflow-auto border rounded p-2">
-                {spareParts.filter((p) => p.name.toLowerCase().includes(spareQuery.trim().toLowerCase())).map((p) => (
-                  <div key={p.id} className="flex items-center justify-between py-1">
-                    <div className="text-sm">{p.name} <span className="opacity-60 text-xs">({p.quantity})</span></div>
-                    <button className="btn btn-xs btn-outline" onClick={() => addSpare(p)}>Add</button>
-                  </div>
-                ))}
-                {!spareParts.length && <div className="text-sm opacity-70">No spare parts</div>}
+              <div className="max-h-48 overflow-y-auto border rounded p-2 divide-y divide-base-200">
+                {spareQuery.trim().length === 0 ? (
+                  <div className="text-sm opacity-60 p-2">Type to search spare parts</div>
+                ) : (
+                  spareFiltered.length ? spareFiltered.map((p) => (
+                    <div key={p.id} className="flex items-center justify-between py-2">
+                      <div className="text-sm">{p.name} <span className="opacity-60 text-xs">({p.quantity})</span></div>
+                      <button className="btn btn-xs btn-outline" onClick={() => addSpare(p)}>Add</button>
+                    </div>
+                  )) : <div className="text-sm opacity-70 p-2">No spare parts match</div>
+                )}
               </div>
               <div className="mt-2 space-y-2">
                 {spareSelection.map((s) => (
