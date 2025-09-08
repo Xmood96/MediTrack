@@ -261,11 +261,11 @@ export default function Reports() {
                       <div class="row"><strong>Department:</strong> ${deptMap[selected.departmentId]?.code || deptMap[selected.departmentId]?.name || selected.departmentId}</div>
                       <div class="row"><strong>Priority:</strong> ${selected.priority}</div>
                       <div class="row"><strong>Status:</strong> Closed</div>
-                      <div class="row"><strong>Handled by:</strong> ${selected.handledBy || selected.assignedTo || '-'}</div>
+                      <div class="row"><strong>Handled by:</strong> ${resolveActor(selected.handledBy || selected.assignedTo)}</div>
                       <div class="row"><strong>Created:</strong> ${selected.createdAt ? new Date(selected.createdAt).toLocaleString() : '-'}</div>
                       ${selected.description ? `<div class="row"><strong>Description:</strong><div>${String(selected.description).replace(/\n/g,'<br/>')}</div></div>` : ''}
                       ${selected.spareParts && selected.spareParts.length ? `<div class="row"><strong>Spare parts:</strong><ul>${selected.spareParts.map((s: any)=>`<li>${s.name} — qty: ${s.qty}</li>`).join('')}</ul></div>` : ''}
-                      ${selected.timeline && selected.timeline.length ? `<div class="row"><strong>Timeline/Notes:</strong><ul>${selected.timeline.map((t: any)=>`<li>${t.note ? `${t.note} — ${t.by || ''} (${t.at ? new Date(t.at).toLocaleString() : ''})` : (t.statusChange?`Status: ${t.statusChange} — ${t.by||''} (${t.at?new Date(t.at).toLocaleString():''})`:'')}</li>`).join('')}</ul></div>` : ''}
+                      ${selected.timeline && selected.timeline.length ? `<div class="row"><strong>Timeline/Notes:</strong><ul>${selected.timeline.map((t: any)=>`<li>${t.note ? `${t.note} — ${resolveActor(t.by)} (${t.at ? new Date(t.at).toLocaleString() : ''})` : (t.statusChange?`Status: ${t.statusChange} — ${resolveActor(t.by)||''} (${t.at?new Date(t.at).toLocaleString():''})`:'')}</li>`).join('')}</ul></div>` : ''}
                       </body></html>`
                     const w = window.open('', '_blank')
                     if (!w) return
