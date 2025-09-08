@@ -215,7 +215,7 @@ export default function Reports() {
                 <div className="text-sm">Department: <span className="font-semibold">{deptMap[selected.departmentId]?.code || deptMap[selected.departmentId]?.name || selected.departmentId}</span></div>
                 <div className="text-sm">Priority: <span className={`px-2 py-1 rounded text-xs font-semibold ${priorityColor(selected.priority)}`}>{selected.priority}</span></div>
                 <div className="text-sm">Status: <span className={`px-2 py-1 rounded text-xs font-semibold ${statusColor('closed')}`}>Closed</span></div>
-                <div className="text-sm">Handled by: <span className="font-semibold">{selected.handledBy || selected.assignedTo || '-'}</span></div>
+                <div className="text-sm">Handled by: <span className="font-semibold">{resolveActor(selected.handledBy || selected.assignedTo)}</span></div>
                 <div className="text-sm">Created: <span className="font-semibold">{selected.createdAt ? new Date(selected.createdAt).toLocaleString() : '-'}</span></div>
                 {selected.timeline && selected.timeline.length > 0 && (
                   <div className="text-sm">Notes:
