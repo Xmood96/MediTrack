@@ -123,18 +123,18 @@ export default function SparePartsPage() {
                 <input className="grow" placeholder="Search spare parts" value={q} onChange={(e) => setQ(e.target.value)} />
               </label>
               <button className="btn btn-outline gap-2" onClick={() => exportPdf()}><svg width="16" height="16" className="lucide lucide-file-text"><path d="" /></svg> Export PDF</button>
-              <button className="btn btn-primary gap-2" onClick={() => { setEditId(null); setName(''); setQuantity(''); setOpen(true) }}><Plus size={16} /> Add</button>
+              {!isMgmt && <button className="btn btn-primary gap-2" onClick={() => { setEditId(null); setName(''); setQuantity(''); setOpen(true) }}><Plus size={16} /> Add</button>}
             </div>
           </div>
           <DataTable data={pageData} columns={[
             { key: 'name', header: 'Name' },
             { key: 'quantity', header: 'Quantity' },
-            { key: 'id', header: 'Actions', render: (r) => (
+            ...(isMgmt ? [] : [{ key: 'id', header: 'Actions', render: (r) => (
               <div className="flex gap-2">
                 <button className="btn btn-ghost btn-xs" onClick={() => { setEditId(r.id); setName(r.name); setQuantity(r.quantity); setOpen(true) }}>Edit</button>
                 <button className="btn btn-ghost btn-xs text-error" onClick={async () => { if (confirm('Delete this spare part?')) { await removeSparePart(r.id); load() } }}>Delete</button>
               </div>
-            ) },
+            ) }])
           ]} />
 
           <div className="flex items-center justify-between px-2">
