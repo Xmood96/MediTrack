@@ -50,7 +50,8 @@ export async function createDevice(input: Omit<Device, 'id' | 'createdAt' | 'upd
     const { files, ...rest } = input as any
     const cleaned: any = {}
     Object.keys(rest).forEach((k) => { if (rest[k] !== undefined) cleaned[k] = rest[k] })
-    const refDoc = await addDoc(col, { ...cleaned, attachments, createdAt: now, updatedAt: now })
+    const sanitized = sanitizeDates(cleaned)
+    const refDoc = await addDoc(col, { ...sanitized, attachments, createdAt: now, updatedAt: now })
     return refDoc.id
   } catch (err) {
     console.error('Failed to create device', err)
