@@ -17,7 +17,16 @@ export async function listSpareParts() {
 }
 
 export function watchSpareParts(cb: (rows: any[]) => void) {
-  return onSnapshot(query(col, orderBy('name')), (snap) => cb(snap.docs.map((d) => ({ id: d.id, ...(d.data() as any) }))))
+  try {
+    const unsub = onSnapshot(query(col, orderBy('name')), (snap) => cb(snap.docs.map((d) => ({ id: d.id, ...(d.data() as any) }))), (err) => {
+      console.error('Realtime spare parts subscription failed. Check Firebase config and network.', err)
+      cb([])
+    })
+    return unsub
+  } catch (err) {
+    console.error('Failed to start realtime spare parts listener', err)
+    return () => {}
+  }
 }
 
 export async function createSparePart(input: SparePartInput) {
