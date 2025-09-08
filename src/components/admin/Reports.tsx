@@ -198,63 +198,124 @@ export default function Reports() {
       <Modal open={open} title={selected ? `Report: ${selected.subject}` : 'Report'} onClose={() => setOpen(false)}>
         {selected && (
           <div className="space-y-3">
-            <div className="text-sm">Device: <span className="font-semibold">{deviceName || selected.deviceId || '-'}</span></div>
-            <div className="text-sm">Department: <span className="font-semibold">{deptMap[selected.departmentId]?.code || deptMap[selected.departmentId]?.name || selected.departmentId}</span></div>
-            <div className="text-sm">Priority: <span className={`px-2 py-1 rounded text-xs font-semibold ${priorityColor(selected.priority)}`}>{selected.priority}</span></div>
-            <div className="text-sm">Status: <span className={`px-2 py-1 rounded text-xs font-semibold ${statusColor(selected.status)}`}>{selected.status}</span></div>
-            <div className="pt-2">
-              <label className="label"><span className="label-text">Assign to (tech)</span></label>
-              <select className="select select-bordered w-full" value={assignedTo} onChange={(e) => setAssignedTo(e.target.value)}>
-                <option value="">Manager handle</option>
-                {techUsers.map((t) => <option key={t.id} value={t.id}>{t.name || t.email}</option>)}
-              </select>
-            </div>
+            {/* always show description if exists */}
+            {selected.description && <div className="text-sm"><strong>Description:</strong> <div className="mt-1 text-gray-700">{selected.description}</div></div>}
 
-            <div>
-              <label className="label"><span className="label-text">Add spare parts</span></label>
-              <input placeholder="Search spare parts by name" className="input input-bordered w-full mb-2" value={spareQuery} onChange={(e) => setSpareQuery(e.target.value)} />
-              <div className="max-h-48 overflow-y-auto border rounded p-2 divide-y divide-base-200">
-                {spareQuery.trim().length === 0 ? (
-                  <div className="text-sm opacity-60 p-2">Type to search spare parts</div>
-                ) : (
-                  spareFiltered.length ? spareFiltered.map((p) => (
-                    <div key={p.id} className="flex items-center justify-between py-2">
-                      <div className="text-sm">{p.name} <span className="opacity-60 text-xs">({p.quantity})</span></div>
-                      <button className="btn btn-xs btn-outline" onClick={() => addSpare(p)}>Add</button>
-                    </div>
-                  )) : <div className="text-sm opacity-70 p-2">No spare parts match</div>
-                )}
-              </div>
-              <div className="mt-2 space-y-2">
-                {spareSelection.map((s) => (
-                  <div key={s.id} className="flex items-center gap-2">
-                    <div className="grow">{s.name}</div>
-                    <input type="number" min={0} className="input input-sm w-20" value={String(s.qty)} onChange={(e) => updateSpareQty(s.id, Number(e.target.value))} />
-                    <button className="btn btn-xs btn-error" onClick={() => removeSpare(s.id)}>Remove</button>
+            {/* if report already closed -> read-only summary + export */}
+            {selected.status === 'closed' ? (
+              <div className="space-y-2">
+                <div className="text-sm">Device code: <span className="font-semibold">{deviceCodes[selected.deviceId] || selected.deviceId || '-'}</span></div>
+                <div className="text-sm">Device name: <span className="font-semibold">{deviceName || '-'}</span></div>
+                <div className="text-sm">Department: <span className="font-semibold">{deptMap[selected.departmentId]?.code || deptMap[selected.departmentId]?.name || selected.departmentId}</span></div>
+                <div className="text-sm">Priority: <span className={`px-2 py-1 rounded text-xs font-semibold ${priorityColor(selected.priority)}`}>{selected.priority}</span></div>
+                <div className="text-sm">Status: <span className={`px-2 py-1 rounded text-xs font-semibold ${statusColor('closed')}`}>Closed</span></div>
+                <div className="text-sm">Handled by: <span className="font-semibold">{selected.handledBy || selected.assignedTo || '-'}</span></div>
+                <div className="text-sm">Created: <span className="font-semibold">{selected.createdAt ? new Date(selected.createdAt).toLocaleString() : '-'}</span></div>
+                {selected.timeline && selected.timeline.length > 0 && (
+                  <div className="text-sm">Notes:
+                    <ul className="list-disc pl-5 mt-1 text-sm">
+                      {selected.timeline.map((t: any, idx: number) => (
+                        <li key={idx}>{t.note ? `${t.note} — ${t.by || ''} (${t.at ? new Date(t.at).toLocaleString() : ''})` : (t.statusChange ? `Status: ${t.statusChange} — ${t.by || ''} (${t.at ? new Date(t.at).toLocaleString() : ''})` : '')}</li>
+                      ))}
+                    </ul>
                   </div>
-                ))}
+                )}
+                {selected.spareParts && selected.spareParts.length > 0 && (
+                  <div className="text-sm">Spare parts:
+                    <ul className="list-disc pl-5 mt-1 text-sm">
+                      {selected.spareParts.map((s: any) => (<li key={s.id}>{s.name} — qty: {s.qty}</li>))}
+                    </ul>
+                  </div>
+                )}
+
+                <div className="flex justify-end gap-2 mt-3">
+                  <button className="btn" onClick={() => setOpen(false)}>Close</button>
+                  <button className="btn btn-primary" onClick={() => {
+                    // export view to printable window (user can Save as PDF)
+                    if (!selected) return
+                    const html = `<!doctype html><html><head><meta charset="utf-8"><title>Report ${selected.subject}</title><style>body{font-family:Arial,Helvetica,sans-serif;padding:20px;color:#111}h1{font-size:18px;margin-bottom:8px} .row{margin-bottom:8px}</style></head><body>
+                      <h1>Report: ${selected.subject}</h1>
+                      <div class="row"><strong>Device code:</strong> ${deviceCodes[selected.deviceId] || selected.deviceId || '-'}</div>
+                      <div class="row"><strong>Device name:</strong> ${deviceName || '-'}</div>
+                      <div class="row"><strong>Department:</strong> ${deptMap[selected.departmentId]?.code || deptMap[selected.departmentId]?.name || selected.departmentId}</div>
+                      <div class="row"><strong>Priority:</strong> ${selected.priority}</div>
+                      <div class="row"><strong>Status:</strong> Closed</div>
+                      <div class="row"><strong>Handled by:</strong> ${selected.handledBy || selected.assignedTo || '-'}</div>
+                      <div class="row"><strong>Created:</strong> ${selected.createdAt ? new Date(selected.createdAt).toLocaleString() : '-'}</div>
+                      ${selected.description ? `<div class="row"><strong>Description:</strong><div>${String(selected.description).replace(/\n/g,'<br/>')}</div></div>` : ''}
+                      ${selected.spareParts && selected.spareParts.length ? `<div class="row"><strong>Spare parts:</strong><ul>${selected.spareParts.map((s: any)=>`<li>${s.name} — qty: ${s.qty}</li>`).join('')}</ul></div>` : ''}
+                      ${selected.timeline && selected.timeline.length ? `<div class="row"><strong>Timeline/Notes:</strong><ul>${selected.timeline.map((t: any)=>`<li>${t.note ? `${t.note} — ${t.by || ''} (${t.at ? new Date(t.at).toLocaleString() : ''})` : (t.statusChange?`Status: ${t.statusChange} — ${t.by||''} (${t.at?new Date(t.at).toLocaleString():''})`:'')}</li>`).join('')}</ul></div>` : ''}
+                      </body></html>`
+                    const w = window.open('', '_blank')
+                    if (!w) return
+                    w.document.write(html)
+                    w.document.close()
+                    w.print()
+                  }}>Export PDF</button>
+                </div>
               </div>
-            </div>
+            ) : (
+              // editable form
+              <div className="space-y-3">
+                <div className="text-sm">Device: <span className="font-semibold">{deviceName || selected.deviceId || '-'}</span></div>
+                <div className="text-sm">Department: <span className="font-semibold">{deptMap[selected.departmentId]?.code || deptMap[selected.departmentId]?.name || selected.departmentId}</span></div>
+                <div className="text-sm">Priority: <span className={`px-2 py-1 rounded text-xs font-semibold ${priorityColor(selected.priority)}`}>{selected.priority}</span></div>
+                <div className="text-sm">Status: <span className={`px-2 py-1 rounded text-xs font-semibold ${statusColor(selected.status)}`}>{selected.status}</span></div>
+                <div className="pt-2">
+                  <label className="label"><span className="label-text">Assign to (tech)</span></label>
+                  <select className="select select-bordered w-full" value={assignedTo} onChange={(e) => setAssignedTo(e.target.value)}>
+                    <option value="">Manager handle</option>
+                    {techUsers.map((t) => <option key={t.id} value={t.id}>{t.name || t.email}</option>)}
+                  </select>
+                </div>
 
-            <div>
-              <label className="label"><span className="label-text">Status</span></label>
-              <select className="select select-bordered w-full" value={newStatus} onChange={(e) => setNewStatus(e.target.value)}>
-                <option value="open">Open</option>
-                <option value="in_progress">In progress</option>
-                <option value="resolved">Resolved</option>
-                <option value="closed">Closed</option>
-              </select>
-            </div>
+                <div>
+                  <label className="label"><span className="label-text">Add spare parts</span></label>
+                  <input placeholder="Search spare parts by name" className="input input-bordered w-full mb-2" value={spareQuery} onChange={(e) => setSpareQuery(e.target.value)} />
+                  <div className="max-h-48 overflow-y-auto border rounded p-2 divide-y divide-base-200">
+                    {spareQuery.trim().length === 0 ? (
+                      <div className="text-sm opacity-60 p-2">Type to search spare parts</div>
+                    ) : (
+                      spareFiltered.length ? spareFiltered.map((p) => (
+                        <div key={p.id} className="flex items-center justify-between py-2">
+                          <div className="text-sm">{p.name} <span className="opacity-60 text-xs">({p.quantity})</span></div>
+                          <button className="btn btn-xs btn-outline" onClick={() => addSpare(p)}>Add</button>
+                        </div>
+                      )) : <div className="text-sm opacity-70 p-2">No spare parts match</div>
+                    )}
+                  </div>
+                  <div className="mt-2 space-y-2">
+                    {spareSelection.map((s) => (
+                      <div key={s.id} className="flex items-center gap-2">
+                        <div className="grow">{s.name}</div>
+                        <input type="number" min={0} className="input input-sm w-20" value={String(s.qty)} onChange={(e) => updateSpareQty(s.id, Number(e.target.value))} />
+                        <button className="btn btn-xs btn-error" onClick={() => removeSpare(s.id)}>Remove</button>
+                      </div>
+                    ))}
+                  </div>
+                </div>
 
-            <div>
-              <label className="label"><span className="label-text">Note</span></label>
-              <textarea className="textarea textarea-bordered w-full" value={note} onChange={(e) => setNote(e.target.value)} />
-            </div>
+                <div>
+                  <label className="label"><span className="label-text">Status</span></label>
+                  <select className="select select-bordered w-full" value={newStatus} onChange={(e) => setNewStatus(e.target.value)}>
+                    <option value="open">Open</option>
+                    <option value="in_progress">In progress</option>
+                    <option value="resolved">Resolved</option>
+                    <option value="closed">Closed</option>
+                  </select>
+                </div>
 
-            <div className="flex items-center justify-end gap-2">
-              <button className="btn" onClick={() => setOpen(false)}>Cancel</button>
-              <button className="btn btn-primary" onClick={save}>Save</button>
-            </div>
+                <div>
+                  <label className="label"><span className="label-text">Note</span></label>
+                  <textarea className="textarea textarea-bordered w-full" value={note} onChange={(e) => setNote(e.target.value)} />
+                </div>
+
+                <div className="flex items-center justify-end gap-2">
+                  <button className="btn" onClick={() => setOpen(false)}>Cancel</button>
+                  <button className="btn btn-primary" onClick={save}>Save</button>
+                </div>
+              </div>
+            )}
           </div>
         )}
       </Modal>
