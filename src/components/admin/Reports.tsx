@@ -77,6 +77,24 @@ export default function Reports() {
     return 'bg-gray-100 text-gray-700'
   }
 
+  useEffect(() => {
+    const ids = Array.from(new Set(rows.map((i) => i.deviceId).filter(Boolean)))
+    const missing = ids.filter((id) => !deviceCodes[id])
+    if (!missing.length) return
+    let mounted = true
+    Promise.all(missing.map((id) => getDevice(id).catch(() => null))).then((res) => {
+      if (!mounted) return
+      const map: Record<string,string> = {}
+      missing.forEach((id, idx) => {
+        const d = res[idx]
+        if (d) map[id] = d.deviceCode || d.name || id
+        else map[id] = id
+      })
+      setDeviceCodes((prev) => ({ ...prev, ...map }))
+    })
+    return () => { mounted = false }
+  }, [rows])
+
   const openReport = async (r: any) => {
     setSelected(r)
     setAssignedTo(r.assignedTo || '')
