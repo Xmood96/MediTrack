@@ -15,13 +15,18 @@ export default function ManageDevicesPage() {
   const [open, setOpen] = useState(false)
   const [edit, setEdit] = useState<Device | null>(null)
   const [q, setQ] = useState('')
+  const [departments, setDepartments] = useState<Department[]>([])
   const [deptMap, setDeptMap] = useState<Record<string, string>>({})
   const [hiddenDeptIds, setHiddenDeptIds] = useState<Set<string>>(new Set())
+  const [selectedDept, setSelectedDept] = useState('')
+  const [pageSize, setPageSize] = useState(10)
+  const [currentPage, setCurrentPage] = useState(1)
 
   async function load() { setItems(await listDevices()) }
   useEffect(() => {
     const unsub = watchDevices(undefined, setItems)
     listDepartments().then((ds: Department[]) => {
+      setDepartments(ds)
       setDeptMap(Object.fromEntries(ds.map(d => [d.id, d.name])))
       setHiddenDeptIds(new Set(ds.filter(d => d.hidden === true).map(d => d.id)))
     })
@@ -32,9 +37,20 @@ export default function ManageDevicesPage() {
 
   const filtered = useMemo(() => {
     const s = q.trim().toLowerCase()
-    if (!s) return visible
-    return visible.filter((d) => [d.name, d.deviceCode, d.vendor, d.model, d.serialNumber, d.departmentId].some((v) => (v || '').toLowerCase().includes(s)))
-  }, [visible, q])
+    let base = visible
+    if (selectedDept) base = base.filter((d) => d.departmentId === selectedDept)
+    if (!s) return base
+    return base.filter((d) => [d.name, d.deviceCode, d.vendor, d.model, d.serialNumber, d.departmentId].some((v) => (v || '').toLowerCase().includes(s)))
+  }, [visible, q, selectedDept])
+
+  // Reset current page when filters change
+  useEffect(() => { setCurrentPage(1) }, [q, selectedDept, pageSize])
+
+  const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize))
+  const pageData = useMemo(() => {
+    const start = (currentPage - 1) * pageSize
+    return filtered.slice(start, start + pageSize)
+  }, [filtered, currentPage, pageSize])
 
   return (
     <div className="flex">
