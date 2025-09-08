@@ -44,6 +44,22 @@ export async function getDevice(id: string): Promise<Device | null> {
   }
 }
 
+export async function findDeviceByCode(deviceCode: string, departmentId?: string): Promise<Device | null> {
+  try {
+    const qs = [] as any[]
+    qs.push(where('deviceCode', '==', deviceCode))
+    if (departmentId) qs.push(where('departmentId', '==', departmentId))
+    const q = query(col, ...qs, limit(1))
+    const snap = await getDocs(q)
+    if (snap.empty) return null
+    const d = snap.docs[0]
+    return toDevice(d.id, d.data() as any)
+  } catch (err) {
+    console.error('Failed to find device by code', err)
+    return null
+  }
+}
+
 export async function createDevice(input: Omit<Device, 'id' | 'createdAt' | 'updatedAt'> & { files?: File[] }): Promise<string> {
   try {
     const attachments = input.files?.length ? await uploadFiles(input.files) : []
