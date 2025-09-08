@@ -11,7 +11,7 @@ export interface Device {
   vendor?: string;
   model?: string;
   serialNumber?: string;
-  ppm?: number;
+  ppm?: Date;
   nextPpm?: Date;
   purchaseDate?: Date;
   warrantyEnd?: Date;
