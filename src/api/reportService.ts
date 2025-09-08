@@ -1,5 +1,6 @@
 import { db } from './firebase'
 import { collection, addDoc, getDocs, getDoc, doc, updateDoc, deleteDoc, query, where, orderBy, Timestamp, onSnapshot } from 'firebase/firestore'
+import { withRetry } from './retry'
 
 export interface ReportInput {
   deviceId: string
