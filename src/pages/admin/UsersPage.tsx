@@ -71,7 +71,7 @@ export default function UsersPage() {
           </div>
           <DataTable data={filtered} columns={[
             { key: 'email', header: 'Email' },
-            { key: 'departmentId', header: 'Department' },
+            { key: 'departmentId', header: 'Department', render: (r) => (deptCodeMap[r.departmentId] || r.departmentId) },
             { key: 'role', header: 'Role', render: (r) => (
               <select className="select select-bordered select-sm" defaultValue={r.role} onChange={async (e) => { await setUserRole(r.id, e.target.value as Role); load() }}>
                 <option value="deptUser">Department User</option>
