@@ -65,10 +65,31 @@ export default function ManageDevicesPage() {
                 <Search size={16} />
                 <input className="grow" placeholder="Search devices" value={q} onChange={(e) => setQ(e.target.value)} />
               </label>
+
+              <label className="flex items-center gap-2">
+                <span className="label-text">Department</span>
+                <select className="select select-bordered" value={selectedDept} onChange={(e) => setSelectedDept(e.target.value)}>
+                  <option value="">All</option>
+                  {departments.filter(d => d.hidden !== true).map((d) => (
+                    <option key={d.id} value={d.id}>{d.name}</option>
+                  ))}
+                </select>
+              </label>
+
+              <label className="flex items-center gap-2">
+                <span className="label-text">Per page</span>
+                <select className="select select-bordered" value={String(pageSize)} onChange={(e) => setPageSize(Number(e.target.value))}>
+                  <option value="5">5</option>
+                  <option value="10">10</option>
+                  <option value="25">25</option>
+                  <option value="50">50</option>
+                </select>
+              </label>
+
               <button className="btn btn-primary gap-2" onClick={() => { setEdit(null); setOpen(true) }}><Plus size={16} /> Add</button>
             </div>
           </div>
-          <DataTable data={filtered} columns={[
+          <DataTable data={pageData} columns={[
             { key: 'deviceCode', header: 'DEVICE CODE' },
             { key: 'name', header: 'DEVICE NAME' },
             { key: 'vendor', header: 'MANUFACTURE' },
