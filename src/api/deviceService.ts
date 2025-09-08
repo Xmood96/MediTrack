@@ -35,27 +35,47 @@ export async function listDevices(params?: {
 }
 
 export async function getDevice(id: string): Promise<Device | null> {
-  const snap = await getDoc(doc(col, id))
-  if (!snap.exists()) return null
-  return toDevice(snap.id, snap.data() as any)
+  try {
+    const snap = await getDoc(doc(col, id))
+    if (!snap.exists()) return null
+    return toDevice(snap.id, snap.data() as any)
+  } catch (err) {
+    console.error('Failed to get device', err)
+    return null
+  }
 }
 
 export async function createDevice(input: Omit<Device, 'id' | 'createdAt' | 'updatedAt'> & { files?: File[] }): Promise<string> {
-  const attachments = input.files?.length ? await uploadFiles(input.files) : []
-  const now = Timestamp.now().toDate()
-  const { files, ...rest } = input
-  const refDoc = await addDoc(col, { ...rest, attachments, createdAt: now, updatedAt: now })
-  return refDoc.id
+  try {
+    const attachments = input.files?.length ? await uploadFiles(input.files) : []
+    const now = Timestamp.now().toDate()
+    const { files, ...rest } = input
+    const refDoc = await addDoc(col, { ...rest, attachments, createdAt: now, updatedAt: now })
+    return refDoc.id
+  } catch (err) {
+    console.error('Failed to create device', err)
+    throw err
+  }
 }
 
 export async function updateDevice(id: string, patch: Partial<Device> & { newFiles?: File[] }) {
-  const additional = patch.newFiles?.length ? await uploadFiles(patch.newFiles) : []
-  const { newFiles, attachments, ...rest } = patch as any
-  await updateDoc(doc(col, id), { ...rest, attachments: additional.length ? additional : attachments, updatedAt: Timestamp.now().toDate() })
+  try {
+    const additional = patch.newFiles?.length ? await uploadFiles(patch.newFiles) : []
+    const { newFiles, attachments, ...rest } = patch as any
+    await updateDoc(doc(col, id), { ...rest, attachments: additional.length ? additional : attachments, updatedAt: Timestamp.now().toDate() })
+  } catch (err) {
+    console.error('Failed to update device', err)
+    throw err
+  }
 }
 
 export async function removeDevice(id: string) {
-  await deleteDoc(doc(col, id))
+  try {
+    await deleteDoc(doc(col, id))
+  } catch (err) {
+    console.error('Failed to remove device', err)
+    throw err
+  }
 }
 
 async function uploadFiles(files: File[]) {
