@@ -85,8 +85,8 @@ export default function Dashboard() {
           <div className="card-body">
             <h3 className="card-title">Warranty alerts (3 days)</h3>
             <ul className="space-y-2">
-              {alerts.map((a) => (
-                <li key={a.id} className="flex items-center justify-between text-sm">
+              {alerts.map((a, i) => (
+                <li key={`${a.id ?? a.name}-${i}`} className="flex items-center justify-between text-sm">
                   <span className="truncate">{a.name}</span>
                   <span className="badge badge-warning">{new Date(a.warrantyEnd).toLocaleDateString()}</span>
                 </li>
@@ -103,8 +103,8 @@ export default function Dashboard() {
               <table className="table table-zebra table-sm">
                 <thead><tr><th>Subject</th><th>Priority</th><th>Status</th><th>Department</th></tr></thead>
                 <tbody>
-                  {recent.map((r) => (
-                    <tr key={r.id} className="hover">
+                  {recent.map((r, i) => (
+                    <tr key={`${r.id ?? i}`} className="hover">
                       <td>{r.subject}</td><td>{r.priority}</td><td>{r.status}</td><td>{r.departmentId}</td>
                     </tr>
                   ))}
