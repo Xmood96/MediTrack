@@ -57,7 +57,14 @@ export default function DeviceList({ departmentId }: { departmentId?: string }) 
 
   const exportList = () => {
     const rows = filtered
-    const html = `<!doctype html><html><head><meta charset="utf-8"><title>Devices</title><style>body{font-family:Arial,Helvetica,sans-serif;padding:20px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #ddd;padding:8px;text-align:left}th{background:#f7f7f7}</style></head><body><h1>Devices</h1><table><thead><tr><th>Name</th><th>Code</th><th>Status</th></tr></thead><tbody>${rows.map(d=>`<tr><td>${d.name}</td><td>${d.deviceCode||''}</td><td>${d.status}</td></tr>`).join('')}</tbody></table></body></html>`
+    const headCols = isMgmt ? ['Name','Code','Department','PPM','Next PPM','Location','Vendor','Model','Status'] : ['Name','Code','Status']
+    const htmlRows = rows.map((d) => {
+      if (isMgmt) {
+        return `<tr><td>${d.name}</td><td>${d.deviceCode||''}</td><td>${deptMap[d.departmentId]?.code||deptMap[d.departmentId]?.name||d.departmentId}</td><td>${d.ppm?new Date(d.ppm).toLocaleDateString():''}</td><td>${d.nextPpm?new Date(d.nextPpm).toLocaleDateString():''}</td><td>${d.location||''}</td><td>${d.vendor||''}</td><td>${d.model||''}</td><td>${d.status||''}</td></tr>`
+      }
+      return `<tr><td>${d.name}</td><td>${d.deviceCode||''}</td><td>${d.status||''}</td></tr>`
+    }).join('')
+    const html = `<!doctype html><html><head><meta charset="utf-8"><title>Devices</title><style>body{font-family:Arial,Helvetica,sans-serif;padding:20px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #ddd;padding:8px;text-align:left}th{background:#f7f7f7}</style></head><body><h1>Devices</h1><table><thead><tr>${headCols.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${htmlRows}</tbody></table></body></html>`
     const w = window.open('', '_blank')
     if (!w) return
     w.document.write(html)
