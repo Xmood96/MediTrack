@@ -41,6 +41,14 @@ export default function ManageDevicesPage() {
     try {
       const list = selectedDept ? items.filter(d => d.departmentId === selectedDept && !hiddenDeptIds.has(d.departmentId)) : items.filter(d => !hiddenDeptIds.has(d.departmentId))
       const deptName = selectedDept ? (deptMap[selectedDept] || selectedDept) : 'All Departments'
+
+      function fmtDate(v: any) {
+        if (!v) return ''
+        const d = (v instanceof Date) ? v : (typeof v === 'object' && v && typeof v.toDate === 'function' ? v.toDate() : new Date(v))
+        if (!d || Number.isNaN(d.getTime())) return ''
+        return d.toLocaleDateString()
+      }
+
       const rows = list.map(d => `
         <tr>
           <td>${escapeHtml(d.deviceCode || '')}</td>
@@ -48,6 +56,8 @@ export default function ManageDevicesPage() {
           <td>${escapeHtml(d.vendor || '')}</td>
           <td>${escapeHtml(d.model || '')}</td>
           <td>${escapeHtml(d.serialNumber || '')}</td>
+          <td>${escapeHtml(fmtDate(d.ppm))}</td>
+          <td>${escapeHtml(fmtDate(d.nextPpm))}</td>
           <td>${escapeHtml(deptMap[d.departmentId] || d.departmentId)}</td>
         </tr>
       `).join('\n')
@@ -76,6 +86,8 @@ export default function ManageDevicesPage() {
                 <th>Vendor</th>
                 <th>Model</th>
                 <th>Serial</th>
+                <th>PPM</th>
+                <th>NEXTPPM</th>
                 <th>Department</th>
               </tr>
             </thead>
