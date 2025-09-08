@@ -52,7 +52,10 @@ export default function Header() {
 
   return (
     <header className="navbar bg-base-100 border-b sticky top-0 z-40">
-      <div className="flex-1 px-2 text-lg font-semibold">MediTrack</div>
+      <div className="flex-1 px-2">
+        <div className="text-lg font-semibold">MediTrack</div>
+        {profile.role === 'deptUser' && deptName && <div className="text-sm opacity-70">Department: {deptName}</div>}
+      </div>
       <div className="flex-none flex items-center gap-1">
         {profile.role === 'admin' && (
           <>
