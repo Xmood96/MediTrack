@@ -1,18 +1,29 @@
 import { useEffect, useMemo, useState } from 'react'
-import { listDevices, watchDevices } from '../../api/deviceService'
+import { watchDevices } from '../../api/deviceService'
+import { listDepartments } from '../../api/departmentService'
 import DataTable from '../common/DataTable'
-import type { Device } from '../../Types'
+import type { Device, Department } from '../../Types'
 import { Search } from 'lucide-react'
 
 export default function DeviceList({ departmentId }: { departmentId?: string }) {
   const [data, setData] = useState<Device[]>([])
   const [status, setStatus] = useState<Device['status'] | ''>('')
   const [q, setQ] = useState('')
+  const [hiddenDeptIds, setHiddenDeptIds] = useState<Set<string>>(new Set())
 
   useEffect(() => {
     const unsub = watchDevices({ departmentId, status: status || undefined }, setData)
     return () => unsub()
   }, [departmentId, status])
+
+  useEffect(() => {
+    let mounted = true
+    listDepartments().then((ds: Department[]) => {
+      if (!mounted) return
+      setHiddenDeptIds(new Set(ds.filter(d => d.hidden === true).map(d => d.id)))
+    })
+    return () => { mounted = false }
+  }, [])
 
   const soonExpiring = useMemo(() => {
     const now = new Date()
@@ -22,11 +33,13 @@ export default function DeviceList({ departmentId }: { departmentId?: string }) 
     )
   }, [data])
 
+  const visible = useMemo(() => data.filter((d) => !hiddenDeptIds.has(d.departmentId)), [data, hiddenDeptIds])
+
   const filtered = useMemo(() => {
     const s = q.trim().toLowerCase()
-    if (!s) return data
-    return data.filter((d) => [d.name, d.deviceCode, d.location, d.vendor, d.model].some((v) => (v || '').toLowerCase().includes(s)))
-  }, [data, q])
+    if (!s) return visible
+    return visible.filter((d) => [d.name, d.deviceCode, d.location, d.vendor, d.model].some((v) => (v || '').toLowerCase().includes(s)))
+  }, [visible, q])
 
   return (
     <div className="space-y-4">
