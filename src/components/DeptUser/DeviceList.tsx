@@ -57,10 +57,10 @@ export default function DeviceList({ departmentId }: { departmentId?: string }) 
 
   const exportList = () => {
     const rows = filtered
-    const headCols = isMgmt ? ['Name','Code','Department','PPM','Next PPM','Location','Vendor','Model','Status'] : ['Name','Code','Status']
+    const headCols = isMgmt ? ['Name','Code','Department','PPM','Next PPM','Vendor','Model','Status'] : ['Name','Code','Status']
     const htmlRows = rows.map((d) => {
       if (isMgmt) {
-        return `<tr><td>${d.name}</td><td>${d.deviceCode||''}</td><td>${deptMap[d.departmentId]?.code||deptMap[d.departmentId]?.name||d.departmentId}</td><td>${d.ppm?new Date(d.ppm).toLocaleDateString():''}</td><td>${d.nextPpm?new Date(d.nextPpm).toLocaleDateString():''}</td><td>${d.location||''}</td><td>${d.vendor||''}</td><td>${d.model||''}</td><td>${d.status||''}</td></tr>`
+        return `<tr><td>${d.name}</td><td>${d.deviceCode||''}</td><td>${deptMap[d.departmentId]?.code||deptMap[d.departmentId]?.name||d.departmentId}</td><td>${d.ppm?new Date(d.ppm).toLocaleDateString():''}</td><td>${d.nextPpm?new Date(d.nextPpm).toLocaleDateString():''}</td><td>${d.vendor||''}</td><td>${d.model||''}</td><td>${d.status||''}</td></tr>`
       }
       return `<tr><td>${d.name}</td><td>${d.deviceCode||''}</td><td>${d.status||''}</td></tr>`
     }).join('')
