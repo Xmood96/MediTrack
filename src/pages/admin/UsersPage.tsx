@@ -115,8 +115,8 @@ export default function UsersPage() {
             <span className="label-text">Department</span>
             <select className="select select-bordered" value={departmentId} onChange={(e) => setDepartmentId(e.target.value)} required={role === 'deptUser'} disabled={role === 'mgmt' || role === 'tech'}>
               <option value="">{role === 'deptUser' ? 'Select department' : 'None'}</option>
-              {departments.filter((d) => d.hidden !== true).map((d) => (
-                <option key={d.id} value={d.id}>{d.name}</option>
+              {departments.filter((d) => d.hidden !== true).map((d, i) => (
+                <option key={`${d.id ?? 'dept'}-${i}`} value={d.id}>{d.name}</option>
               ))}
             </select>
           </label>
