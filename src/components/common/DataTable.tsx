@@ -6,16 +6,16 @@ export default function DataTable<T extends { id: string }>({ data, columns }: {
       <table className="table table-zebra table-sm">
         <thead>
           <tr>
-            {columns.map((c) => (
-              <th key={String(c.key)}>{c.header}</th>
+            {columns.map((c, i) => (
+              <th key={`${String(c.key)}-h-${i}`}>{c.header}</th>
             ))}
           </tr>
         </thead>
         <tbody>
           {data.map((row) => (
-            <tr key={row.id} className="hover">
-              {columns.map((c) => (
-                <td key={String(c.key)}>{c.render ? c.render(row) : String(row[c.key])}</td>
+            <tr key={row.id || Math.random().toString(36).slice(2)} className="hover">
+              {columns.map((c, i) => (
+                <td key={`${row.id ?? 'r'}-${String(c.key)}-${i}`}>{c.render ? c.render(row) : String(row[c.key])}</td>
               ))}
             </tr>
           ))}
