@@ -21,12 +21,17 @@ export async function listDevices(params?: {
   departmentId?: string
   status?: Device['status']
 }): Promise<Device[]> {
-  const qs = [] as any[]
-  if (params?.departmentId) qs.push(where('departmentId', '==', params.departmentId))
-  if (params?.status) qs.push(where('status', '==', params.status))
-  const q = qs.length ? query(col, ...qs, orderBy('createdAt', 'desc')) : query(col, orderBy('createdAt', 'desc'))
-  const snap = await getDocs(q)
-  return snap.docs.map((d) => toDevice(d.id, d.data() as any))
+  try {
+    const qs = [] as any[]
+    if (params?.departmentId) qs.push(where('departmentId', '==', params.departmentId))
+    if (params?.status) qs.push(where('status', '==', params.status))
+    const q = qs.length ? query(col, ...qs, orderBy('createdAt', 'desc')) : query(col, orderBy('createdAt', 'desc'))
+    const snap = await getDocs(q)
+    return snap.docs.map((d) => toDevice(d.id, d.data() as any))
+  } catch (err) {
+    console.error('Failed to fetch devices from Firestore. Check Firebase config and network.', err)
+    return []
+  }
 }
 
 export async function getDevice(id: string): Promise<Device | null> {
