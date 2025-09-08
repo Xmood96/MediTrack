@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { useEffect, useState } from 'react'
 import { createReport } from '../../api/reportService'
 import { findDeviceByCode } from '../../api/deviceService'
