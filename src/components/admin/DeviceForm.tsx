@@ -136,7 +136,19 @@ export default function DeviceForm({
           <input type="date" className="input input-bordered" value={form.nextPpm ? new Date(form.nextPpm).toISOString().substring(0,10) : ''} onChange={(e) => setForm({ ...form, nextPpm: new Date(e.target.value) })} />
         </label>
       </div>
-      <button className="btn btn-primary" disabled={saving} type="submit">{saving ? 'Saving...' : 'Save'}</button>
+      <button className="btn btn-primary" disabled={saving || saved} type="submit">
+        {saving ? (
+          <>
+            <span className="loading loading-spinner" /> Saving...
+          </>
+        ) : saved ? (
+          <>
+            ✓ Saved
+          </>
+        ) : (
+          'Save'
+        )}
+      </button>
     </form>
   )
 }
