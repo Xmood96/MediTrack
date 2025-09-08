@@ -59,7 +59,7 @@ export default function ManageDevicesPage() {
             { key: 'model', header: 'MODEL' },
             { key: 'serialNumber', header: 'SERIAL NUMBER' },
             { key: 'departmentId', header: 'DEPARTMENT', render: (r) => deptMap[r.departmentId] || r.departmentId },
-            { key: 'ppm', header: 'PPM' },
+            { key: 'ppm', header: 'PPM', render: (r) => r.ppm ? new Date(r.ppm).toLocaleDateString() : '' },
             { key: 'nextPpm', header: 'NEXTPPM', render: (r) => r.nextPpm ? new Date(r.nextPpm).toLocaleDateString() : '' },
             { key: 'id', header: 'Actions', render: (r) => (
               <div className="flex gap-2">
