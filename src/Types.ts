@@ -45,3 +45,11 @@ export interface User {
   createdAt: Date;
   updatedAt: Date;
 }
+
+export interface SparePart {
+  id: string;
+  name: string;
+  quantity: number;
+  createdAt: Date;
+  updatedAt: Date;
+}

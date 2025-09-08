@@ -1,6 +1,6 @@
 import { Link, useLocation } from 'react-router-dom'
 import { useAuthContext } from '../../context/AuthContext'
-import { LayoutDashboard, Wrench, LogOut, ClipboardList, Package, Users, Building2, ChevronLeft, ChevronRight } from 'lucide-react'
+import { LayoutDashboard, Wrench, LogOut, ClipboardList, Package, Users, Building2, ChevronLeft, ChevronRight, Boxes } from 'lucide-react'
 import { useEffect, useState } from 'react'
 
 export default function Sidebar() {
@@ -37,6 +37,7 @@ export default function Sidebar() {
           {role === 'admin' && <Item to="/admin/devices" label="Manage devices" icon={<Wrench size={18} />} />}
           {role === 'admin' && <Item to="/admin/departments" label="Departments" icon={<Building2 size={18} />} />}
           {role === 'admin' && <Item to="/admin/users" label="Users" icon={<Users size={18} />} />}
+          {role === 'admin' && <Item to="/admin/spare-parts" label="Spare parts" icon={<Boxes size={18} />} />}
           {(role === 'admin' || role === 'mgmt') && <Item to={role === 'mgmt' ? '/management/reports' : '/admin/reports'} label="Reports" icon={<ClipboardList size={18} />} />}
           {role === 'mgmt' && <Item to="/management/devices" label="All Devices" icon={<Package size={18} />} />}
           {role !== 'mgmt' && <Item to="/devices" label="Devices" icon={<Package size={18} />} />}

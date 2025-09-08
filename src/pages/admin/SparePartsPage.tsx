@@ -1,0 +1,84 @@
+import { useEffect, useMemo, useState } from 'react'
+import Sidebar from '../../components/common/Sidebar'
+import BottomNav from '../../components/common/BottomNav'
+import DataTable from '../../components/common/DataTable'
+import Header from '../../components/common/Header'
+import Modal from '../../components/common/Modal'
+import { listSpareParts, watchSpareParts, createSparePart, updateSparePart, removeSparePart } from '../../api/sparePartService'
+import { Plus, Search } from 'lucide-react'
+
+export default function SparePartsPage() {
+  const [items, setItems] = useState<any[]>([])
+  const [q, setQ] = useState('')
+  const [open, setOpen] = useState(false)
+  const [editId, setEditId] = useState<string | null>(null)
+  const [name, setName] = useState('')
+  const [quantity, setQuantity] = useState<number | ''>('')
+
+  async function load() { setItems(await listSpareParts()) }
+  useEffect(() => {
+    const unsub = watchSpareParts(setItems)
+    return () => unsub()
+  }, [])
+
+  const filtered = useMemo(() => {
+    const s = q.trim().toLowerCase()
+    if (!s) return items
+    return items.filter((r) => [r.name, String(r.quantity)].some((v: string) => (v || '').toLowerCase().includes(s)))
+  }, [items, q])
+
+  async function save(e: React.FormEvent) {
+    e.preventDefault()
+    const qty = quantity === '' ? 0 : Number(quantity)
+    if (!name) return
+    if (editId) await updateSparePart(editId, { name, quantity: qty })
+    else await createSparePart({ name, quantity: qty })
+    setEditId(null); setName(''); setQuantity(''); setOpen(false); load()
+  }
+
+  return (
+    <div className="flex">
+      <Sidebar />
+      <div className="flex-1 min-h-screen">
+        <Header />
+        <main className="p-4 md:p-6 space-y-4">
+          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+            <h1 className="text-xl font-semibold">Spare parts</h1>
+            <div className="flex items-center gap-2">
+              <label className="input input-bordered flex items-center gap-2">
+                <Search size={16} />
+                <input className="grow" placeholder="Search spare parts" value={q} onChange={(e) => setQ(e.target.value)} />
+              </label>
+              <button className="btn btn-primary gap-2" onClick={() => { setEditId(null); setName(''); setQuantity(''); setOpen(true) }}><Plus size={16} /> Add</button>
+            </div>
+          </div>
+          <DataTable data={filtered} columns={[
+            { key: 'name', header: 'Name' },
+            { key: 'quantity', header: 'Quantity' },
+            { key: 'id', header: 'Actions', render: (r) => (
+              <div className="flex gap-2">
+                <button className="btn btn-ghost btn-xs" onClick={() => { setEditId(r.id); setName(r.name); setQuantity(r.quantity); setOpen(true) }}>Edit</button>
+                <button className="btn btn-ghost btn-xs text-error" onClick={async () => { if (confirm('Delete this spare part?')) { await removeSparePart(r.id); load() } }}>Delete</button>
+              </div>
+            ) },
+          ]} />
+        </main>
+      </div>
+      <BottomNav />
+
+      <Modal open={open} title={editId ? 'Edit Spare part' : 'Add Spare part'} onClose={() => { setOpen(false); setEditId(null) }}>
+        <form onSubmit={save} className="space-y-4">
+          <label className="form-control">
+            <span className="label-text">Name</span>
+            <input className="input input-bordered" value={name} onChange={(e) => setName(e.target.value)} required />
+          </label>
+          <label className="form-control">
+            <span className="label-text">Quantity</span>
+            <input type="number" min={0} className="input input-bordered" value={quantity} onChange={(e) => setQuantity(e.target.value === '' ? '' : Number(e.target.value))} required />
+          </label>
+          <button className="btn btn-primary" type="submit">Save</button>
+        </form>
+      </Modal>
+    </div>
+  )
+}

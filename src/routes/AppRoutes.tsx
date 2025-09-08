@@ -6,6 +6,7 @@ import ManageDevicesPage from '../pages/admin/ManageDevicesPage'
 import DepartmentsPage from '../pages/admin/DepartmentsPage'
 import UsersPage from '../pages/admin/UsersPage'
 import ReportsPage from '../pages/admin/ReportsPage'
+import SparePartsPage from '../pages/admin/SparePartsPage'
 import DepartmentDeviceListPage from '../pages/deptUser/DepartmentDeviceListPage'
 import SubmitReportPage from '../pages/deptUser/SubmitReportPage'
 import ManagementDevicesPage from '../pages/management/ManagementDevicesPage'
@@ -26,6 +27,7 @@ export default function AppRoutes() {
           <Route path="/admin/devices" element={<ManageDevicesPage />} />
           <Route path="/admin/departments" element={<DepartmentsPage />} />
           <Route path="/admin/users" element={<UsersPage />} />
+          <Route path="/admin/spare-parts" element={<SparePartsPage />} />
           <Route path="/admin/reports" element={<ReportsPage />} />
         </Route>
 
