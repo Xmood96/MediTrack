@@ -173,6 +173,7 @@ export default function Reports() {
           { key: 'subject', header: 'Subject', render: (r) => <div className="font-medium">{r.subject}</div> },
           { key: 'priority', header: 'Priority', render: (r) => <span className={`px-2 py-1 rounded text-xs font-semibold ${priorityColor(r.priority)}`}>{r.priority}</span> },
           { key: 'status', header: 'Status', render: (r) => <span className={`px-2 py-1 rounded text-xs font-semibold ${statusColor(r.status)}`}>{r.status.replace('_', ' ')}</span> },
+          { key: 'deviceId', header: 'Device', render: (r) => <div className="text-sm">{deviceCodes[r.deviceId] || r.deviceId || '-'}</div> },
           { key: 'departmentId', header: 'Department', render: (r) => (deptMap[r.departmentId]?.code || deptMap[r.departmentId]?.name || r.departmentId) },
           { key: 'createdAt', header: 'Created', render: (r) => (r.createdAt ? new Date(r.createdAt).toLocaleString() : '') },
           { key: 'id', header: 'Action', render: (r) => <button className="btn btn-sm btn-ghost" onClick={() => openReport(r)}>Open</button> },
