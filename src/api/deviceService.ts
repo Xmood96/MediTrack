@@ -12,6 +12,7 @@ import {
   orderBy,
   Timestamp,
 } from 'firebase/firestore'
+import { onSnapshot, Query } from 'firebase/firestore'
 import { ref, uploadBytes, getDownloadURL } from 'firebase/storage'
 import type { Device } from '../Types'
 
@@ -22,10 +23,7 @@ export async function listDevices(params?: {
   status?: Device['status']
 }): Promise<Device[]> {
   try {
-    const qs = [] as any[]
-    if (params?.departmentId) qs.push(where('departmentId', '==', params.departmentId))
-    if (params?.status) qs.push(where('status', '==', params.status))
-    const q = qs.length ? query(col, ...qs, orderBy('createdAt', 'desc')) : query(col, orderBy('createdAt', 'desc'))
+    const q = buildDeviceQuery(params)
     const snap = await getDocs(q)
     return snap.docs.map((d) => toDevice(d.id, d.data() as any))
   } catch (err) {
@@ -92,6 +90,24 @@ async function uploadFiles(files: File[]) {
     console.error('Failed to upload files to Firebase Storage', err)
     return []
   }
+}
+
+export function watchDevices(
+  params: { departmentId?: string; status?: Device['status'] } | undefined,
+  cb: (devices: Device[]) => void
+) {
+  const q = buildDeviceQuery(params)
+  return onSnapshot(q as any, (snap) => {
+    const items = snap.docs.map((d) => toDevice(d.id, d.data() as any))
+    cb(items)
+  })
+}
+
+function buildDeviceQuery(params?: { departmentId?: string; status?: Device['status'] }): Query {
+  const qs = [] as any[]
+  if (params?.departmentId) qs.push(where('departmentId', '==', params.departmentId))
+  if (params?.status) qs.push(where('status', '==', params.status))
+  return qs.length ? query(col, ...qs, orderBy('createdAt', 'desc')) : query(col, orderBy('createdAt', 'desc'))
 }
 
 function toDevice(id: string, data: any): Device {
