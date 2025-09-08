@@ -17,6 +17,7 @@ export default function Reports() {
   const [deptMap, setDeptMap] = useState<Record<string, any>>({})
   const [techUsers, setTechUsers] = useState<any[]>([])
   const [spareParts, setSpareParts] = useState<any[]>([])
+  const [usersMap, setUsersMap] = useState<Record<string, any>>({})
 
   const [page, setPage] = useState(0)
   const pageSize = 10
