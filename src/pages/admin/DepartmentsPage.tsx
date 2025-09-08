@@ -4,7 +4,7 @@ import BottomNav from '../../components/common/BottomNav'
 import DataTable from '../../components/common/DataTable'
 import Modal from '../../components/common/Modal'
 import Header from '../../components/common/Header'
-import { listDepartments, createDepartment, updateDepartment, removeDepartment } from '../../api/departmentService'
+import { listDepartments, createDepartment, updateDepartment, removeDepartment, watchDepartments } from '../../api/departmentService'
 import type { Department } from '../../Types'
 import { Pencil, Trash2, Plus, Search } from 'lucide-react'
 
