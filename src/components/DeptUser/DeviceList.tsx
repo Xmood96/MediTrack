@@ -103,7 +103,6 @@ export default function DeviceList({ departmentId }: { departmentId?: string }) 
         { key: 'departmentId', header: 'Department', render: (r) => (deptMap[r.departmentId]?.code || deptMap[r.departmentId]?.name || r.departmentId) },
         { key: 'ppm', header: 'PPM', render: (r) => (r.ppm ? new Date(r.ppm).toLocaleDateString() : '-') },
         { key: 'nextPpm', header: 'Next PPM', render: (r) => (r.nextPpm ? new Date(r.nextPpm).toLocaleDateString() : '-') },
-        { key: 'location', header: 'Location' },
         { key: 'vendor', header: 'Vendor' },
         { key: 'model', header: 'Model' },
         { key: 'status', header: 'Status', render: (r) => (
