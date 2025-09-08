@@ -6,6 +6,7 @@ import DataTable from '../../components/common/DataTable'
 import { watchReports } from '../../api/reportService'
 import { getDevice } from '../../api/deviceService'
 import { useAuthContext } from '../../context/AuthContext'
+import { Check, Loader2 } from 'lucide-react'
 
 export default function ReportsListPage() {
   const { profile } = useAuthContext()
@@ -61,6 +62,22 @@ export default function ReportsListPage() {
     return 'bg-gray-100 text-gray-700'
   }
 
+  const renderStatus = (r: any) => {
+    if (r.status === 'closed') return (
+      <div className="flex items-center gap-2">
+        <span className="inline-flex items-center px-2 py-1 rounded text-xs font-semibold bg-green-100 text-green-700"><Check size={14} /></span>
+        <span className="text-sm text-gray-700">Closed</span>
+      </div>
+    )
+    if (r.status === 'in_progress') return (
+      <div className="flex items-center gap-2">
+        <span className="inline-flex items-center px-2 py-1 rounded text-xs font-semibold bg-orange-100 text-orange-700"><Loader2 className="animate-spin" size={14} /></span>
+        <span className="text-sm text-gray-700">In progress</span>
+      </div>
+    )
+    return <span className="inline-flex items-center px-2 py-1 rounded text-xs font-semibold bg-blue-100 text-blue-700">Open</span>
+  }
+
   return (
     <div className="flex">
       <Sidebar />
@@ -88,14 +105,8 @@ export default function ReportsListPage() {
             { key: 'subject', header: 'Subject', render: (r) => <div className="font-medium">{r.subject}</div> },
             { key: 'deviceId', header: 'Device', render: (r) => <div className="text-sm text-gray-700">{deviceNames[r.deviceId] || r.deviceId || '-'}</div> },
             { key: 'priority', header: 'Priority', render: (r) => <span className={`px-2 py-1 rounded text-xs font-semibold ${priorityColor(r.priority)}`}>{r.priority}</span> },
-            { key: 'status', header: 'Status', render: (r) => <span className={`px-2 py-1 rounded text-xs font-semibold ${statusColor(r.status)}`}>{r.status.replace('_', ' ')}</span> },
+            { key: 'status', header: 'Status', render: (r) => renderStatus(r) },
             { key: 'createdAt', header: 'Created', render: (r) => (r.createdAt ? new Date(r.createdAt).toLocaleString() : '') },
-            { key: 'id', header: 'Details', render: (r) => (
-              <div className="text-sm">
-                <div className="opacity-80">Priority: <span className={`font-semibold ${priorityColor(r.priority)}`}>{r.priority}</span></div>
-                <div className="opacity-70 text-xs mt-1">{r.description ? String(r.description).slice(0, 120) : ''}</div>
-              </div>
-            ) },
           ]} />
 
           <div className="flex items-center justify-between mt-2">
