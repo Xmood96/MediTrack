@@ -118,10 +118,11 @@ export default function SparePartsPage() {
                 <Search size={16} />
                 <input className="grow" placeholder="Search spare parts" value={q} onChange={(e) => setQ(e.target.value)} />
               </label>
+              <button className="btn btn-outline gap-2" onClick={() => exportPdf()}><svg width="16" height="16" className="lucide lucide-file-text"><path d="" /></svg> Export PDF</button>
               <button className="btn btn-primary gap-2" onClick={() => { setEditId(null); setName(''); setQuantity(''); setOpen(true) }}><Plus size={16} /> Add</button>
             </div>
           </div>
-          <DataTable data={filtered} columns={[
+          <DataTable data={pageData} columns={[
             { key: 'name', header: 'Name' },
             { key: 'quantity', header: 'Quantity' },
             { key: 'id', header: 'Actions', render: (r) => (
@@ -131,6 +132,17 @@ export default function SparePartsPage() {
               </div>
             ) },
           ]} />
+
+          <div className="flex items-center justify-between px-2">
+            <div className="text-sm">Showing {Math.min((currentPage-1)*pageSize+1, filtered.length||0)} - {Math.min(currentPage*pageSize, filtered.length)} of {filtered.length}</div>
+            <div className="btn-group">
+              <button className="btn btn-sm" onClick={() => setCurrentPage(1)} disabled={currentPage === 1}>«</button>
+              <button className="btn btn-sm" onClick={() => setCurrentPage((p) => Math.max(1, p-1))} disabled={currentPage === 1}>Prev</button>
+              <button className="btn btn-sm">{currentPage} / {totalPages}</button>
+              <button className="btn btn-sm" onClick={() => setCurrentPage((p) => Math.min(totalPages, p+1))} disabled={currentPage === totalPages}>Next</button>
+              <button className="btn btn-sm" onClick={() => setCurrentPage(totalPages)} disabled={currentPage === totalPages}>»</button>
+            </div>
+          </div>
         </main>
       </div>
       <BottomNav />
