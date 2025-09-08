@@ -101,6 +101,21 @@ export default function Reports() {
     return () => { mounted = false }
   }, [rows])
 
+  const resolveActor = (by: any) => {
+    if (!by) return '-'
+    if (typeof by !== 'string') return String(by)
+    // If it's a user id present in usersMap
+    const u = usersMap[by]
+    if (u) return u.name || u.email || by
+    // If looks like email
+    if (by.includes('@')) return by
+    // If device code available
+    if (deviceCodes[by]) return deviceCodes[by]
+    // If department
+    if (deptMap[by]) return deptMap[by].code || deptMap[by].name || by
+    return by
+  }
+
   const openReport = async (r: any) => {
     setSelected(r)
     setAssignedTo(r.assignedTo || '')
