@@ -4,8 +4,11 @@ import { listDepartments } from '../../api/departmentService'
 import DataTable from '../common/DataTable'
 import type { Device, Department } from '../../Types'
 import { Search } from 'lucide-react'
+import { useAuthContext } from '../../context/AuthContext'
 
 export default function DeviceList({ departmentId }: { departmentId?: string }) {
+  const { profile } = useAuthContext()
+  const isMgmt = profile.role === 'mgmt'
   const [data, setData] = useState<Device[]>([])
   const [status, setStatus] = useState<Device['status'] | ''>('')
   const [q, setQ] = useState('')
