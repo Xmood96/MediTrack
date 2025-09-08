@@ -18,6 +18,7 @@ import { ref, uploadBytes, getDownloadURL } from 'firebase/storage'
 import type { Device } from '../Types'
 
 const col = collection(db, 'devices')
+import { withRetry } from './retry'
 
 export async function listDevices(params?: {
   departmentId?: string
