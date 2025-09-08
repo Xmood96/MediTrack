@@ -32,6 +32,17 @@ export default function DeviceForm({
     })
   }, [])
 
+  // Helper to safely format various date inputs for <input type="date">
+  function formatForDateInput(value: any) {
+    if (!value) return ''
+    let d: Date | null = null
+    if (value instanceof Date) d = value
+    else if (typeof value === 'object' && typeof value.toDate === 'function') d = value.toDate()
+    else d = new Date(value)
+    if (!d || Number.isNaN(d.getTime())) return ''
+    return d.toISOString().substring(0, 10)
+  }
+
   // Strip any existing department code prefix (e.g. HDU-) from a deviceCode
   function stripDeptPrefix(code?: string, departments?: Department[]) {
     if (!code) return ''
@@ -78,7 +89,12 @@ export default function DeviceForm({
       const dept = depts.find((d) => d.id === form.departmentId)
       const deptCode = dept?.code?.trim() || ''
       const finalDeviceCode = rawCode ? (deptCode ? `${deptCode}-${rawCode}` : rawCode) : ''
-      const payload: any = { ...(form as Device), deviceCode: finalDeviceCode }
+
+      // Ensure ppm/nextPpm are either Date or undefined
+      const ppmVal = form.ppm ? (form.ppm instanceof Date ? form.ppm : (typeof form.ppm === 'object' && typeof form.ppm.toDate === 'function' ? form.ppm.toDate() : new Date(form.ppm))) : undefined
+      const nextPpmVal = form.nextPpm ? (form.nextPpm instanceof Date ? form.nextPpm : (typeof form.nextPpm === 'object' && typeof form.nextPpm.toDate === 'function' ? form.nextPpm.toDate() : new Date(form.nextPpm))) : undefined
+
+      const payload: any = { ...(form as Device), deviceCode: finalDeviceCode, ppm: ppmVal, nextPpm: nextPpmVal }
       if (initial?.id) {
         await updateDevice(initial.id, payload)
       } else {
