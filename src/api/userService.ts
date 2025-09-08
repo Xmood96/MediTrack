@@ -5,9 +5,11 @@ import { getOrCreateAdministrationDepartmentId } from './departmentService'
 
 const col = collection(db, 'users')
 
+import { withRetry } from './retry'
+
 export async function listUsers() {
   try {
-    const snap = await getDocs(query(col, orderBy('email')))
+    const snap = await withRetry(() => getDocs(query(col, orderBy('email'))))
     return snap.docs.map((d) => ({ id: d.id, ...(d.data() as any) }))
   } catch (err) {
     console.error('Failed to fetch users from Firestore. Check Firebase config and network.', err)
