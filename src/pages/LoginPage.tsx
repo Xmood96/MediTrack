@@ -15,10 +15,14 @@ export default function LoginPage() {
 
   useEffect(() => {
     if (user) {
+      if (profile.active === false) {
+        nav('/account-inactive', { replace: true })
+        return
+      }
       if (profile.role === 'admin') nav('/admin', { replace: true })
       else nav('/devices', { replace: true })
     }
-  }, [user, profile.role, nav])
+  }, [user, profile.role, profile.active, nav])
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault()
