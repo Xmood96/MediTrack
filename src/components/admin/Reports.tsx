@@ -130,6 +130,13 @@ export default function Reports() {
       const patch: any = { updatedAt: new Date(), status: newStatus }
       if (assignedTo) patch.assignedTo = assignedTo
       patch.timeline = timeline
+      // attach spare parts to report for audit
+      if (spareSelection.length) patch.spareParts = spareSelection.map((s) => ({ id: s.id, name: s.name, qty: Number(s.qty) || 0 }))
+      // if closing, mark handledBy and closedAt
+      if (newStatus === 'closed') {
+        patch.handledBy = assignedTo || user?.email || 'manager'
+        patch.closedAt = new Date()
+      }
       await updateReport(selected.id, patch)
       // if closed, deduct spare parts
       if (newStatus === 'closed' && spareSelection.length) {
