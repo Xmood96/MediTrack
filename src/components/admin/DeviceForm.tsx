@@ -13,21 +13,31 @@ export default function DeviceForm({
   const [form, setForm] = useState<Partial<Device>>({ status: 'active' })
   const [depts, setDepts] = useState<Department[]>([])
   const [saving, setSaving] = useState(false)
+  const [saved, setSaved] = useState(false)
+  const [rawCode, setRawCode] = useState('')
 
   useEffect(() => {
-    setForm({ ...form, ...initial })
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    setForm((prev) => ({ ...prev, ...initial }))
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [initial?.id])
 
   useEffect(() => {
-    listDepartments().then(setDepts)
+    listDepartments().then((ds) => {
+      setDepts(ds)
+      // if initial has deviceCode, derive rawCode relative to loaded depts
+      if (initial?.deviceCode) {
+        const stripped = stripDeptPrefix(initial.deviceCode, ds)
+        setRawCode(stripped)
+      }
+    })
   }, [])
 
   // Strip any existing department code prefix (e.g. HDU-) from a deviceCode
-  function stripDeptPrefix(code?: string) {
+  function stripDeptPrefix(code?: string, departments?: Department[]) {
     if (!code) return ''
     const c = code
-    for (const d of depts) {
+    const list = departments || depts
+    for (const d of list) {
       if (d.code && c.toUpperCase().startsWith(`${d.code.toUpperCase()}-`)) {
         return c.substring(d.code.length + 1)
       }
@@ -35,24 +45,51 @@ export default function DeviceForm({
     return c
   }
 
-  function onDepartmentChange(deptId: string) {
+  function composeWithDept(deptId: string | undefined, raw: string) {
     const dept = depts.find((d) => d.id === deptId)
     const deptCode = dept?.code?.trim() || ''
-    const raw = stripDeptPrefix(form.deviceCode)
-    const newDeviceCode = raw ? (deptCode ? `${deptCode}-${raw}` : raw) : ''
+    return raw ? (deptCode ? `${deptCode}-${raw}` : raw) : ''
+  }
+
+  function onDepartmentChange(deptId: string) {
+    const raw = rawCode || stripDeptPrefix(form.deviceCode)
+    const newDeviceCode = composeWithDept(deptId, raw)
     setForm({ ...form, departmentId: deptId, deviceCode: newDeviceCode })
+  }
+
+  function onDeviceCodeInput(value: string) {
+    // When user types, keep rawCode (without dept prefix) and show composed value
+    const currentDept = form.departmentId
+    const dept = depts.find((d) => d.id === currentDept)
+    const deptCode = dept?.code?.trim() || ''
+    // If user types including the dept prefix, strip it
+    const raw = deptCode && value.toUpperCase().startsWith(`${deptCode.toUpperCase()}-`) ? value.substring(deptCode.length + 1) : value
+    setRawCode(raw)
+    const displayed = deptCode ? (raw ? `${deptCode}-${raw}` : '') : raw
+    setForm({ ...form, deviceCode: displayed })
   }
 
   async function submit(e: React.FormEvent) {
     e.preventDefault()
+    if (saving) return
     setSaving(true)
     try {
+      // Ensure deviceCode saved as DEPTCODE-RAW
+      const dept = depts.find((d) => d.id === form.departmentId)
+      const deptCode = dept?.code?.trim() || ''
+      const finalDeviceCode = rawCode ? (deptCode ? `${deptCode}-${rawCode}` : rawCode) : ''
+      const payload: any = { ...(form as Device), deviceCode: finalDeviceCode }
       if (initial?.id) {
-        await updateDevice(initial.id, { ...(form as Device) })
+        await updateDevice(initial.id, payload)
       } else {
-        await createDevice({ ...(form as Device) } as any)
+        await createDevice(payload)
       }
+      setSaved(true)
       onSaved()
+      // keep saved indicator briefly
+      setTimeout(() => setSaved(false), 2000)
+    } catch (err) {
+      throw err
     } finally {
       setSaving(false)
     }
@@ -63,7 +100,7 @@ export default function DeviceForm({
       <div className="grid gap-4 grid-cols-1 md:grid-cols-2">
         <label className="form-control">
           <span className="label-text">DEVICE CODE</span>
-          <input className="input input-bordered" value={form.deviceCode || ''} onChange={(e) => setForm({ ...form, deviceCode: e.target.value })} required />
+          <input className="input input-bordered" value={form.deviceCode || ''} onChange={(e) => onDeviceCodeInput(e.target.value)} required />
         </label>
         <label className="form-control">
           <span className="label-text">DEVICE NAME</span>
