@@ -1,12 +1,15 @@
 import { useEffect, useMemo, useState } from 'react'
-import { listReports } from '../../api/reportService'
+import { watchReports } from '../../api/reportService'
 import DataTable from '../common/DataTable'
 import { Search } from 'lucide-react'
 
 export default function Reports() {
   const [rows, setRows] = useState<any[]>([])
   const [q, setQ] = useState('')
-  useEffect(() => { listReports().then(setRows) }, [])
+  useEffect(() => {
+    const unsub = watchReports(undefined, setRows)
+    return () => unsub()
+  }, [])
 
   const filtered = useMemo(() => {
     const s = q.trim().toLowerCase()
