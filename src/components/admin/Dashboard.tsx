@@ -112,7 +112,7 @@ export default function Dashboard() {
                 <tbody>
                   {recent.map((r, i) => (
                     <tr key={`${r.id ?? i}`} className="hover">
-                      <td>{r.subject}</td><td>{r.priority}</td><td>{r.status}</td><td>{r.departmentId}</td>
+                      <td>{r.subject}</td><td>{r.priority}</td><td>{r.status}</td><td>{deptMap[r.departmentId]?.code || deptMap[r.departmentId]?.name || r.departmentId}</td>
                     </tr>
                   ))}
                   {!recent.length && <tr><td colSpan={4} className="text-sm opacity-70">No reports</td></tr>}
