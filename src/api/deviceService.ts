@@ -26,7 +26,7 @@ export async function listDevices(params?: {
 }): Promise<Device[]> {
   try {
     const q = buildDeviceQuery(params)
-    const snap = await getDocs(q)
+    const snap = await withRetry(() => getDocs(q))
     return snap.docs.map((d) => toDevice(d.id, d.data() as any))
   } catch (err) {
     console.error('Failed to fetch devices from Firestore. Check Firebase config and network.', err)
