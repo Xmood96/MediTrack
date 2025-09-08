@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { listDevices } from '../../api/deviceService'
+import { listDevices, watchDevices } from '../../api/deviceService'
 import DataTable from '../common/DataTable'
 import type { Device } from '../../Types'
 import { Search } from 'lucide-react'
