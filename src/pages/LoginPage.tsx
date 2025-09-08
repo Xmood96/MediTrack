@@ -21,6 +21,7 @@ export default function LoginPage() {
       }
       if (profile.role === 'admin') nav('/admin', { replace: true })
       else if (profile.role === 'deptUser') nav('/reports/new', { replace: true })
+      else if (profile.role === 'mgmt') nav('/management/devices', { replace: true })
       else nav('/devices', { replace: true })
     }
   }, [user, profile.role, profile.active, nav])
