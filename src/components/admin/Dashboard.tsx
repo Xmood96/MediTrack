@@ -1,16 +1,23 @@
 import { useEffect, useMemo, useState } from 'react'
 import { watchDevices } from '../../api/deviceService'
 import { watchReports } from '../../api/reportService'
+import { listDepartments } from '../../api/departmentService'
 import { Wrench, Package, Activity, ShieldAlert, Plus, Users, ClipboardList, Building2 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
 export default function Dashboard() {
   const [devices, setDevices] = useState<any[]>([])
   const [reports, setReports] = useState<any[]>([])
+  const [deptMap, setDeptMap] = useState<Record<string, any>>({})
 
   useEffect(() => {
     const unsubDevices = watchDevices(undefined, setDevices)
     const unsubReports = watchReports(undefined, setReports)
+    listDepartments().then((ds) => {
+      const m: Record<string, any> = {}
+      ds.forEach((d: any) => { m[d.id] = d })
+      setDeptMap(m)
+    }).catch(() => {})
     return () => { unsubDevices(); unsubReports() }
   }, [])
 
