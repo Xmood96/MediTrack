@@ -12,6 +12,31 @@ export interface ReportInput {
 
 const col = collection(db, 'reports')
 
+function normalizeReportData(data: any) {
+  const out = { ...(data || {}) }
+  const fixDate = (v: any) => {
+    if (v instanceof Date) return v
+    if (v && typeof v.toDate === 'function') {
+      try { return v.toDate() } catch { return undefined }
+    }
+    if (typeof v === 'number') {
+      const d = new Date(v)
+      return Number.isNaN(d.getTime()) ? undefined : d
+    }
+    if (typeof v === 'string') {
+      const d = new Date(v)
+      return Number.isNaN(d.getTime()) ? undefined : d
+    }
+    return undefined
+  }
+  out.createdAt = fixDate(out.createdAt)
+  out.updatedAt = fixDate(out.updatedAt)
+  if (Array.isArray(out.timeline)) {
+    out.timeline = out.timeline.map((t: any) => ({ ...t, at: fixDate(t?.at) }))
+  }
+  return out
+}
+
 export async function listReports(departmentId?: string) {
   try {
     const q = departmentId
