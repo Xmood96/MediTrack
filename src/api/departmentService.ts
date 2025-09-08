@@ -4,9 +4,11 @@ import type { Department } from '../Types'
 
 const col = collection(db, 'departments')
 
+import { withRetry } from './retry'
+
 export async function listDepartments(): Promise<Department[]> {
   try {
-    const snap = await getDocs(query(col, orderBy('name')))
+    const snap = await withRetry(() => getDocs(query(col, orderBy('name'))))
     return snap.docs.map((d) => ({ ...(d.data() as any), id: d.id }))
   } catch (err) {
     console.error('Failed to fetch departments from Firestore. Check Firebase config and network.', err)
