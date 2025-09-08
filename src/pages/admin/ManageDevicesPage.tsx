@@ -105,11 +105,23 @@ export default function ManageDevicesPage() {
               </div>
             ) },
           ]} />
+
+          <div className="flex items-center justify-between px-2">
+            <div className="text-sm">Showing {Math.min((currentPage-1)*pageSize+1, filtered.length||0)} - {Math.min(currentPage*pageSize, filtered.length)} of {filtered.length}</div>
+            <div className="btn-group">
+              <button className="btn btn-sm" onClick={() => setCurrentPage(1)} disabled={currentPage === 1}>«</button>
+              <button className="btn btn-sm" onClick={() => setCurrentPage((p) => Math.max(1, p-1))} disabled={currentPage === 1}>Prev</button>
+              <button className="btn btn-sm">{currentPage} / {totalPages}</button>
+              <button className="btn btn-sm" onClick={() => setCurrentPage((p) => Math.min(totalPages, p+1))} disabled={currentPage === totalPages}>Next</button>
+              <button className="btn btn-sm" onClick={() => setCurrentPage(totalPages)} disabled={currentPage === totalPages}>»</button>
+            </div>
+          </div>
+
         </main>
       </div>
       <BottomNav />
       <Modal open={open} title={edit ? 'Edit Device' : 'New Device'} onClose={() => setOpen(false)}>
-        <DeviceForm initial={edit || undefined} onSaved={() => { setOpen(false); setEdit(null); }} />
+        <DeviceForm initial={edit || undefined} onSaved={() => { setOpen(false); setEdit(null); load(); }} />
       </Modal>
     </div>
   )
