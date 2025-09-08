@@ -5,8 +5,13 @@ import type { Department } from '../Types'
 const col = collection(db, 'departments')
 
 export async function listDepartments(): Promise<Department[]> {
-  const snap = await getDocs(query(col, orderBy('name')))
-  return snap.docs.map((d) => ({ id: d.id, ...(d.data() as any) }))
+  try {
+    const snap = await getDocs(query(col, orderBy('name')))
+    return snap.docs.map((d) => ({ id: d.id, ...(d.data() as any) }))
+  } catch (err) {
+    console.error('Failed to fetch departments from Firestore. Check Firebase config and network.', err)
+    return []
+  }
 }
 
 export async function createDepartment(input: Omit<Department, 'id'>) {
