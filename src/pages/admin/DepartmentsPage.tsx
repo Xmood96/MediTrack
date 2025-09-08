@@ -18,7 +18,10 @@ export default function DepartmentsPage() {
   const [q, setQ] = useState('')
 
   async function load() { setItems(await listDepartments()) }
-  useEffect(() => { load() }, [])
+  useEffect(() => {
+    const unsub = watchDepartments(setItems)
+    return () => unsub()
+  }, [])
 
   useEffect(() => {
     if (edit) { setName(edit.name); setCode(edit.code || ''); setActive(edit.active) } else { setName(''); setCode(''); setActive(true) }
