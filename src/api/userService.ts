@@ -1,5 +1,5 @@
 import { db } from './firebase'
-import { collection, getDocs, query, orderBy, doc, updateDoc, setDoc } from 'firebase/firestore'
+import { collection, getDocs, query, orderBy, doc, updateDoc, setDoc, onSnapshot } from 'firebase/firestore'
 import type { Role } from '../Types'
 
 const col = collection(db, 'users')
@@ -20,4 +20,9 @@ export async function setUserRole(id: string, role: Role) {
 
 export async function createUserRecord(id: string, email: string, role: Role, departmentId?: string) {
   await setDoc(doc(col, id), { email, role, departmentId: departmentId || null })
+}
+
+export function watchUsers(cb: (rows: any[]) => void) {
+  const q = query(col, orderBy('email'))
+  return onSnapshot(q, (snap) => cb(snap.docs.map((d) => ({ id: d.id, ...(d.data() as any) }))))
 }
