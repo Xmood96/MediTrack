@@ -1,0 +1,62 @@
+[
+  {
+    "deviceCode": "AMB-001",
+    "name": "VENTILATOR",
+    "vendor": "CARE FUSION",
+    "model": "LTV 1200",
+    "serialNumber": "E65320",
+    "departmentId": "JnTeJQ6CjDAfyKbJn5wn",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "AMB-002",
+    "name": "BP APPRUTUS    ",
+    "vendor": "RIESTER",
+    "model": "BEG BEN ROUND",
+    "serialNumber": "N/A",
+    "departmentId": "JnTeJQ6CjDAfyKbJn5wn",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "AMB-003",
+    "name": "PATIENT MONITOR",
+    "vendor": "INFINUM",
+    "model": "OMNI-11",
+    "serialNumber": "OMNI2-A-1402-235202",
+    "departmentId": "JnTeJQ6CjDAfyKbJn5wn",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "AMB-004",
+    "name": "PORTABLE SUCTION",
+    "vendor": "LEARDAL MEDICAL",
+    "model": "N/A",
+    "serialNumber": "780020",
+    "departmentId": "JnTeJQ6CjDAfyKbJn5wn",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "AMB-005",
+    "name": "BP APPRUTUS",
+    "vendor": "RIESTER",
+    "model": "BIG BEN ROUND",
+    "serialNumber": "N/A",
+    "departmentId": "JnTeJQ6CjDAfyKbJn5wn",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "AMB-006",
+    "name": "VENTILATOR",
+    "vendor": "CARE FUSION",
+    "model": "LTV 1200",
+    "serialNumber": "E70168",
+    "departmentId": "JnTeJQ6CjDAfyKbJn5wn",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  }
+]

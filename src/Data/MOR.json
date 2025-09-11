@@ -1,0 +1,122 @@
+[
+  {
+    "deviceCode": "MOR-001",
+    "name": "ANESTHISIA MACHINE    ",
+    "vendor": "GE",
+    "model": "AESPIRE VIEW",
+    "serialNumber": "APHR00597",
+    "departmentId": "9i0EB144UyX9LY0N25eJ",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "MOR-002",
+    "name": "DIATHERM",
+    "vendor": "ALSA",
+    "model": "EXCELL 250 MCDS",
+    "serialNumber": "2598-07/-08",
+    "departmentId": "9i0EB144UyX9LY0N25eJ",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "MOR-003",
+    "name": "OPERATING LAMP",
+    "vendor": "SKWLUX",
+    "model": "51EM",
+    "serialNumber": "AC4213",
+    "departmentId": "9i0EB144UyX9LY0N25eJ",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "MOR-004",
+    "name": "OPERATING LAMP",
+    "vendor": "DR MACH",
+    "model": "MACH 130F",
+    "serialNumber": "08/05843",
+    "departmentId": "9i0EB144UyX9LY0N25eJ",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "MOR-005",
+    "name": "OPERATION TABEL",
+    "vendor": "ESCHMANN",
+    "model": "T20-A+",
+    "serialNumber": "T2AD-8Q-2938",
+    "departmentId": "9i0EB144UyX9LY0N25eJ",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "MOR-006",
+    "name": "SUCTION UNIT",
+    "vendor": "ESCHMANN",
+    "model": "VP 25",
+    "serialNumber": "V2CB-2K-1330",
+    "departmentId": "9i0EB144UyX9LY0N25eJ",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "MOR-007",
+    "name": "SUCTION UNIT",
+    "vendor": "CA-MI",
+    "model": "HOSPI-VAC",
+    "serialNumber": "2417",
+    "departmentId": "9i0EB144UyX9LY0N25eJ",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "MOR-008",
+    "name": "PATIENT MONITOR",
+    "vendor": "GE",
+    "model": "DASH 5000",
+    "serialNumber": "SD008336318GA",
+    "departmentId": "9i0EB144UyX9LY0N25eJ",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "MOR-009",
+    "name": "PATIENT MONITOR",
+    "vendor": "PHILIPS",
+    "model": "MX550",
+    "serialNumber": "DE671N8672",
+    "departmentId": "9i0EB144UyX9LY0N25eJ",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "MOR-010",
+    "name": "VITAL SIGN MONITOR",
+    "vendor": "MASIMO",
+    "model": "ROOT",
+    "serialNumber": "2000064749",
+    "departmentId": "9i0EB144UyX9LY0N25eJ",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "MOR-011",
+    "name": "SUCTION UNIT",
+    "vendor": "CA-MI",
+    "model": "NEW ASPIRET",
+    "serialNumber": "53915",
+    "departmentId": "9i0EB144UyX9LY0N25eJ",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "MOR-012",
+    "name": "DEFIBILLATOR",
+    "vendor": "GE",
+    "model": "RESPONDER 3000",
+    "serialNumber": "101132614",
+    "departmentId": "9i0EB144UyX9LY0N25eJ",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  }
+]

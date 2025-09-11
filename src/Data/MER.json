@@ -1,0 +1,402 @@
+[
+  {
+    "deviceCode": "MER-001",
+    "name": "E.C.G. MACHINE",
+    "vendor": "MORTARA",
+    "model": "ELI-280",
+    "serialNumber": "1221-60001-353",
+    "departmentId": "wQ04hcYc4Zh17yNgzO6x",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "MER-002",
+    "name": "DEFIBRILATOR",
+    "vendor": "NIHON KOHDEN",
+    "model": "TEC 5631 ",
+    "serialNumber": "21407",
+    "departmentId": "wQ04hcYc4Zh17yNgzO6x",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "MER-003",
+    "name": "DEFIBRILATOR",
+    "vendor": "NIHON KOHDEN",
+    "model": "TEC 5631",
+    "serialNumber": "21463",
+    "departmentId": "wQ04hcYc4Zh17yNgzO6x",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "MER-004",
+    "name": "VENTILATOR",
+    "vendor": "DRAGER",
+    "model": "OXYLOG 2000PLUS",
+    "serialNumber": "SSAA009",
+    "departmentId": "wQ04hcYc4Zh17yNgzO6x",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "MER-005",
+    "name": "VENTILATOR",
+    "vendor": "DRAGER",
+    "model": "OXYLOG 2000PLUS",
+    "serialNumber": "ASBM 0026",
+    "departmentId": "wQ04hcYc4Zh17yNgzO6x",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "MER-006",
+    "name": "VITAL SIGNS MONITOR",
+    "vendor": "GE",
+    "model": "DINAMAP V100",
+    "serialNumber": "SH618370024SA",
+    "departmentId": "wQ04hcYc4Zh17yNgzO6x",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "MER-007",
+    "name": "VITAL SIGNS MONITOR",
+    "vendor": "GE",
+    "model": "DINAMAP V100",
+    "serialNumber": "SH618360110SA",
+    "departmentId": "wQ04hcYc4Zh17yNgzO6x",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "MER-008",
+    "name": "VITAL SIGNS MONITOR",
+    "vendor": "GE",
+    "model": "DINAMAP V100",
+    "serialNumber": "SH615431619SA",
+    "departmentId": "wQ04hcYc4Zh17yNgzO6x",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "MER-009",
+    "name": "PATIENT MONITOR",
+    "vendor": "DRAGER",
+    "model": "INFINITY KOPPA",
+    "serialNumber": "5494446747",
+    "departmentId": "wQ04hcYc4Zh17yNgzO6x",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "MER-010",
+    "name": "PATIENT MONITOR",
+    "vendor": "DRAGER",
+    "model": "INFINITY KOPPA",
+    "serialNumber": "5494457753",
+    "departmentId": "wQ04hcYc4Zh17yNgzO6x",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "MER-011",
+    "name": "PATIENT MONITOR",
+    "vendor": "PHILIPS",
+    "model": "MX550",
+    "serialNumber": "DE671N8575",
+    "departmentId": "wQ04hcYc4Zh17yNgzO6x",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "MER-012",
+    "name": "PATIENT MONITOR",
+    "vendor": "PHILIPS",
+    "model": "MX550",
+    "serialNumber": "DE671N9504",
+    "departmentId": "wQ04hcYc4Zh17yNgzO6x",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "MER-013",
+    "name": "PATIENT MONITOR",
+    "vendor": "PHILIPS",
+    "model": "MX550",
+    "serialNumber": "DE671N8602",
+    "departmentId": "wQ04hcYc4Zh17yNgzO6x",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "MER-014",
+    "name": "PATIENT MONITOR",
+    "vendor": "GE",
+    "model": "CARESCAPE B650",
+    "serialNumber": "SK415461088HA",
+    "departmentId": "wQ04hcYc4Zh17yNgzO6x",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "MER-015",
+    "name": "VITAL SIGNS MONITOR",
+    "vendor": "GE",
+    "model": "DINAMAP V100",
+    "serialNumber": "SDT10430795SA",
+    "departmentId": "wQ04hcYc4Zh17yNgzO6x",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "MER-016",
+    "name": "VITAL SIGNS MONITOR",
+    "vendor": "GE",
+    "model": "DINAMAP V100",
+    "serialNumber": "SDT10440284SA",
+    "departmentId": "wQ04hcYc4Zh17yNgzO6x",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "MER-017",
+    "name": "BP CUFF",
+    "vendor": "PHILIPS",
+    "model": "863079",
+    "serialNumber": "4502003101",
+    "departmentId": "wQ04hcYc4Zh17yNgzO6x",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "MER-018",
+    "name": "SYRINGE PUMP",
+    "vendor": "B.BRAUN",
+    "model": "PREFUSOR SPACE",
+    "serialNumber": "244368",
+    "departmentId": "wQ04hcYc4Zh17yNgzO6x",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "MER-019",
+    "name": "SYRINGE PUMP",
+    "vendor": "TOP",
+    "model": "TOP 5300   ",
+    "serialNumber": "CMX5185E",
+    "departmentId": "wQ04hcYc4Zh17yNgzO6x",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "MER-020",
+    "name": "SYRINGE PUMP",
+    "vendor": "TOP",
+    "model": "TOP 5300   ",
+    "serialNumber": "EMY9751E    ",
+    "departmentId": "wQ04hcYc4Zh17yNgzO6x",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "MER-021",
+    "name": "BLOOD WARMER",
+    "vendor": "STIHLER",
+    "model": "ASTOTHERMO PLUS",
+    "serialNumber": "DEU5327",
+    "departmentId": "wQ04hcYc4Zh17yNgzO6x",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "MER-022",
+    "name": "OPERATING LAMP",
+    "vendor": "DR MACH",
+    "model": "MACH 130 F   ",
+    "serialNumber": "08/08175",
+    "departmentId": "wQ04hcYc4Zh17yNgzO6x",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "MER-023",
+    "name": "OPERATING LAMP",
+    "vendor": "DR MACH",
+    "model": "MACH 130 F   ",
+    "serialNumber": "08/08206",
+    "departmentId": "wQ04hcYc4Zh17yNgzO6x",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "MER-024",
+    "name": "OPERATING LAMP",
+    "vendor": "DR MACH",
+    "model": "MACH 130 F   ",
+    "serialNumber": "08/08213",
+    "departmentId": "wQ04hcYc4Zh17yNgzO6x",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "MER-025",
+    "name": "OPERATING LAMP",
+    "vendor": "DR MACH",
+    "model": "MACH M3 F/H   ",
+    "serialNumber": "08/06018",
+    "departmentId": "wQ04hcYc4Zh17yNgzO6x",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "MER-026",
+    "name": "SUCTION UNIT",
+    "vendor": "FAZZINI",
+    "model": "F60",
+    "serialNumber": "80045",
+    "departmentId": "wQ04hcYc4Zh17yNgzO6x",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "MER-027",
+    "name": "SUCTION UNIT",
+    "vendor": "ATOMS",
+    "model": "RECORD 10",
+    "serialNumber": "IA761310310",
+    "departmentId": "wQ04hcYc4Zh17yNgzO6x",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "MER-028",
+    "name": "X RAY FILM VIEWER",
+    "vendor": "UN GREAT",
+    "model": "N/A",
+    "serialNumber": "N/A",
+    "departmentId": "wQ04hcYc4Zh17yNgzO6x",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "MER-029",
+    "name": "X RAY FILM VIEWER",
+    "vendor": "AMRAY",
+    "model": "DESIGN        ",
+    "serialNumber": "6523",
+    "departmentId": "wQ04hcYc4Zh17yNgzO6x",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "MER-030",
+    "name": "WAIGHING SCALE",
+    "vendor": "SECA",
+    "model": "N/A",
+    "serialNumber": "5700016124969",
+    "departmentId": "wQ04hcYc4Zh17yNgzO6x",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "MER-031",
+    "name": " THERMOMETER",
+    "vendor": "WELCH ALLYN",
+    "model": "SURE TEMP PLUS",
+    "serialNumber": "12291962",
+    "departmentId": "wQ04hcYc4Zh17yNgzO6x",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "MER-032",
+    "name": " THERMOMETER",
+    "vendor": "WELCH ALLYN",
+    "model": "SURE TEMP PLUS",
+    "serialNumber": "12241664",
+    "departmentId": "wQ04hcYc4Zh17yNgzO6x",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "MER-033",
+    "name": "INFUSION PUMP",
+    "vendor": "TOP",
+    "model": "TOP3300",
+    "serialNumber": "FN19132S",
+    "departmentId": "wQ04hcYc4Zh17yNgzO6x",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "MER-034",
+    "name": "ULTRASOUND",
+    "vendor": "ESAOTE",
+    "model": "MY LAB FIVE",
+    "serialNumber": "05-01580",
+    "departmentId": "wQ04hcYc4Zh17yNgzO6x",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "MER-035",
+    "name": "OPERATING LAMP",
+    "vendor": "DR MACH",
+    "model": "MACH 130F",
+    "serialNumber": "08/08172",
+    "departmentId": "wQ04hcYc4Zh17yNgzO6x",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "MER-036",
+    "name": "VEIN VIEWER",
+    "vendor": "CHRISTIE",
+    "model": "VISION",
+    "serialNumber": "VISXA0237",
+    "departmentId": "wQ04hcYc4Zh17yNgzO6x",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "MER-037",
+    "name": "X RAY FILM VIEWER",
+    "vendor": "UN GREAT",
+    "model": "N/A",
+    "serialNumber": "N/A",
+    "departmentId": "wQ04hcYc4Zh17yNgzO6x",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "MER-038",
+    "name": "BP CUFF",
+    "vendor": "FAZZINI",
+    "model": "N/A",
+    "serialNumber": "N/A",
+    "departmentId": "wQ04hcYc4Zh17yNgzO6x",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "MER-039",
+    "name": "AUTO SCOOP",
+    "vendor": "HEIRRE",
+    "model": "BETA 200",
+    "serialNumber": "3400-1102-0009",
+    "departmentId": "wQ04hcYc4Zh17yNgzO6x",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "MER-040",
+    "name": "OPERATING LAMP",
+    "vendor": "DR MACH",
+    "model": "MACH 130F",
+    "serialNumber": "08/08173",
+    "departmentId": "wQ04hcYc4Zh17yNgzO6x",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  }
+]

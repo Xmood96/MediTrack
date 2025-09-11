@@ -1,12 +1,23 @@
 import daisyui from 'daisyui'
-import type { Config } from 'tailwindcss'
 
 export default {
   content: ['./index.html', './src/**/*.{ts,tsx,html}'],
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Inter', 'ui-sans-serif', 'system-ui', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'Noto Sans', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'],
+        sans: [
+          'Inter',
+          'ui-sans-serif',
+          'system-ui',
+          'Segoe UI',
+          'Roboto',
+          'Helvetica Neue',
+          'Arial',
+          'Noto Sans',
+          'Apple Color Emoji',
+          'Segoe UI Emoji',
+          'Segoe UI Symbol',
+        ],
       },
       colors: {
         primary: 'oklch(var(--p) / <alpha-value>)',
@@ -26,14 +37,15 @@ export default {
     },
   },
   plugins: [daisyui],
+
   daisyui: {
     logs: false,
     themes: [
       {
         meditrack: {
-          primary: '#6366F1',
-          secondary: '#06B6D4',
-          accent: '#22C55E',
+          primary: '#6366F1', // بنفسجي
+          secondary: '#06B6D4', // سماوي
+          accent: '#22C55E', // أخضر
           neutral: '#1F2937',
           'base-100': '#ffffff',
           'base-200': '#F3F4F6',
@@ -61,4 +73,4 @@ export default {
       },
     ],
   },
-} satisfies Config
+}

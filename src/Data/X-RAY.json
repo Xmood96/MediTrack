@@ -1,0 +1,102 @@
+[
+  {
+    "deviceCode": "X-RAY-001",
+    "name": " X-RAY ",
+    "vendor": "GE",
+    "model": "DISCOVERY 656",
+    "serialNumber": "SA1343RX01",
+    "departmentId": "Xhow4Gbe4DWAT5YPcbqF",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "X-RAY-002",
+    "name": " X-RAY ",
+    "vendor": "CARE STREAM",
+    "model": "DRX EVOLUTION",
+    "serialNumber": "10626",
+    "departmentId": "Xhow4Gbe4DWAT5YPcbqF",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "X-RAY-003",
+    "name": "DIGITAL X-RAY PRINTER",
+    "vendor": "AGFA",
+    "model": "DRY STAR 5302",
+    "serialNumber": "751743",
+    "departmentId": "Xhow4Gbe4DWAT5YPcbqF",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "X-RAY-004",
+    "name": "MOBILE X-RAY",
+    "vendor": "FUJI FILM",
+    "model": "FDR GO PLUS",
+    "serialNumber": "MQ0001294004",
+    "departmentId": "Xhow4Gbe4DWAT5YPcbqF",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "X-RAY-005",
+    "name": "MOBILE X-RAY",
+    "vendor": "FUJI FILM",
+    "model": "FDR GO",
+    "serialNumber": "MPF168B71017",
+    "departmentId": "Xhow4Gbe4DWAT5YPcbqF",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "X-RAY-006",
+    "name": "ULTRASOUND",
+    "vendor": "GE",
+    "model": "LOGIQ E",
+    "serialNumber": "2020053054",
+    "departmentId": "Xhow4Gbe4DWAT5YPcbqF",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "X-RAY-007",
+    "name": "X-RAY VIEWER",
+    "vendor": "AMRAY",
+    "model": "DESIGN",
+    "serialNumber": "08/-6508",
+    "departmentId": "Xhow4Gbe4DWAT5YPcbqF",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "X-RAY-008",
+    "name": "X-RAY VIEWER",
+    "vendor": "AMRAY",
+    "model": "DESIGN",
+    "serialNumber": "08/-6507",
+    "departmentId": "Xhow4Gbe4DWAT5YPcbqF",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "X-RAY-009",
+    "name": "ULTRASOUND",
+    "vendor": "MINDRAY",
+    "model": "dc-60EXP",
+    "serialNumber": "CN8-3B003712",
+    "departmentId": "Xhow4Gbe4DWAT5YPcbqF",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "X-RAY-010",
+    "name": "DIGITAL X-RAY PRINTER",
+    "vendor": "CARE STREAM",
+    "model": "DRYVIEW 5950",
+    "serialNumber": "59543278",
+    "departmentId": "Xhow4Gbe4DWAT5YPcbqF",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  }
+]

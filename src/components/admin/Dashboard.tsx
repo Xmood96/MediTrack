@@ -4,12 +4,22 @@ import { watchReports } from '../../api/reportService'
 import { listDepartments } from '../../api/departmentService'
 import { Wrench, Package, Activity, ShieldAlert, Plus, Users, ClipboardList, Building2 } from 'lucide-react'
 import { Link } from 'react-router-dom'
-
+import { uploadDevices } from '../../Data/uploadDevices'
+import MER from '../../Data/MER.json'
 export default function Dashboard() {
   const [devices, setDevices] = useState<any[]>([])
   const [reports, setReports] = useState<any[]>([])
   const [deptMap, setDeptMap] = useState<Record<string, any>>({})
 
+    const handleImport = async () => {
+      try {
+        await uploadDevices(MER);
+        alert("✅ تم رفع كل الأجهزة بنجاح");
+      } catch (err) {
+        console.error(err);
+        alert("حدث خطأ أثناء رفع الأجهزة");
+      }}
+   
   useEffect(() => {
     const unsubDevices = watchDevices(undefined, setDevices)
     const unsubReports = watchReports(undefined, setReports)
@@ -82,6 +92,7 @@ export default function Dashboard() {
               <Link to="/admin/departments" className="btn btn-outline gap-2"><Building2 size={16} /> Departments</Link>
               <Link to="/admin/users" className="btn btn-outline gap-2"><Users size={16} /> Users</Link>
               <Link to="/admin/reports" className="btn btn-outline gap-2"><ClipboardList size={16} /> Reports</Link>
+              <h1 className="card-title cursor-pointer" onClick={handleImport} >Upload Devices</h1>
             </div>
           </div>
         </div>

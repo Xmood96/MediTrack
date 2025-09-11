@@ -1,0 +1,412 @@
+[
+  {
+    "deviceCode": "LAB-001",
+    "name": "CHEMISTRY ANALYZER",
+    "vendor": "ROCHE",
+    "model": "COBAS C311",
+    "serialNumber": "1179-04",
+    "departmentId": "UjtVoqyuRbtz0pRKhOic",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "LAB-002",
+    "name": "CHEMISTRY ANALYZER",
+    "vendor": "SIEMENS",
+    "model": "DIMENSION EXL 200",
+    "serialNumber": "778041.911",
+    "departmentId": "UjtVoqyuRbtz0pRKhOic",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "LAB-003",
+    "name": "BLOOD CHIMISTRY",
+    "vendor": "FUJI FILM",
+    "model": "DRI-CHEM NX700        ",
+    "serialNumber": "16622858",
+    "departmentId": "UjtVoqyuRbtz0pRKhOic",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "LAB-004",
+    "name": "BLOOD GAS",
+    "vendor": "RADIO METER",
+    "model": "ABL 800",
+    "serialNumber": "754R1659N0003",
+    "departmentId": "UjtVoqyuRbtz0pRKhOic",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "LAB-005",
+    "name": "BLOOD GAS",
+    "vendor": "SIEMENS",
+    "model": "RAPID POINT 500E",
+    "serialNumber": "68133",
+    "departmentId": "UjtVoqyuRbtz0pRKhOic",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "LAB-006",
+    "name": "IMMUNOASSAY TEST MACHINE",
+    "vendor": "HEMO SURE",
+    "model": "ACCU-READER A/00",
+    "serialNumber": "24020039",
+    "departmentId": "UjtVoqyuRbtz0pRKhOic",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "LAB-007",
+    "name": "IMMUNOASSAY TEST MACHINE",
+    "vendor": "FUJI FILM",
+    "model": "QUICK RUN II",
+    "serialNumber": "4592330",
+    "departmentId": "UjtVoqyuRbtz0pRKhOic",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "LAB-008",
+    "name": "CARDIAC MARKER",
+    "vendor": "RADIO METER",
+    "model": "AQT90FLEX",
+    "serialNumber": "838R0680N0010",
+    "departmentId": "UjtVoqyuRbtz0pRKhOic",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "LAB-009",
+    "name": "CBC MACHINE",
+    "vendor": "BECKMAN COULTER",
+    "model": "DXH500",
+    "serialNumber": "BA010051",
+    "departmentId": "UjtVoqyuRbtz0pRKhOic",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "LAB-010",
+    "name": "CBC MACHINE",
+    "vendor": "ABBOTT",
+    "model": "CELL DYN EMERALD 22 AL",
+    "serialNumber": "310923-000664",
+    "departmentId": "UjtVoqyuRbtz0pRKhOic",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "LAB-011",
+    "name": "CBC MACHINE",
+    "vendor": "SYSMEX",
+    "model": "XN-550",
+    "serialNumber": "20023",
+    "departmentId": "UjtVoqyuRbtz0pRKhOic",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "LAB-012",
+    "name": "CBC MACHINE",
+    "vendor": "SYSMEX",
+    "model": "XP-300",
+    "serialNumber": "A 3408",
+    "departmentId": "UjtVoqyuRbtz0pRKhOic",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "LAB-013",
+    "name": "PTT MACHINE",
+    "vendor": "SYSMEX",
+    "model": "CA600 SERIES",
+    "serialNumber": "12449",
+    "departmentId": "UjtVoqyuRbtz0pRKhOic",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "LAB-014",
+    "name": "PTT MACHINE",
+    "vendor": "SYSMEX",
+    "model": "CA600 SERIES",
+    "serialNumber": "12781",
+    "departmentId": "UjtVoqyuRbtz0pRKhOic",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "LAB-015",
+    "name": "PTT MACHINE",
+    "vendor": "STAGO",
+    "model": "START MAX",
+    "serialNumber": "157103-6006568",
+    "departmentId": "UjtVoqyuRbtz0pRKhOic",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "LAB-016",
+    "name": "MICRO SCOPE  ",
+    "vendor": "OLYMPUS",
+    "model": "CX41 RF    ",
+    "serialNumber": "8C06231 ",
+    "departmentId": "UjtVoqyuRbtz0pRKhOic",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "LAB-017",
+    "name": "MICRO SCOPE  ",
+    "vendor": "NIKON",
+    "model": "ECLIPSE 50I  ",
+    "serialNumber": "310955",
+    "departmentId": "UjtVoqyuRbtz0pRKhOic",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "LAB-018",
+    "name": "MICRO SCOPE  ",
+    "vendor": "LABOMED",
+    "model": "LB 270",
+    "serialNumber": "1819935",
+    "departmentId": "UjtVoqyuRbtz0pRKhOic",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "LAB-019",
+    "name": "MICRO SCOPE  ",
+    "vendor": "LABOMED",
+    "model": "LX 400",
+    "serialNumber": "9126003",
+    "departmentId": "UjtVoqyuRbtz0pRKhOic",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "LAB-020",
+    "name": "INCUBATOR",
+    "vendor": "MEMMRET",
+    "model": "INB 300",
+    "serialNumber": "E308.004S",
+    "departmentId": "UjtVoqyuRbtz0pRKhOic",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "LAB-021",
+    "name": "INCUBATOR",
+    "vendor": "BIORAD",
+    "model": "ID INCUBATOR L",
+    "serialNumber": "101614",
+    "departmentId": "UjtVoqyuRbtz0pRKhOic",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "LAB-022",
+    "name": "BLOOD CULTURE INCUBATOR",
+    "vendor": "BIO MERIEUX",
+    "model": "BACT ALERT 3D ",
+    "serialNumber": "006CL3028",
+    "departmentId": "UjtVoqyuRbtz0pRKhOic",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "LAB-023",
+    "name": "CENTRIFUGE",
+    "vendor": "JOANLAB",
+    "model": "LC 400",
+    "serialNumber": "1021-202422050",
+    "departmentId": "UjtVoqyuRbtz0pRKhOic",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "LAB-024",
+    "name": "CENTRIFUGE",
+    "vendor": "BIORAD",
+    "model": "ID CENTRIFUGE L",
+    "serialNumber": "102250",
+    "departmentId": "UjtVoqyuRbtz0pRKhOic",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "LAB-025",
+    "name": "CENTRIFUGE",
+    "vendor": "HETTICH",
+    "model": "ROTOFIX 32A",
+    "serialNumber": "17774",
+    "departmentId": "UjtVoqyuRbtz0pRKhOic",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "LAB-026",
+    "name": "CENTRIFUGE",
+    "vendor": "DLAB",
+    "model": "DM0412",
+    "serialNumber": "LD21BBD0000511",
+    "departmentId": "UjtVoqyuRbtz0pRKhOic",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "LAB-027",
+    "name": "CENTRIFUGE",
+    "vendor": "EPPENDORF",
+    "model": "5702",
+    "serialNumber": "5702BH730101",
+    "departmentId": "UjtVoqyuRbtz0pRKhOic",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "LAB-028",
+    "name": "DISTRILLED WATER",
+    "vendor": "FISTREEM",
+    "model": "WSC008.MH3.4",
+    "serialNumber": "FI-M050043",
+    "departmentId": "UjtVoqyuRbtz0pRKhOic",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "LAB-029",
+    "name": "DISTRILLED WATER",
+    "vendor": "GFL",
+    "model": "2012",
+    "serialNumber": "11267515",
+    "departmentId": "UjtVoqyuRbtz0pRKhOic",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "LAB-030",
+    "name": "BLOOD SHAKER",
+    "vendor": "PRO SCIENTIFIC",
+    "model": "560500-00",
+    "serialNumber": "56-01322",
+    "departmentId": "UjtVoqyuRbtz0pRKhOic",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "LAB-031",
+    "name": "BLOOD SHAKER",
+    "vendor": "PRO SCIENTIFIC",
+    "model": "VSOS-4P",
+    "serialNumber": "57-01081",
+    "departmentId": "UjtVoqyuRbtz0pRKhOic",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "LAB-032",
+    "name": "PIPETTE SHAKER",
+    "vendor": "SUPERIOR",
+    "model": "37433",
+    "serialNumber": "N/A",
+    "departmentId": "UjtVoqyuRbtz0pRKhOic",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "LAB-033",
+    "name": "ROLLER",
+    "vendor": "LONCARE",
+    "model": "R6A",
+    "serialNumber": "LCR6A2009006",
+    "departmentId": "UjtVoqyuRbtz0pRKhOic",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "LAB-034",
+    "name": "BLOOD BANK REFIGERATOR ",
+    "vendor": "JOUAN",
+    "model": "BR 400",
+    "serialNumber": "2485083",
+    "departmentId": "UjtVoqyuRbtz0pRKhOic",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "LAB-035",
+    "name": "BLOOD BANK REFIGERATOR ",
+    "vendor": "SANYO",
+    "model": "MPR211F",
+    "serialNumber": "60506767",
+    "departmentId": "UjtVoqyuRbtz0pRKhOic",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "LAB-036",
+    "name": "BLOOD BANK REFIGERATOR ",
+    "vendor": "KRISCH",
+    "model": "BL-V-520",
+    "serialNumber": "5000701734",
+    "departmentId": "UjtVoqyuRbtz0pRKhOic",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "LAB-037",
+    "name": "REAGEANT  REFIGERATOR",
+    "vendor": "HELMER",
+    "model": "HHB 120",
+    "serialNumber": "982364",
+    "departmentId": "UjtVoqyuRbtz0pRKhOic",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "LAB-038",
+    "name": "REAGEANT  REFIGERATOR",
+    "vendor": "HELMER",
+    "model": "HLR 125",
+    "serialNumber": "982417",
+    "departmentId": "UjtVoqyuRbtz0pRKhOic",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "LAB-039",
+    "name": "WATER RO",
+    "vendor": "MILLIPORE",
+    "model": "AFS 16",
+    "serialNumber": "N/A",
+    "departmentId": "UjtVoqyuRbtz0pRKhOic",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "LAB-040",
+    "name": "CALIBRATION SCALE",
+    "vendor": "SARTORIUS",
+    "model": "CPA324S",
+    "serialNumber": "22813130",
+    "departmentId": "UjtVoqyuRbtz0pRKhOic",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "LAB-041",
+    "name": "CALIBRATION SCALE",
+    "vendor": "RED WAG",
+    "model": "AS 310/C/2",
+    "serialNumber": "361051",
+    "departmentId": "UjtVoqyuRbtz0pRKhOic",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  }
+]

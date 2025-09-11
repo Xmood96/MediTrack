@@ -1,0 +1,742 @@
+[
+  {
+    "deviceCode": "HDU-001",
+    "name": "MANUAL BP",
+    "vendor": "FAZZINI",
+    "model": "N/A",
+    "serialNumber": "615",
+    "departmentId": "yVlXDNnEcsd2rTXDXrhz",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "HDU-002",
+    "name": "BP APPRUTUS",
+    "vendor": "N/A",
+    "model": "N/A",
+    "serialNumber": "N/A",
+    "departmentId": "yVlXDNnEcsd2rTXDXrhz",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "HDU-003",
+    "name": "DEFIBRILATOR",
+    "vendor": "NIHON KOHDEN",
+    "model": "TEC 5631   ",
+    "serialNumber": "2977",
+    "departmentId": "yVlXDNnEcsd2rTXDXrhz",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "HDU-004",
+    "name": "DIALYSIS MACHINE",
+    "vendor": "GAMBRO",
+    "model": "AK96",
+    "serialNumber": "31334",
+    "departmentId": "yVlXDNnEcsd2rTXDXrhz",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "HDU-005",
+    "name": "DIALYSIS MACHINE",
+    "vendor": "GAMBRO",
+    "model": "AK96",
+    "serialNumber": "31322",
+    "departmentId": "yVlXDNnEcsd2rTXDXrhz",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "HDU-006",
+    "name": "DIALYSIS MACHINE",
+    "vendor": "GAMBRO",
+    "model": "AK96",
+    "serialNumber": "30749",
+    "departmentId": "yVlXDNnEcsd2rTXDXrhz",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "HDU-007",
+    "name": "DIALYSIS MACHINE",
+    "vendor": "GAMBRO",
+    "model": "AK96",
+    "serialNumber": "31336",
+    "departmentId": "yVlXDNnEcsd2rTXDXrhz",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "HDU-008",
+    "name": "DIALYSIS MACHINE",
+    "vendor": "GAMBRO",
+    "model": "AK96",
+    "serialNumber": "30727",
+    "departmentId": "yVlXDNnEcsd2rTXDXrhz",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "HDU-009",
+    "name": "DIALYSIS MACHINE",
+    "vendor": "GAMBRO",
+    "model": "AK96",
+    "serialNumber": "32073",
+    "departmentId": "yVlXDNnEcsd2rTXDXrhz",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "HDU-010",
+    "name": "DIALYSIS MACHINE",
+    "vendor": "GAMBRO",
+    "model": "AK96",
+    "serialNumber": "30925",
+    "departmentId": "yVlXDNnEcsd2rTXDXrhz",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "HDU-011",
+    "name": "DIALYSIS MACHINE",
+    "vendor": "GAMBRO",
+    "model": "AK96",
+    "serialNumber": "30623",
+    "departmentId": "yVlXDNnEcsd2rTXDXrhz",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "HDU-012",
+    "name": "DIALYSIS MACHINE",
+    "vendor": "GAMBRO",
+    "model": "AK96",
+    "serialNumber": "31523",
+    "departmentId": "yVlXDNnEcsd2rTXDXrhz",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "HDU-013",
+    "name": "DIALYSIS MACHINE",
+    "vendor": "GAMBRO",
+    "model": "AK96",
+    "serialNumber": "31249",
+    "departmentId": "yVlXDNnEcsd2rTXDXrhz",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "HDU-014",
+    "name": "DIALYSIS MACHINE",
+    "vendor": "GAMBRO",
+    "model": "AK96",
+    "serialNumber": "32074",
+    "departmentId": "yVlXDNnEcsd2rTXDXrhz",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "HDU-015",
+    "name": "DIALYSIS MACHINE",
+    "vendor": "GAMBRO",
+    "model": "AK96",
+    "serialNumber": "30711",
+    "departmentId": "yVlXDNnEcsd2rTXDXrhz",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "HDU-016",
+    "name": "DIALYSIS MACHINE",
+    "vendor": "GAMBRO",
+    "model": "AK96",
+    "serialNumber": "30724",
+    "departmentId": "yVlXDNnEcsd2rTXDXrhz",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "HDU-017",
+    "name": "DIALYSIS MACHINE",
+    "vendor": "GAMBRO",
+    "model": "AK96",
+    "serialNumber": "31235",
+    "departmentId": "yVlXDNnEcsd2rTXDXrhz",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "HDU-018",
+    "name": "DIALYSIS MACHINE",
+    "vendor": "GAMBRO",
+    "model": "AK96",
+    "serialNumber": "31238",
+    "departmentId": "yVlXDNnEcsd2rTXDXrhz",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "HDU-019",
+    "name": "DIALYSIS MACHINE",
+    "vendor": "GAMBRO",
+    "model": "AK96",
+    "serialNumber": "31305",
+    "departmentId": "yVlXDNnEcsd2rTXDXrhz",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "HDU-020",
+    "name": "E.C.G. MACHINE",
+    "vendor": "GE",
+    "model": "    MAC1200  ST        ",
+    "serialNumber": "550032098",
+    "departmentId": "yVlXDNnEcsd2rTXDXrhz",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "HDU-021",
+    "name": "PATIENT BED",
+    "vendor": "STRYKER ",
+    "model": "FL 28C",
+    "serialNumber": "R 60095",
+    "departmentId": "yVlXDNnEcsd2rTXDXrhz",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "HDU-022",
+    "name": "PATIENT BED",
+    "vendor": "STRYKER ",
+    "model": "FL 28C",
+    "serialNumber": "R 60073",
+    "departmentId": "yVlXDNnEcsd2rTXDXrhz",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "HDU-023",
+    "name": "PATIENT BED",
+    "vendor": "STRYKER ",
+    "model": "FL 28C",
+    "serialNumber": "R 60066",
+    "departmentId": "yVlXDNnEcsd2rTXDXrhz",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "HDU-024",
+    "name": "PATIENT BED",
+    "vendor": "STRYKER ",
+    "model": "FL 28C",
+    "serialNumber": "R 60096",
+    "departmentId": "yVlXDNnEcsd2rTXDXrhz",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "HDU-025",
+    "name": "PATIENT BED",
+    "vendor": "STRYKER ",
+    "model": "FL 28C",
+    "serialNumber": "R 60074",
+    "departmentId": "yVlXDNnEcsd2rTXDXrhz",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "HDU-026",
+    "name": "PATIENT BED",
+    "vendor": "STRYKER ",
+    "model": "FL 28C",
+    "serialNumber": "R 60065",
+    "departmentId": "yVlXDNnEcsd2rTXDXrhz",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "HDU-027",
+    "name": "PATIENT BED",
+    "vendor": "STRYKER ",
+    "model": "FL 28C",
+    "serialNumber": "R 60181",
+    "departmentId": "yVlXDNnEcsd2rTXDXrhz",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "HDU-028",
+    "name": "PATIENT BED",
+    "vendor": "LUBUS",
+    "model": "PAT-03",
+    "serialNumber": "23",
+    "departmentId": "yVlXDNnEcsd2rTXDXrhz",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "HDU-029",
+    "name": "PATIENT BED",
+    "vendor": "LUBUS",
+    "model": "PAT-03",
+    "serialNumber": "469",
+    "departmentId": "yVlXDNnEcsd2rTXDXrhz",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "HDU-030",
+    "name": "VITAL SIGNS MONITOR",
+    "vendor": "GE",
+    "model": "DINAMAP V100",
+    "serialNumber": "SH618370021SA",
+    "departmentId": "yVlXDNnEcsd2rTXDXrhz",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "HDU-031",
+    "name": "VITAL SIGNS MONITOR",
+    "vendor": "GE",
+    "model": "DINAMAP V100",
+    "serialNumber": "SH618320048SA",
+    "departmentId": "yVlXDNnEcsd2rTXDXrhz",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "HDU-032",
+    "name": "VITAL SIGNS MONITOR",
+    "vendor": "GE",
+    "model": "DINAMAP V100",
+    "serialNumber": "SH618360158SA",
+    "departmentId": "yVlXDNnEcsd2rTXDXrhz",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "HDU-033",
+    "name": "SUCTION UNIT",
+    "vendor": "EASHMANN    ",
+    "model": "VP 35",
+    "serialNumber": "V3CB-2F-2094",
+    "departmentId": "yVlXDNnEcsd2rTXDXrhz",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "HDU-034",
+    "name": "SUCTION UNIT",
+    "vendor": "EASHMANN    ",
+    "model": "VP 35",
+    "serialNumber": "V3CB-2F-2107  ",
+    "departmentId": "yVlXDNnEcsd2rTXDXrhz",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "HDU-035",
+    "name": "DIALYSIS BED",
+    "vendor": "ACTUAL WAY",
+    "model": "SERIE II",
+    "serialNumber": "A6280",
+    "departmentId": "yVlXDNnEcsd2rTXDXrhz",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "HDU-036",
+    "name": "DIALYSIS BED",
+    "vendor": "ACTUAL WAY",
+    "model": "SERIE II",
+    "serialNumber": "A6247",
+    "departmentId": "yVlXDNnEcsd2rTXDXrhz",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "HDU-037",
+    "name": "DIALYSIS BED",
+    "vendor": "ACTUAL WAY",
+    "model": "SERIE II",
+    "serialNumber": "A6254",
+    "departmentId": "yVlXDNnEcsd2rTXDXrhz",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "HDU-038",
+    "name": "DIALYSIS BED",
+    "vendor": "ACTUAL WAY",
+    "model": "SERIE II",
+    "serialNumber": "A6279",
+    "departmentId": "yVlXDNnEcsd2rTXDXrhz",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "HDU-039",
+    "name": "DIALYSIS BED",
+    "vendor": "ACTUAL WAY",
+    "model": "SERIE II",
+    "serialNumber": "A6269",
+    "departmentId": "yVlXDNnEcsd2rTXDXrhz",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "HDU-040",
+    "name": "DIALYSIS BED",
+    "vendor": "ACTUAL WAY",
+    "model": "SERIE II",
+    "serialNumber": "A6252",
+    "departmentId": "yVlXDNnEcsd2rTXDXrhz",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "HDU-041",
+    "name": "DIALYSIS BED",
+    "vendor": "ACTUAL WAY",
+    "model": "SERIE II",
+    "serialNumber": "A6284",
+    "departmentId": "yVlXDNnEcsd2rTXDXrhz",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "HDU-042",
+    "name": "DIALYSIS BED",
+    "vendor": "ACTUAL WAY",
+    "model": "SERIE II",
+    "serialNumber": "A6281",
+    "departmentId": "yVlXDNnEcsd2rTXDXrhz",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "HDU-043",
+    "name": "DIALYSIS BED",
+    "vendor": "ACTUAL WAY",
+    "model": "SERIE II",
+    "serialNumber": "A6278",
+    "departmentId": "yVlXDNnEcsd2rTXDXrhz",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "HDU-045",
+    "name": "SUCTION UNIT",
+    "vendor": "YUWELL",
+    "model": "7E-D",
+    "serialNumber": "2018060210",
+    "departmentId": "yVlXDNnEcsd2rTXDXrhz",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "HDU-046",
+    "name": "WEIGHING MACHINE",
+    "vendor": "DETECTO",
+    "model": "MED VUE 2",
+    "serialNumber": "E13717-0048",
+    "departmentId": "yVlXDNnEcsd2rTXDXrhz",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "HDU-047",
+    "name": "PATIENT MONITER",
+    "vendor": "PHILIPS",
+    "model": "MX550",
+    "serialNumber": "DE671N9500",
+    "departmentId": "yVlXDNnEcsd2rTXDXrhz",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "HDU-048",
+    "name": "VITAL SIGNS MONITOR",
+    "vendor": "GE",
+    "model": "DINAMAP V100",
+    "serialNumber": "SH618360158SA",
+    "departmentId": "yVlXDNnEcsd2rTXDXrhz",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "HDU-049",
+    "name": "RO STATION ",
+    "vendor": "GAMBRO",
+    "model": "CWP 100 WRO",
+    "serialNumber": "1000832",
+    "departmentId": "yVlXDNnEcsd2rTXDXrhz",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "HDU-050",
+    "name": "RO STATION ",
+    "vendor": "GAMBRO",
+    "model": "CWP 100 WRO",
+    "serialNumber": "1000838",
+    "departmentId": "yVlXDNnEcsd2rTXDXrhz",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "HDU-051",
+    "name": "PATIENT BED",
+    "vendor": "LUBUS",
+    "model": "PAT-03",
+    "serialNumber": "73",
+    "departmentId": "yVlXDNnEcsd2rTXDXrhz",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "HDU-052",
+    "name": "PATIENT BED",
+    "vendor": "LUBUS",
+    "model": "PAT-03",
+    "serialNumber": "1726",
+    "departmentId": "yVlXDNnEcsd2rTXDXrhz",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "HDU-053",
+    "name": "PATIENT BED",
+    "vendor": "LUBUS",
+    "model": "PAT-03",
+    "serialNumber": "687",
+    "departmentId": "yVlXDNnEcsd2rTXDXrhz",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "HDU-054",
+    "name": "PATIENT BED",
+    "vendor": "LUBUS",
+    "model": "PAT-03",
+    "serialNumber": "N/A",
+    "departmentId": "yVlXDNnEcsd2rTXDXrhz",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "HDU-055",
+    "name": "PATIENT BED",
+    "vendor": "STRYKER ",
+    "model": "FL28C",
+    "serialNumber": "60097",
+    "departmentId": "yVlXDNnEcsd2rTXDXrhz",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "HDU-056",
+    "name": "PATIENT BED",
+    "vendor": "STRYKER ",
+    "model": "FL28C",
+    "serialNumber": "60072",
+    "departmentId": "yVlXDNnEcsd2rTXDXrhz",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "HDU-057",
+    "name": "PATIENT BED",
+    "vendor": "GUANGDONG",
+    "model": "KS020",
+    "serialNumber": "N/A",
+    "departmentId": "yVlXDNnEcsd2rTXDXrhz",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "HDU-058",
+    "name": "DIALYSIS BED",
+    "vendor": "ACTUAL WAY",
+    "model": "SERIE II",
+    "serialNumber": "A6273",
+    "departmentId": "yVlXDNnEcsd2rTXDXrhz",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "HDU-059",
+    "name": "DIALYSIS BED",
+    "vendor": "ACTUAL WAY",
+    "model": "SERIE II",
+    "serialNumber": "A6275",
+    "departmentId": "yVlXDNnEcsd2rTXDXrhz",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "HDU-060",
+    "name": "PATIENT MONITER",
+    "vendor": "PHILIPS",
+    "model": "MX550",
+    "serialNumber": "DE671N9489",
+    "departmentId": "yVlXDNnEcsd2rTXDXrhz",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "HDU-061",
+    "name": "PATIENT MONITER",
+    "vendor": "PHILIPS",
+    "model": "MX550",
+    "serialNumber": "DE671N9469",
+    "departmentId": "yVlXDNnEcsd2rTXDXrhz",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "HDU-062",
+    "name": "PATIENT MONITER",
+    "vendor": "PHILIPS",
+    "model": "MX550",
+    "serialNumber": "DE671N9487",
+    "departmentId": "yVlXDNnEcsd2rTXDXrhz",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "HDU-063",
+    "name": "PATIENT MONITER",
+    "vendor": "PHILIPS",
+    "model": "MX550",
+    "serialNumber": "DE671N9481",
+    "departmentId": "yVlXDNnEcsd2rTXDXrhz",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "HDU-064",
+    "name": "PATIENT MONITER",
+    "vendor": "PHILIPS",
+    "model": "MX550",
+    "serialNumber": "DE671N8647",
+    "departmentId": "yVlXDNnEcsd2rTXDXrhz",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "HDU-065",
+    "name": "PATIENT MONITER",
+    "vendor": "PHILIPS",
+    "model": "MX550",
+    "serialNumber": "DE671N8601",
+    "departmentId": "yVlXDNnEcsd2rTXDXrhz",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "HDU-066",
+    "name": "PATIENT MONITER",
+    "vendor": "PHILIPS",
+    "model": "MX550",
+    "serialNumber": "DE671N9477",
+    "departmentId": "yVlXDNnEcsd2rTXDXrhz",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "HDU-067",
+    "name": "PATIENT MONITER",
+    "vendor": "PHILIPS",
+    "model": "MX550",
+    "serialNumber": "DE671N8652",
+    "departmentId": "yVlXDNnEcsd2rTXDXrhz",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "HDU-068",
+    "name": "PATIENT MONITER",
+    "vendor": "PHILIPS",
+    "model": "MX550",
+    "serialNumber": "DE671N9493",
+    "departmentId": "yVlXDNnEcsd2rTXDXrhz",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "HDU-069",
+    "name": "DIALYSIS MACHINE",
+    "vendor": "GAMBRO",
+    "model": "AK98",
+    "serialNumber": "25585",
+    "departmentId": "yVlXDNnEcsd2rTXDXrhz",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "HDU-070",
+    "name": "DIALYSIS MACHINE",
+    "vendor": "GAMBRO",
+    "model": "AK98",
+    "serialNumber": "25575",
+    "departmentId": "yVlXDNnEcsd2rTXDXrhz",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "HDU-071",
+    "name": "DIALYSIS MACHINE",
+    "vendor": "GAMBRO",
+    "model": "AK98",
+    "serialNumber": "25611",
+    "departmentId": "yVlXDNnEcsd2rTXDXrhz",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "HDU-072",
+    "name": "DIALYSIS MACHINE",
+    "vendor": "GAMBRO",
+    "model": "AK98",
+    "serialNumber": "25546",
+    "departmentId": "yVlXDNnEcsd2rTXDXrhz",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "HDU-073",
+    "name": "DIALYSIS MACHINE",
+    "vendor": "GAMBRO",
+    "model": "AK98",
+    "serialNumber": "25296",
+    "departmentId": "yVlXDNnEcsd2rTXDXrhz",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "HDU-074",
+    "name": "GLUCOMETER",
+    "vendor": "GNTOUR CARE",
+    "model": "7951H",
+    "serialNumber": "15F4956",
+    "departmentId": "yVlXDNnEcsd2rTXDXrhz",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "HDU-075",
+    "name": "THERMOMETER",
+    "vendor": "WELCH ALLYN",
+    "model": "SURE TEMP PLUS",
+    "serialNumber": "(21)19202684",
+    "departmentId": "yVlXDNnEcsd2rTXDXrhz",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  }
+]

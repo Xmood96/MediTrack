@@ -1,0 +1,442 @@
+[
+  {
+    "deviceCode": "PED-001",
+    "name": "BABY WEIGHING SCALE",
+    "vendor": "UMF MEDICAL",
+    "model": "5900",
+    "serialNumber": "124734-0014",
+    "departmentId": "Z7Q99VFpaTpiuzDYAhnN",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "PED-002",
+    "name": "BABY WEIGHING SCALE",
+    "vendor": "N/A",
+    "model": "N/A",
+    "serialNumber": "N/A",
+    "departmentId": "Z7Q99VFpaTpiuzDYAhnN",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "PED-003",
+    "name": "WEIGHING SCALE",
+    "vendor": "SECA",
+    "model": "N/A",
+    "serialNumber": "5.70002E+12",
+    "departmentId": "Z7Q99VFpaTpiuzDYAhnN",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "PED-004",
+    "name": "BABY WARMER     ",
+    "vendor": "FANEM",
+    "model": "MULTISYSTEM 2051",
+    "serialNumber": "YAE43056",
+    "departmentId": "Z7Q99VFpaTpiuzDYAhnN",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "PED-005",
+    "name": "BABY WARMER     ",
+    "vendor": "FANEM",
+    "model": "MULTISYSTEM 2051",
+    "serialNumber": "FAI-97788 ",
+    "departmentId": "Z7Q99VFpaTpiuzDYAhnN",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "PED-006",
+    "name": "CAPSUL PHOTO THERAPHY",
+    "vendor": "MEDIPREMA",
+    "model": "BERCEAU-360",
+    "serialNumber": "1926-2112",
+    "departmentId": "Z7Q99VFpaTpiuzDYAhnN",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "PED-007",
+    "name": "CAPSUL PHOTO THERAPHY",
+    "vendor": "MEDIPREMA",
+    "model": "BERCEAU-360",
+    "serialNumber": "1926-2125",
+    "departmentId": "Z7Q99VFpaTpiuzDYAhnN",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "PED-008",
+    "name": "VITAL SIGNS MONITOR",
+    "vendor": "GE",
+    "model": "DINAMAP V 100",
+    "serialNumber": "SH615370069SA",
+    "departmentId": "Z7Q99VFpaTpiuzDYAhnN",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "PED-009",
+    "name": "VITAL SIGNS MONITOR",
+    "vendor": "GE",
+    "model": "DINAMAP PROCARE 300",
+    "serialNumber": "2019194-001",
+    "departmentId": "Z7Q99VFpaTpiuzDYAhnN",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "PED-010",
+    "name": "PULSE OXIMETER",
+    "vendor": "GE",
+    "model": "OMEDA TRUSAT",
+    "serialNumber": "FCD07070049SA",
+    "departmentId": "Z7Q99VFpaTpiuzDYAhnN",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "PED-011",
+    "name": "PULSE OXIMETER",
+    "vendor": "MASIMO",
+    "model": "RED97",
+    "serialNumber": "3000019719",
+    "departmentId": "Z7Q99VFpaTpiuzDYAhnN",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "PED-012",
+    "name": "INFUSION PUMP   ",
+    "vendor": "TOP",
+    "model": "TOP 3300",
+    "serialNumber": "FN79737S",
+    "departmentId": "Z7Q99VFpaTpiuzDYAhnN",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "PED-013",
+    "name": "OPERATING LAMP",
+    "vendor": "DR MACH",
+    "model": "MACH 120 F",
+    "serialNumber": "08/06880",
+    "departmentId": "Z7Q99VFpaTpiuzDYAhnN",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "PED-014",
+    "name": "SUCTION UNIT",
+    "vendor": "GEMNY INDUSTRIAL",
+    "model": "SU 305",
+    "serialNumber": "300260",
+    "departmentId": "Z7Q99VFpaTpiuzDYAhnN",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "PED-015",
+    "name": "SUCTION UNIT ",
+    "vendor": "CA-MI",
+    "model": "NEW ASPRIT",
+    "serialNumber": "53858",
+    "departmentId": "Z7Q99VFpaTpiuzDYAhnN",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "PED-016",
+    "name": "BABY INCUBATOR",
+    "vendor": "FANEM",
+    "model": "IT 158 TS",
+    "serialNumber": "CF 4218",
+    "departmentId": "Z7Q99VFpaTpiuzDYAhnN",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "PED-017",
+    "name": "BABY INCUBATOR",
+    "vendor": "DRAGER",
+    "model": "C2HS -1C",
+    "serialNumber": "TE 21015",
+    "departmentId": "Z7Q99VFpaTpiuzDYAhnN",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "PED-018",
+    "name": "MOBILE INCUBATOR",
+    "vendor": "DRAGER",
+    "model": "TI 500",
+    "serialNumber": "2E01301",
+    "departmentId": "Z7Q99VFpaTpiuzDYAhnN",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "PED-019",
+    "name": "MOBILE INCUBATOR",
+    "vendor": "FANEM",
+    "model": "VISION 2186",
+    "serialNumber": "CJ3458",
+    "departmentId": "Z7Q99VFpaTpiuzDYAhnN",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "PED-020",
+    "name": "X-RAY VIEWER",
+    "vendor": "UN GREAT",
+    "model": "N/A",
+    "serialNumber": "N/A",
+    "departmentId": "Z7Q99VFpaTpiuzDYAhnN",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "PED-021",
+    "name": "PATIENT BED",
+    "vendor": "LINET",
+    "model": "ELEGANZA",
+    "serialNumber": "20150087152",
+    "departmentId": "Z7Q99VFpaTpiuzDYAhnN",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "PED-022",
+    "name": "PATIENT BED",
+    "vendor": "LINET",
+    "model": "ELEGANZA",
+    "serialNumber": "20150088233",
+    "departmentId": "Z7Q99VFpaTpiuzDYAhnN",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "PED-023",
+    "name": "PATIENT BED",
+    "vendor": "LINET",
+    "model": "ELEGANZA",
+    "serialNumber": "20150087194",
+    "departmentId": "Z7Q99VFpaTpiuzDYAhnN",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "PED-024",
+    "name": "PATIENT BED",
+    "vendor": "LINET",
+    "model": "ELEGANZA",
+    "serialNumber": "20150087134",
+    "departmentId": "Z7Q99VFpaTpiuzDYAhnN",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "PED-025",
+    "name": "PATIENT BED",
+    "vendor": "LINET",
+    "model": "ELEGANZA",
+    "serialNumber": "1GMR2311-26",
+    "departmentId": "Z7Q99VFpaTpiuzDYAhnN",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "PED-026",
+    "name": "PATIENT BED",
+    "vendor": "LINET",
+    "model": "ELEGANZA",
+    "serialNumber": "20150088194",
+    "departmentId": "Z7Q99VFpaTpiuzDYAhnN",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "PED-027",
+    "name": "PATIENT BED",
+    "vendor": "LINET",
+    "model": "ELEGANZA",
+    "serialNumber": "N/A",
+    "departmentId": "Z7Q99VFpaTpiuzDYAhnN",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "PED-028",
+    "name": "PATIENT BED",
+    "vendor": "LINET",
+    "model": "ELEGANZA",
+    "serialNumber": "N/A",
+    "departmentId": "Z7Q99VFpaTpiuzDYAhnN",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "PED-029",
+    "name": "PATIENT BED",
+    "vendor": "LUBUS",
+    "model": "PAT-03",
+    "serialNumber": "762",
+    "departmentId": "Z7Q99VFpaTpiuzDYAhnN",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "PED-030",
+    "name": "PATIENT BED",
+    "vendor": "LUBUS",
+    "model": "PAT-03",
+    "serialNumber": "69",
+    "departmentId": "Z7Q99VFpaTpiuzDYAhnN",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "PED-031",
+    "name": "PATIENT BED",
+    "vendor": "STRYKER",
+    "model": "N/A",
+    "serialNumber": "N/A",
+    "departmentId": "Z7Q99VFpaTpiuzDYAhnN",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "PED-032",
+    "name": "PATIENT MONITOR  ",
+    "vendor": "PHILIPS",
+    "model": "MX550",
+    "serialNumber": "DE671N8609",
+    "departmentId": "Z7Q99VFpaTpiuzDYAhnN",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "PED-033",
+    "name": "PATIENT MONITOR  ",
+    "vendor": "PHILIPS",
+    "model": "MX550",
+    "serialNumber": "DE671N8538",
+    "departmentId": "Z7Q99VFpaTpiuzDYAhnN",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "PED-034",
+    "name": "DEFIBRILLATOR",
+    "vendor": "NIHON KOHDEN",
+    "model": "TEC-75XK",
+    "serialNumber": "3657",
+    "departmentId": "Z7Q99VFpaTpiuzDYAhnN",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "PED-035",
+    "name": "THERMOMETER",
+    "vendor": "WELCH ALLYN",
+    "model": "SURE TEMP PLUS",
+    "serialNumber": "12210322",
+    "departmentId": "Z7Q99VFpaTpiuzDYAhnN",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "PED-036",
+    "name": "THERMOMETER",
+    "vendor": "WELCH ALLYN",
+    "model": "SURE TEMP PLUS",
+    "serialNumber": "10381912",
+    "departmentId": "Z7Q99VFpaTpiuzDYAhnN",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "PED-037",
+    "name": "JUANDICE METER",
+    "vendor": "DRAGER",
+    "model": "JM-103",
+    "serialNumber": "3002611",
+    "departmentId": "Z7Q99VFpaTpiuzDYAhnN",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "PED-038",
+    "name": "JUANDICE METER",
+    "vendor": "DRAGER",
+    "model": "JM-105",
+    "serialNumber": "B3502380",
+    "departmentId": "Z7Q99VFpaTpiuzDYAhnN",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "PED-039",
+    "name": "JUANDICE METER",
+    "vendor": "DRAGER",
+    "model": "JM-105",
+    "serialNumber": "B3502378",
+    "departmentId": "Z7Q99VFpaTpiuzDYAhnN",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "PED-040",
+    "name": "HEARING SCREEN",
+    "vendor": "NATUS",
+    "model": "A19071",
+    "serialNumber": "700308",
+    "departmentId": "Z7Q99VFpaTpiuzDYAhnN",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "PED-041",
+    "name": "HEARING SCREEN",
+    "vendor": "NATUS",
+    "model": "A190 3I",
+    "serialNumber": "101522",
+    "departmentId": "Z7Q99VFpaTpiuzDYAhnN",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "PED-042",
+    "name": "COOLING UNIT",
+    "vendor": "OLYMPIC COOL",
+    "model": "CUP",
+    "serialNumber": "7301",
+    "departmentId": "Z7Q99VFpaTpiuzDYAhnN",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "PED-043",
+    "name": "REFRIGERATOR",
+    "vendor": "KELWNAOR",
+    "model": "N/A",
+    "serialNumber": "N/A",
+    "departmentId": "Z7Q99VFpaTpiuzDYAhnN",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "PED-044",
+    "name": "REFRIGERATOR",
+    "vendor": "TEKNALAB",
+    "model": "PM7100NFP",
+    "serialNumber": "102343",
+    "departmentId": "Z7Q99VFpaTpiuzDYAhnN",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  }
+]

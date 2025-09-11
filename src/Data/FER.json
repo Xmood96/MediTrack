@@ -1,0 +1,212 @@
+[
+  {
+    "deviceCode": "FER-001",
+    "name": "EXAMINATION LAMP",
+    "vendor": "DRAGON",
+    "model": "DW-LOOP1 LED LAMP",
+    "serialNumber": "N/A",
+    "departmentId": "aJlc1KChN2wGJ2rh8EYP",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "FER-002",
+    "name": "EXAMINATION LAMP",
+    "vendor": "FAMED",
+    "model": "BH-132",
+    "serialNumber": "20081092",
+    "departmentId": "aJlc1KChN2wGJ2rh8EYP",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "FER-003",
+    "name": "PATIENT BED",
+    "vendor": "LINET",
+    "model": "ELEGANZA",
+    "serialNumber": "20080046942",
+    "departmentId": "aJlc1KChN2wGJ2rh8EYP",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "FER-004",
+    "name": "PATIENT BED",
+    "vendor": "LINET",
+    "model": "ELEGANZA",
+    "serialNumber": "20080046935",
+    "departmentId": "aJlc1KChN2wGJ2rh8EYP",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "FER-005",
+    "name": "PATIENT BED",
+    "vendor": "LUPUS ",
+    "model": "PAT-03",
+    "serialNumber": "544",
+    "departmentId": "aJlc1KChN2wGJ2rh8EYP",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "FER-006",
+    "name": "PATIENT BED",
+    "vendor": "LUPUS ",
+    "model": "PAT-03",
+    "serialNumber": "11",
+    "departmentId": "aJlc1KChN2wGJ2rh8EYP",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "FER-007",
+    "name": "PATIENT BED",
+    "vendor": "LUPUS ",
+    "model": "PAT-03",
+    "serialNumber": "1564",
+    "departmentId": "aJlc1KChN2wGJ2rh8EYP",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "FER-008",
+    "name": "VITAL SIGNS MONITOR",
+    "vendor": "PHILIPS ",
+    "model": "N/A",
+    "serialNumber": "US 2003005",
+    "departmentId": "aJlc1KChN2wGJ2rh8EYP",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "FER-009",
+    "name": "VITAL SIGNS MONITOR",
+    "vendor": "GE",
+    "model": "DINAMAP V100",
+    "serialNumber": "SH615431582SA",
+    "departmentId": "aJlc1KChN2wGJ2rh8EYP",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "FER-010",
+    "name": "PATIENT MONITOR",
+    "vendor": "DRAGER",
+    "model": "INFINITY KAPPA",
+    "serialNumber": "5494456451",
+    "departmentId": "aJlc1KChN2wGJ2rh8EYP",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "FER-011",
+    "name": "PATIENT MONITOR",
+    "vendor": "PHILIPS",
+    "model": "MX550",
+    "serialNumber": "DE671N8682",
+    "departmentId": "aJlc1KChN2wGJ2rh8EYP",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "FER-012",
+    "name": "PATIENT MONITOR",
+    "vendor": "PHILIPS",
+    "model": "MX550",
+    "serialNumber": "DE671N9499",
+    "departmentId": "aJlc1KChN2wGJ2rh8EYP",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "FER-013",
+    "name": "PATIENT  MONITOR",
+    "vendor": "PHILIPS",
+    "model": "MX550",
+    "serialNumber": "DE671N8535",
+    "departmentId": "aJlc1KChN2wGJ2rh8EYP",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "FER-014",
+    "name": "DEFIBRILATOR",
+    "vendor": "ZOLL",
+    "model": "R SERIES ALS",
+    "serialNumber": "AF14I039609",
+    "departmentId": "aJlc1KChN2wGJ2rh8EYP",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "FER-015",
+    "name": "PULSE OXIMETER         ",
+    "vendor": "PHILIPS",
+    "model": "SURE SIGNS VMI",
+    "serialNumber": "NB-93600838",
+    "departmentId": "aJlc1KChN2wGJ2rh8EYP",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "FER-016",
+    "name": "SUCTION UNIT      ",
+    "vendor": "FAZZINI",
+    "model": "F.60",
+    "serialNumber": "80042",
+    "departmentId": "aJlc1KChN2wGJ2rh8EYP",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "FER-017",
+    "name": "SUCTION UNIT      ",
+    "vendor": "YUWELL",
+    "model": "7E-D",
+    "serialNumber": "2018060209",
+    "departmentId": "aJlc1KChN2wGJ2rh8EYP",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "FER-018",
+    "name": "ECG MACHINE    ",
+    "vendor": "GE",
+    "model": "MAC 1200ST",
+    "serialNumber": "2026692-601",
+    "departmentId": "aJlc1KChN2wGJ2rh8EYP",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "FER-019",
+    "name": "THERMOMETER     ",
+    "vendor": "WELCH ALLYN",
+    "model": "SURE TEMP PLUS",
+    "serialNumber": "12291962",
+    "departmentId": "aJlc1KChN2wGJ2rh8EYP",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "FER-020",
+    "name": "GLUCOMETER     ",
+    "vendor": "CONTOUR CARE",
+    "model": "7951H",
+    "serialNumber": "1SF5246",
+    "departmentId": "aJlc1KChN2wGJ2rh8EYP",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "FER-021",
+    "name": "X RAY FILM VIEWER",
+    "vendor": "AMRAY",
+    "model": "DESIGN",
+    "serialNumber": "08/-6530",
+    "departmentId": "aJlc1KChN2wGJ2rh8EYP",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  }
+]

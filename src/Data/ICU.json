@@ -1,0 +1,352 @@
+[
+  {
+    "deviceCode": "ICU-001",
+    "name": "VENTILATOR",
+    "vendor": "MAQUET",
+    "model": "SERVOI",
+    "serialNumber": "276639",
+    "departmentId": "xDyLbcdLzlfYw2wXhDti",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "ICU-002",
+    "name": "VENTILATOR",
+    "vendor": "MAQUET",
+    "model": "SERVOI",
+    "serialNumber": "276645",
+    "departmentId": "xDyLbcdLzlfYw2wXhDti",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "ICU-003",
+    "name": "VENTILATOR",
+    "vendor": "MAQUET",
+    "model": "SERVOI",
+    "serialNumber": "276660",
+    "departmentId": "xDyLbcdLzlfYw2wXhDti",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "ICU-004",
+    "name": "VENTILATOR",
+    "vendor": "MAQUET",
+    "model": "SERVOI",
+    "serialNumber": "276349",
+    "departmentId": "xDyLbcdLzlfYw2wXhDti",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "ICU-005",
+    "name": "VENTILATOR",
+    "vendor": "MAQUET",
+    "model": "SERVOI",
+    "serialNumber": "276666",
+    "departmentId": "xDyLbcdLzlfYw2wXhDti",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "ICU-006",
+    "name": "SUCTION",
+    "vendor": "CA-MI",
+    "model": "NEW ASPIRET",
+    "serialNumber": "53990",
+    "departmentId": "xDyLbcdLzlfYw2wXhDti",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "ICU-007",
+    "name": "SUCTION",
+    "vendor": "CA-MI",
+    "model": "NEW ASPIRET",
+    "serialNumber": "53989",
+    "departmentId": "xDyLbcdLzlfYw2wXhDti",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "ICU-008",
+    "name": "SUCTION",
+    "vendor": "LEARDAL",
+    "model": "LSU",
+    "serialNumber": "78031463321",
+    "departmentId": "xDyLbcdLzlfYw2wXhDti",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "ICU-009",
+    "name": "SUCTION",
+    "vendor": "YUWELL",
+    "model": "7E-D",
+    "serialNumber": "2002060641",
+    "departmentId": "xDyLbcdLzlfYw2wXhDti",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "ICU-010",
+    "name": "SUCTION",
+    "vendor": "YUWELL",
+    "model": "7E-A",
+    "serialNumber": "2006287333",
+    "departmentId": "xDyLbcdLzlfYw2wXhDti",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "ICU-011",
+    "name": "MEDICAL AIR COMPRESSOR",
+    "vendor": "DURR TECHNIK",
+    "model": "SICOLAB MED",
+    "serialNumber": "DSNK-0062",
+    "departmentId": "xDyLbcdLzlfYw2wXhDti",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "ICU-012",
+    "name": "MEDICAL AIR COMPRESSOR",
+    "vendor": "DURR TECHNIK",
+    "model": "SICOLAB MED",
+    "serialNumber": "DSNK-0135",
+    "departmentId": "xDyLbcdLzlfYw2wXhDti",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "ICU-013",
+    "name": "MEDICAL AIR COMPRESSOR",
+    "vendor": "DURR TECHNIK",
+    "model": "SICOLAB MED",
+    "serialNumber": "DSNK-0418",
+    "departmentId": "xDyLbcdLzlfYw2wXhDti",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "ICU-014",
+    "name": "MEDICAL AIR COMPRESSOR",
+    "vendor": "DURR TECHNIK",
+    "model": "SICOLAB MED",
+    "serialNumber": "DSNK-0112",
+    "departmentId": "xDyLbcdLzlfYw2wXhDti",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "ICU-015",
+    "name": "MEDICAL AIR COMPRESSOR",
+    "vendor": "DURR TECHNIK",
+    "model": "SICOLAB MED",
+    "serialNumber": "DSNJ-0758",
+    "departmentId": "xDyLbcdLzlfYw2wXhDti",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "ICU-016",
+    "name": "PATIENT BED",
+    "vendor": "LUBUS",
+    "model": "PAT-03",
+    "serialNumber": "919",
+    "departmentId": "xDyLbcdLzlfYw2wXhDti",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "ICU-017",
+    "name": "PATIENT BED",
+    "vendor": "LUBUS",
+    "model": "PAT-03",
+    "serialNumber": "200",
+    "departmentId": "xDyLbcdLzlfYw2wXhDti",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "ICU-018",
+    "name": "PATIENT BED",
+    "vendor": "LUBUS",
+    "model": "PAT-03",
+    "serialNumber": "36",
+    "departmentId": "xDyLbcdLzlfYw2wXhDti",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "ICU-019",
+    "name": "PATIENT BED",
+    "vendor": "LUBUS",
+    "model": "PAT-03",
+    "serialNumber": "84",
+    "departmentId": "xDyLbcdLzlfYw2wXhDti",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "ICU-020",
+    "name": "PATIENT MONITOR",
+    "vendor": "PHILIPS",
+    "model": "MX 550",
+    "serialNumber": "DE671N9459",
+    "departmentId": "xDyLbcdLzlfYw2wXhDti",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "ICU-021",
+    "name": "PATIENT MONITOR",
+    "vendor": "PHILIPS",
+    "model": "MX 550",
+    "serialNumber": "DE671N9498",
+    "departmentId": "xDyLbcdLzlfYw2wXhDti",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "ICU-022",
+    "name": "PATIENT MONITOR",
+    "vendor": "PHILIPS",
+    "model": "MX 550",
+    "serialNumber": "DE671N9494",
+    "departmentId": "xDyLbcdLzlfYw2wXhDti",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "ICU-023",
+    "name": "PATIENT MONITOR",
+    "vendor": "PHILIPS",
+    "model": "MX 550",
+    "serialNumber": "DE671N8610",
+    "departmentId": "xDyLbcdLzlfYw2wXhDti",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "ICU-024",
+    "name": "SYRING PUMP",
+    "vendor": "FRESENIUS KABI",
+    "model": "INJECTO MAT MC",
+    "serialNumber": "22328602",
+    "departmentId": "xDyLbcdLzlfYw2wXhDti",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "ICU-025",
+    "name": "SYRING PUMP",
+    "vendor": "FRESENIUS KABI",
+    "model": "INJECTO MAT MC",
+    "serialNumber": "22328634",
+    "departmentId": "xDyLbcdLzlfYw2wXhDti",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "ICU-026",
+    "name": "SYRING PUMP",
+    "vendor": "FRESENIUS KABI",
+    "model": "INJECTO MAT MC",
+    "serialNumber": "22328644",
+    "departmentId": "xDyLbcdLzlfYw2wXhDti",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "ICU-027",
+    "name": "SYRING PUMP",
+    "vendor": "FRESENIUS KABI",
+    "model": "INJECTO MAT MC",
+    "serialNumber": "22381302",
+    "departmentId": "xDyLbcdLzlfYw2wXhDti",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "ICU-028",
+    "name": "INFUSION PUMP",
+    "vendor": "TOP",
+    "model": "TOP-5300",
+    "serialNumber": "CMX5188E",
+    "departmentId": "xDyLbcdLzlfYw2wXhDti",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "ICU-029",
+    "name": "INFUSION PUMP",
+    "vendor": "TOP",
+    "model": "TOP-5301",
+    "serialNumber": "CMX94884E",
+    "departmentId": "xDyLbcdLzlfYw2wXhDti",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "ICU-030",
+    "name": "INFUSION PUMP",
+    "vendor": "ARCOMED",
+    "model": "MVP7000",
+    "serialNumber": "71186443",
+    "departmentId": "xDyLbcdLzlfYw2wXhDti",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "ICU-031",
+    "name": "INCUBATOR",
+    "vendor": "INCUI",
+    "model": "101",
+    "serialNumber": "2620647",
+    "departmentId": "xDyLbcdLzlfYw2wXhDti",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "ICU-032",
+    "name": "DEFIBRILLATOR",
+    "vendor": "NIHON KOHDEN",
+    "model": "TEC-5631",
+    "serialNumber": "2976",
+    "departmentId": "xDyLbcdLzlfYw2wXhDti",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "ICU-033",
+    "name": "BABY WEIGHING SCALE",
+    "vendor": "FAZZINI",
+    "model": "N/A",
+    "serialNumber": "S7550",
+    "departmentId": "xDyLbcdLzlfYw2wXhDti",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "ICU-034",
+    "name": "ASPIRATOR",
+    "vendor": "HOFFRICHTER",
+    "model": "LAV140",
+    "serialNumber": "CEH2000944",
+    "departmentId": "xDyLbcdLzlfYw2wXhDti",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "ICU-035",
+    "name": "APG MACHINE",
+    "vendor": "SIEMENS",
+    "model": "RABID LAB 1265",
+    "serialNumber": "1877",
+    "departmentId": "xDyLbcdLzlfYw2wXhDti",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  }
+]

@@ -1,0 +1,352 @@
+[
+  {
+    "deviceCode": "MWD-001",
+    "name": "PATIENT BED",
+    "vendor": "HILL ROM",
+    "model": "1000",
+    "serialNumber": "HRP001462658",
+    "departmentId": "ooziGPA0jAkC1zu9YEgG",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "MWD-002",
+    "name": "PATIENT BED",
+    "vendor": "HILL ROM",
+    "model": "1000",
+    "serialNumber": "N/A",
+    "departmentId": "ooziGPA0jAkC1zu9YEgG",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "MWD-003",
+    "name": "PATIENT BED",
+    "vendor": "HILL ROM",
+    "model": "1000",
+    "serialNumber": "HRP001464255",
+    "departmentId": "ooziGPA0jAkC1zu9YEgG",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "MWD-004",
+    "name": "PATIENT BED",
+    "vendor": "LINET",
+    "model": "ELEGANZA 2",
+    "serialNumber": "20150088192",
+    "departmentId": "ooziGPA0jAkC1zu9YEgG",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "MWD-005",
+    "name": "PATIENT BED",
+    "vendor": "LINET",
+    "model": "ELEGANZA 2",
+    "serialNumber": "20150088219",
+    "departmentId": "ooziGPA0jAkC1zu9YEgG",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "MWD-006",
+    "name": "PATIENT BED",
+    "vendor": "LINET",
+    "model": "ELEGANZA 2",
+    "serialNumber": "20150087133",
+    "departmentId": "ooziGPA0jAkC1zu9YEgG",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "MWD-007",
+    "name": "PATIENT BED",
+    "vendor": "LINET",
+    "model": "ELEGANZA 2",
+    "serialNumber": "20150087243",
+    "departmentId": "ooziGPA0jAkC1zu9YEgG",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "MWD-008",
+    "name": "PATIENT BED",
+    "vendor": "LINET",
+    "model": "ELEGANZA 2",
+    "serialNumber": "20150087135",
+    "departmentId": "ooziGPA0jAkC1zu9YEgG",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "MWD-009",
+    "name": "PATIENT BED",
+    "vendor": "LINET",
+    "model": "ELEGANZA 2",
+    "serialNumber": "20150088188",
+    "departmentId": "ooziGPA0jAkC1zu9YEgG",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "MWD-010",
+    "name": "PATIENT BED",
+    "vendor": "LINET",
+    "model": "ELEGANZA 2",
+    "serialNumber": "20150088218",
+    "departmentId": "ooziGPA0jAkC1zu9YEgG",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "MWD-011",
+    "name": "PATIENT BED",
+    "vendor": "LINET",
+    "model": "ELEGANZA 2",
+    "serialNumber": "20150087132",
+    "departmentId": "ooziGPA0jAkC1zu9YEgG",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "MWD-012",
+    "name": "PATIENT BED",
+    "vendor": "LINET",
+    "model": "ELEGANZA 2",
+    "serialNumber": "20150088187",
+    "departmentId": "ooziGPA0jAkC1zu9YEgG",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "MWD-013",
+    "name": "PATIENT BED",
+    "vendor": "LINET",
+    "model": "ELEGANZA 2",
+    "serialNumber": "20150088196",
+    "departmentId": "ooziGPA0jAkC1zu9YEgG",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "MWD-014",
+    "name": "PATIENT BED",
+    "vendor": "LINET",
+    "model": "ELEGANZA 2",
+    "serialNumber": "20150068622",
+    "departmentId": "ooziGPA0jAkC1zu9YEgG",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "MWD-015",
+    "name": "PATIENT MONITER",
+    "vendor": "PENLON",
+    "model": "PM 8000",
+    "serialNumber": "AA-OB132541",
+    "departmentId": "ooziGPA0jAkC1zu9YEgG",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "MWD-016",
+    "name": "PATIENT MONITER",
+    "vendor": "PHILIPS",
+    "model": "MX550",
+    "serialNumber": "DE671N8534",
+    "departmentId": "ooziGPA0jAkC1zu9YEgG",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "MWD-017",
+    "name": "PATIENT MONITER",
+    "vendor": "PHILIPS",
+    "model": "MX550",
+    "serialNumber": "DE671N8657",
+    "departmentId": "ooziGPA0jAkC1zu9YEgG",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "MWD-018",
+    "name": "VITAL SIGN MONITOR",
+    "vendor": "GE",
+    "model": "DINAMAP V100",
+    "serialNumber": "SH618360124SA",
+    "departmentId": "ooziGPA0jAkC1zu9YEgG",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "MWD-019",
+    "name": "LAMP",
+    "vendor": "DR MACH",
+    "model": "MACH 120F",
+    "serialNumber": "8106877",
+    "departmentId": "ooziGPA0jAkC1zu9YEgG",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "MWD-020",
+    "name": "WAIGHING SCALE",
+    "vendor": "AE ADAM",
+    "model": "MDW-250L",
+    "serialNumber": "AE313E392",
+    "departmentId": "ooziGPA0jAkC1zu9YEgG",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "MWD-021",
+    "name": "PORTABLE SUCTION",
+    "vendor": "YUWELL",
+    "model": "7E-D ",
+    "serialNumber": "2.01703E+11",
+    "departmentId": "ooziGPA0jAkC1zu9YEgG",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "MWD-022",
+    "name": "DEFIBRILLATOR",
+    "vendor": "PHILIPS",
+    "model": "HEART START XL",
+    "serialNumber": "US00589099",
+    "departmentId": "ooziGPA0jAkC1zu9YEgG",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "MWD-023",
+    "name": "BLOOD WARMER",
+    "vendor": "ASTOTHERM",
+    "model": "AP220EU   ",
+    "serialNumber": "DEU5326",
+    "departmentId": "ooziGPA0jAkC1zu9YEgG",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "MWD-024",
+    "name": "MATTRESS PUMP",
+    "vendor": "BUBBLE MATTRESS",
+    "model": "QDC-303",
+    "serialNumber": "YH2007A47",
+    "departmentId": "ooziGPA0jAkC1zu9YEgG",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "MWD-025",
+    "name": "SURGICAL CLIPPER",
+    "vendor": "3M",
+    "model": "9661",
+    "serialNumber": "140711",
+    "departmentId": "ooziGPA0jAkC1zu9YEgG",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "MWD-026",
+    "name": "GLUCOMETER",
+    "vendor": "CONTOUR CARE",
+    "model": "9751H",
+    "serialNumber": "1SF4952",
+    "departmentId": "ooziGPA0jAkC1zu9YEgG",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "MWD-027",
+    "name": "THERMOMETER",
+    "vendor": "WELCH ALLYN",
+    "model": "SURE TEMP PLUS",
+    "serialNumber": "(21)19202717",
+    "departmentId": "ooziGPA0jAkC1zu9YEgG",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "MWD-028",
+    "name": "SPO2",
+    "vendor": "BEURER",
+    "model": "P30",
+    "serialNumber": "454.9",
+    "departmentId": "ooziGPA0jAkC1zu9YEgG",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "MWD-029",
+    "name": "X-RAY VIEWER",
+    "vendor": "UN GREAD",
+    "model": "N/A",
+    "serialNumber": "N/A",
+    "departmentId": "ooziGPA0jAkC1zu9YEgG",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "MWD-030",
+    "name": "ECG MACHINE",
+    "vendor": "GE",
+    "model": "MAC 1200 ST",
+    "serialNumber": "550042825",
+    "departmentId": "ooziGPA0jAkC1zu9YEgG",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "MWD-031",
+    "name": "SUCTION UNIT",
+    "vendor": "ATOMS",
+    "model": "RECORD 10",
+    "serialNumber": "IA761310302",
+    "departmentId": "ooziGPA0jAkC1zu9YEgG",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "MWD-032",
+    "name": "CARDIAC MONITER",
+    "vendor": "DRAGER",
+    "model": "INFINTY KAPPA",
+    "serialNumber": "5494446943",
+    "departmentId": "ooziGPA0jAkC1zu9YEgG",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "MWD-033",
+    "name": "SYRINGE PUMP",
+    "vendor": "TOP",
+    "model": "TOP 5300",
+    "serialNumber": "CM94936E",
+    "departmentId": "ooziGPA0jAkC1zu9YEgG",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "MWD-034",
+    "name": "SUCTION MACHINE",
+    "vendor": "CA-MI",
+    "model": "NEW ASPIRE",
+    "serialNumber": "53859",
+    "departmentId": "ooziGPA0jAkC1zu9YEgG",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "MWD-035",
+    "name": "PATIENT BED",
+    "vendor": "LUPUS",
+    "model": "PAT-03",
+    "serialNumber": "00-35",
+    "departmentId": "ooziGPA0jAkC1zu9YEgG",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  }
+]
