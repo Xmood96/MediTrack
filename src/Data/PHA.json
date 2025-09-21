@@ -1,0 +1,22 @@
+[
+  {
+    "deviceCode": "PHA-001",
+    "name": "REFIGERATOR",
+    "vendor": "SANYO",
+    "model": "MPR-311D (H)",
+    "serialNumber": "8100803",
+    "departmentId": "PHARMACY ",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "PHA-002",
+    "name": "REFIGERATOR",
+    "vendor": "SANYO",
+    "model": "MPR-311D (H)",
+    "serialNumber": "8100804",
+    "departmentId": "PHARMACY",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  }
+]

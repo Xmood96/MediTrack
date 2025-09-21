@@ -1,0 +1,182 @@
+[
+  {
+    "deviceCode": "PHY-001",
+    "name": "BICYCLE",
+    "vendor": "MONARK",
+    "model": "MONARK 970",
+    "serialNumber": "WBK276617",
+    "departmentId": "Ir9OT4UHRP7UOI3RQBwh",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "PHY-002",
+    "name": "COLD PACK",
+    "vendor": "CHATTANOOGA",
+    "model": "3144/3188",
+    "serialNumber": "T1110",
+    "departmentId": "Ir9OT4UHRP7UOI3RQBwh",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "PHY-003",
+    "name": "HOT PACK",
+    "vendor": "WHITE HALL",
+    "model": "ET 8 S",
+    "serialNumber": "10341086",
+    "departmentId": "Ir9OT4UHRP7UOI3RQBwh",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "PHY-004",
+    "name": "INFRA RED LIGHT",
+    "vendor": "VERRE ET QUARTZ",
+    "model": "4003 / 2N ",
+    "serialNumber": "100201807",
+    "departmentId": "Ir9OT4UHRP7UOI3RQBwh",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "PHY-005",
+    "name": "TENS MACHINE",
+    "vendor": "BTL",
+    "model": "BTL 5000 SERIES ",
+    "serialNumber": "5001-0385921",
+    "departmentId": "Ir9OT4UHRP7UOI3RQBwh",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "PHY-006",
+    "name": "ELECTRO THERAPY",
+    "vendor": "MEDICAL ITALIA",
+    "model": "THERAPIC 7200",
+    "serialNumber": "M17871210N",
+    "departmentId": "Ir9OT4UHRP7UOI3RQBwh",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "PHY-007",
+    "name": "PHYSIO THERAPY ULTRA SOUND    ",
+    "vendor": "CHATANOOGA",
+    "model": "2776",
+    "serialNumber": "13477",
+    "departmentId": "Ir9OT4UHRP7UOI3RQBwh",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "PHY-008",
+    "name": "TREADMILL",
+    "vendor": "RUNNER",
+    "model": "EE 0730",
+    "serialNumber": "341100",
+    "departmentId": "Ir9OT4UHRP7UOI3RQBwh",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "PHY-009",
+    "name": "WEIGHNIG SCALE WITH WHEEL CHAIR ",
+    "vendor": "HEALTH O METER",
+    "model": "2595KL",
+    "serialNumber": "2595B/00480",
+    "departmentId": "Ir9OT4UHRP7UOI3RQBwh",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "PHY-010",
+    "name": "ROWING MACHINE",
+    "vendor": "KETTLER",
+    "model": "KETLLER COCH LS",
+    "serialNumber": "N/A",
+    "departmentId": "Ir9OT4UHRP7UOI3RQBwh",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "PHY-011",
+    "name": "PATIENT BED ",
+    "vendor": "LINET",
+    "model": "ELEGANZA",
+    "serialNumber": "20080046928",
+    "departmentId": "Ir9OT4UHRP7UOI3RQBwh",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "PHY-012",
+    "name": "PATIENT BED ",
+    "vendor": "LINET",
+    "model": "ELEGANZA",
+    "serialNumber": "20080046948",
+    "departmentId": "Ir9OT4UHRP7UOI3RQBwh",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "PHY-013",
+    "name": "PATIENT BED ",
+    "vendor": "LINET",
+    "model": "ELEGANZA",
+    "serialNumber": "20080046943",
+    "departmentId": "Ir9OT4UHRP7UOI3RQBwh",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "PHY-014",
+    "name": "ELECTRO THERAPY",
+    "vendor": "MEDICAL ITALIA",
+    "model": "THERAPIC 7200",
+    "serialNumber": "M17861210N",
+    "departmentId": "Ir9OT4UHRP7UOI3RQBwh",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "PHY-015",
+    "name": "PERCASSION AND VIBRATION THERAPY",
+    "vendor": "FLEXIMATIC",
+    "model": "G5 PHYSIO FLEXIMATIC",
+    "serialNumber": "CEC1048",
+    "departmentId": "Ir9OT4UHRP7UOI3RQBwh",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "PHY-016",
+    "name": "PHYSIO THERAPY ULTRA SOUND    ",
+    "vendor": "CHATANOOGA",
+    "model": "2766",
+    "serialNumber": null,
+    "departmentId": "Ir9OT4UHRP7UOI3RQBwh",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "PHY-017",
+    "name": "SHOULDER ROUTER",
+    "vendor": "TAWAN",
+    "model": "N/A",
+    "serialNumber": "T08003056",
+    "departmentId": "Ir9OT4UHRP7UOI3RQBwh",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "PHY-018",
+    "name": "PATEINT BED",
+    "vendor": "LINET",
+    "model": "ELEGANZA 2",
+    "serialNumber": "20150087242",
+    "departmentId": "Ir9OT4UHRP7UOI3RQBwh",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  }
+]

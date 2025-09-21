@@ -1,0 +1,222 @@
+[
+  {
+    "deviceCode": "DR-001",
+    "name": "BABY WARMER",
+    "vendor": "FANEM",
+    "model": "MULTI SYSTEM 2051",
+    "serialNumber": "MAE-39053",
+    "departmentId": "gs3HpGBjjtuPBgZBz3eJ",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "DR-002",
+    "name": "BABY WARMER",
+    "vendor": "FANEM",
+    "model": "MULTISYSTEM 2051",
+    "serialNumber": "MAE-36991",
+    "departmentId": "gs3HpGBjjtuPBgZBz3eJ",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "DR-003",
+    "name": "ULTRA SOUND",
+    "vendor": "MEDISON",
+    "model": "SONACE X4",
+    "serialNumber": "A84309300002553",
+    "departmentId": "gs3HpGBjjtuPBgZBz3eJ",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "DR-004",
+    "name": "C.T.G",
+    "vendor": "HUNT LEIGHT",
+    "model": "bd4000",
+    "serialNumber": "614-AX0202417-04",
+    "departmentId": "gs3HpGBjjtuPBgZBz3eJ",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "DR-005",
+    "name": "C.T.G",
+    "vendor": "GE",
+    "model": "COROMETRIC 170",
+    "serialNumber": "SNM3UW1866P",
+    "departmentId": "gs3HpGBjjtuPBgZBz3eJ",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "DR-006",
+    "name": "C.T.G",
+    "vendor": "GE  ",
+    "model": "COROMETRIC 170",
+    "serialNumber": "SAS08202178PA ",
+    "departmentId": "gs3HpGBjjtuPBgZBz3eJ",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "DR-007",
+    "name": "DELIVERY TABEL ",
+    "vendor": "L.K.L",
+    "model": "DB3000",
+    "serialNumber": "211383",
+    "departmentId": "gs3HpGBjjtuPBgZBz3eJ",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "DR-008",
+    "name": "DELIVERY TABEL ",
+    "vendor": "L.K.L",
+    "model": "DB3001",
+    "serialNumber": "211393",
+    "departmentId": "gs3HpGBjjtuPBgZBz3eJ",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "DR-009",
+    "name": "INFANT INCUBATOR",
+    "vendor": "FANEM",
+    "model": "VISION 2186",
+    "serialNumber": "CJ 3186",
+    "departmentId": "gs3HpGBjjtuPBgZBz3eJ",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "DR-010",
+    "name": "INFUSION PUMP   ",
+    "vendor": "TOP   ",
+    "model": "TOP 3300",
+    "serialNumber": "FN 79730S ",
+    "departmentId": "gs3HpGBjjtuPBgZBz3eJ",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "DR-011",
+    "name": "OPERATING LAMP",
+    "vendor": "DR MACH",
+    "model": "MACH 130 F",
+    "serialNumber": "08/05842",
+    "departmentId": "gs3HpGBjjtuPBgZBz3eJ",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "DR-012",
+    "name": "OPERATING LAMP",
+    "vendor": "DR MACH",
+    "model": "MACH 130 F",
+    "serialNumber": "08/05858",
+    "departmentId": "gs3HpGBjjtuPBgZBz3eJ",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "DR-013",
+    "name": "OPERATING LAMP",
+    "vendor": "FAMED",
+    "model": "BH-132",
+    "serialNumber": "20081093",
+    "departmentId": "gs3HpGBjjtuPBgZBz3eJ",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "DR-014",
+    "name": "OPERATING LAMP",
+    "vendor": "FAMED",
+    "model": "BH-132",
+    "serialNumber": "20081091",
+    "departmentId": "gs3HpGBjjtuPBgZBz3eJ",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "DR-015",
+    "name": "PATIENT BED",
+    "vendor": "HELL ROM",
+    "model": "N/A",
+    "serialNumber": "N/A",
+    "departmentId": "gs3HpGBjjtuPBgZBz3eJ",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "DR-016",
+    "name": "PATIENT BED",
+    "vendor": "TI MOTION",
+    "model": "TA 31 - SERIES",
+    "serialNumber": "2.01712E+11",
+    "departmentId": "gs3HpGBjjtuPBgZBz3eJ",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "DR-017",
+    "name": "PATIENT MONITOR",
+    "vendor": "PHILIPS",
+    "model": "MX550",
+    "serialNumber": "DE671N853",
+    "departmentId": "gs3HpGBjjtuPBgZBz3eJ",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "DR-018",
+    "name": "PATIENT MONITOR",
+    "vendor": "G.E",
+    "model": "DASH 5000",
+    "serialNumber": "SD008336321",
+    "departmentId": "gs3HpGBjjtuPBgZBz3eJ",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "DR-019",
+    "name": "SUCTION UNIT",
+    "vendor": "K ",
+    "model": "305",
+    "serialNumber": "300254",
+    "departmentId": "gs3HpGBjjtuPBgZBz3eJ",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "DR-020",
+    "name": "SUCTION UNIT",
+    "vendor": "K ",
+    "model": "305",
+    "serialNumber": "300256",
+    "departmentId": "gs3HpGBjjtuPBgZBz3eJ",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "DR-021",
+    "name": "SUCTION UNIT",
+    "vendor": "GIMA",
+    "model": "YDX-100M-35B",
+    "serialNumber": "DE14-03067",
+    "departmentId": "gs3HpGBjjtuPBgZBz3eJ",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "DR-022",
+    "name": "UV  LIGHT",
+    "vendor": "ANLY ELECTRONIC",
+    "model": "P238UV",
+    "serialNumber": "10011180062",
+    "departmentId": "gs3HpGBjjtuPBgZBz3eJ",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  }
+]

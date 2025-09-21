@@ -1,0 +1,92 @@
+[
+  {
+    "deviceCode": "HHC-001",
+    "name": "GLUCOMETER",
+    "vendor": "CONTOUR CARE",
+    "model": "N/A",
+    "serialNumber": "7963E",
+    "departmentId": "sFwlOKd4IQbEQ6c1r4kN",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "HHC-002",
+    "name": "GLUCOMETER",
+    "vendor": "ACCUA CHECK",
+    "model": "BERFORMA NC",
+    "serialNumber": "68627059323",
+    "departmentId": "sFwlOKd4IQbEQ6c1r4kN",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "HHC-003",
+    "name": "THERMOMETER",
+    "vendor": "WELCH ALLYN",
+    "model": "SURE TEMP PLUS",
+    "serialNumber": "12210349",
+    "departmentId": "sFwlOKd4IQbEQ6c1r4kN",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "HHC-004",
+    "name": "THERMOMETER",
+    "vendor": "YUWELL",
+    "model": "YT-1",
+    "serialNumber": "N/A",
+    "departmentId": "sFwlOKd4IQbEQ6c1r4kN",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "HHC-005",
+    "name": "PULSE OXIMETER",
+    "vendor": "YUWELL",
+    "model": "YX 301",
+    "serialNumber": "2006282545",
+    "departmentId": "sFwlOKd4IQbEQ6c1r4kN",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "HHC-006",
+    "name": "PULSE OXIMETER",
+    "vendor": "YUWELL",
+    "model": "YX 301",
+    "serialNumber": "2006283504",
+    "departmentId": "sFwlOKd4IQbEQ6c1r4kN",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "HHC-007",
+    "name": "PULSE OXIMETER",
+    "vendor": "BEURER",
+    "model": "PO 30",
+    "serialNumber": "454.9",
+    "departmentId": "sFwlOKd4IQbEQ6c1r4kN",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "HHC-008",
+    "name": "BLOOD PRESSURE",
+    "vendor": "KBM",
+    "model": "WSK-1011",
+    "serialNumber": "2016-OP1011-001821",
+    "departmentId": "sFwlOKd4IQbEQ6c1r4kN",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "HHC-009",
+    "name": "BLOOD PRESSURE",
+    "vendor": "OMRON",
+    "model": "M2 BASIC",
+    "serialNumber": "20191153976VG",
+    "departmentId": "sFwlOKd4IQbEQ6c1r4kN",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  }
+]

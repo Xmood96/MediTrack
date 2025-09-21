@@ -1,0 +1,362 @@
+[
+  {
+    "deviceCode": "FWD-001",
+    "name": "DEFIBRILATOR",
+    "vendor": "MEDTRONIC",
+    "model": "LIFEPAK 20 E   ",
+    "serialNumber": "37579617",
+    "departmentId": "ivHZKuYx4dqXWXw5rRRu",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "FWD-002",
+    "name": "PATIENT MONITOR",
+    "vendor": "PHILIPS",
+    "model": "MX550",
+    "serialNumber": "DE671N8684",
+    "departmentId": "ivHZKuYx4dqXWXw5rRRu",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "FWD-003",
+    "name": "PATIENT MONITOR",
+    "vendor": "GE",
+    "model": "DASH2000",
+    "serialNumber": "AAS06420012SA",
+    "departmentId": "ivHZKuYx4dqXWXw5rRRu",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "FWD-004",
+    "name": "PATIENT MONITOR",
+    "vendor": "PHILIPS",
+    "model": "MX550",
+    "serialNumber": "DE671N9473",
+    "departmentId": "ivHZKuYx4dqXWXw5rRRu",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "FWD-005",
+    "name": "PATIENT MONITOR",
+    "vendor": "DRAGER",
+    "model": "KOPPA",
+    "serialNumber": "5494429151",
+    "departmentId": "ivHZKuYx4dqXWXw5rRRu",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "FWD-006",
+    "name": "PATIENT MONITOR",
+    "vendor": "MINDRAY",
+    "model": "IMEC8",
+    "serialNumber": "EW-45010543",
+    "departmentId": "ivHZKuYx4dqXWXw5rRRu",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "FWD-007",
+    "name": "E.C.G. MACHINE",
+    "vendor": "GE",
+    "model": "MAC1200  ST        ",
+    "serialNumber": "550031791",
+    "departmentId": "ivHZKuYx4dqXWXw5rRRu",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "FWD-008",
+    "name": "PATIENT BED",
+    "vendor": "LINET",
+    "model": "ELEGANZA",
+    "serialNumber": "20080046951",
+    "departmentId": "ivHZKuYx4dqXWXw5rRRu",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "FWD-009",
+    "name": "PATIENT BED",
+    "vendor": "LINET",
+    "model": "ELEGANZA",
+    "serialNumber": "N/A",
+    "departmentId": "ivHZKuYx4dqXWXw5rRRu",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "FWD-010",
+    "name": "PATIENT BED",
+    "vendor": "LINET",
+    "model": "ELEGANZA",
+    "serialNumber": "N/A",
+    "departmentId": "ivHZKuYx4dqXWXw5rRRu",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "FWD-011",
+    "name": "PATIENT BED",
+    "vendor": "LUPUS",
+    "model": "PAT - 03",
+    "serialNumber": "17",
+    "departmentId": "ivHZKuYx4dqXWXw5rRRu",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "FWD-012",
+    "name": "PATIENT BED",
+    "vendor": "LUPUS",
+    "model": "PAT - 03",
+    "serialNumber": "79",
+    "departmentId": "ivHZKuYx4dqXWXw5rRRu",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "FWD-013",
+    "name": "PATIENT BED",
+    "vendor": "DUMAN",
+    "model": "AD-1455/A",
+    "serialNumber": "1455080620",
+    "departmentId": "ivHZKuYx4dqXWXw5rRRu",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "FWD-014",
+    "name": "PATIENT BED",
+    "vendor": "STRYKER",
+    "model": "FL 28C",
+    "serialNumber": "R 60087",
+    "departmentId": "ivHZKuYx4dqXWXw5rRRu",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "FWD-015",
+    "name": "PATIENT BED",
+    "vendor": "STRYKER",
+    "model": "FL 28C",
+    "serialNumber": "R 60068",
+    "departmentId": "ivHZKuYx4dqXWXw5rRRu",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "FWD-016",
+    "name": "PATIENT BED",
+    "vendor": "STRYKER",
+    "model": "FL 28C",
+    "serialNumber": "R 60069",
+    "departmentId": "ivHZKuYx4dqXWXw5rRRu",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "FWD-017",
+    "name": "PATIENT BED",
+    "vendor": "STRYKER",
+    "model": "FL 28C",
+    "serialNumber": "R 60084",
+    "departmentId": "ivHZKuYx4dqXWXw5rRRu",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "FWD-018",
+    "name": "PATIENT BED",
+    "vendor": "STRYKER",
+    "model": "FL 28C",
+    "serialNumber": "R 60070",
+    "departmentId": "ivHZKuYx4dqXWXw5rRRu",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "FWD-019",
+    "name": "PATIENT BED",
+    "vendor": "STRYKER",
+    "model": "FL 28C",
+    "serialNumber": "R 60101",
+    "departmentId": "ivHZKuYx4dqXWXw5rRRu",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "FWD-020",
+    "name": "PATIENT BED",
+    "vendor": "STRYKER",
+    "model": "FL 28C",
+    "serialNumber": "R 60071",
+    "departmentId": "ivHZKuYx4dqXWXw5rRRu",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "FWD-021",
+    "name": "PATIENT BED",
+    "vendor": "STRYKER",
+    "model": "FL 28C",
+    "serialNumber": "R 60182",
+    "departmentId": "ivHZKuYx4dqXWXw5rRRu",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "FWD-022",
+    "name": "PATIENT BED",
+    "vendor": "HILLROM",
+    "model": "CALSS 1",
+    "serialNumber": "HRP000404182",
+    "departmentId": "ivHZKuYx4dqXWXw5rRRu",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "FWD-023",
+    "name": "EXAMINATION LAMP",
+    "vendor": "DR MACH",
+    "model": "MACH 120 F",
+    "serialNumber": "08/06860",
+    "departmentId": "ivHZKuYx4dqXWXw5rRRu",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "FWD-024",
+    "name": "DIGITAL THERMOMETER",
+    "vendor": "WELCH ALLYN",
+    "model": "SURE TEMP PLUS",
+    "serialNumber": "12210153",
+    "departmentId": "ivHZKuYx4dqXWXw5rRRu",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "FWD-025",
+    "name": "X RAY FILM VIEWER",
+    "vendor": "UN GREAT",
+    "model": "N/A",
+    "serialNumber": "N/A",
+    "departmentId": "ivHZKuYx4dqXWXw5rRRu",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "FWD-026",
+    "name": "WAIGHING SCALE",
+    "vendor": "HEALTH-O-METER",
+    "model": "N/A",
+    "serialNumber": "N/A",
+    "departmentId": "ivHZKuYx4dqXWXw5rRRu",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "FWD-027",
+    "name": "SUCTION UNIT",
+    "vendor": "YUWELL",
+    "model": "7E-D",
+    "serialNumber": "2017-03140626",
+    "departmentId": "ivHZKuYx4dqXWXw5rRRu",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "FWD-028",
+    "name": "SUCTION UNIT",
+    "vendor": "CA-MI",
+    "model": "NEW ASPIRET",
+    "serialNumber": "53971",
+    "departmentId": "ivHZKuYx4dqXWXw5rRRu",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "FWD-029",
+    "name": "SUCTION UNIT",
+    "vendor": "FAZZINI",
+    "model": "F 60",
+    "serialNumber": "80076",
+    "departmentId": "ivHZKuYx4dqXWXw5rRRu",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "FWD-030",
+    "name": "SYRINGE PUMP",
+    "vendor": "TOP",
+    "model": "TOP 5300   ",
+    "serialNumber": "CMX5041E",
+    "departmentId": "ivHZKuYx4dqXWXw5rRRu",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "FWD-031",
+    "name": "INFUSION PUMP",
+    "vendor": "TOP",
+    "model": "TOP3300",
+    "serialNumber": "FN19133S",
+    "departmentId": "ivHZKuYx4dqXWXw5rRRu",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "FWD-032",
+    "name": "BLOOD WARMER",
+    "vendor": "NUOVA",
+    "model": "NUOVA/05",
+    "serialNumber": "9014276",
+    "departmentId": "ivHZKuYx4dqXWXw5rRRu",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "FWD-033",
+    "name": "GLUCOMETER",
+    "vendor": "CONTOUR CARE",
+    "model": "7951H",
+    "serialNumber": "18A5353",
+    "departmentId": "ivHZKuYx4dqXWXw5rRRu",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "FWD-034",
+    "name": "AUTO SCOPE",
+    "vendor": "HEINE",
+    "model": "BETA 200",
+    "serialNumber": "N/A",
+    "departmentId": "ivHZKuYx4dqXWXw5rRRu",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "FWD-035",
+    "name": "LARNGO SCOPE",
+    "vendor": "FAZZINI",
+    "model": "N/A",
+    "serialNumber": "N/A",
+    "departmentId": "ivHZKuYx4dqXWXw5rRRu",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "FWD-036",
+    "name": "SURGICAL CLIPPER",
+    "vendor": "3M",
+    "model": "9661",
+    "serialNumber": "140711",
+    "departmentId": "ivHZKuYx4dqXWXw5rRRu",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  }
+]

@@ -1,0 +1,422 @@
+[
+  {
+    "deviceCode": "OPD-001",
+    "name": "DENTAL UNIT      ",
+    "vendor": "CASTELLINI ",
+    "model": "PUMA ELI",
+    "serialNumber": "71CU1382",
+    "departmentId": "20VWeaKi9hsHsHsXa07e",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OPD-002",
+    "name": "DENTAL X-RAY    ",
+    "vendor": "MY RAY",
+    "model": "EXTEND MRXU274WS",
+    "serialNumber": "706J014398",
+    "departmentId": "20VWeaKi9hsHsHsXa07e",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OPD-003",
+    "name": "DENTAL XRAY SENSOR",
+    "vendor": "KAVO",
+    "model": "GXS-700 SIZE 2",
+    "serialNumber": "5173960143",
+    "departmentId": "20VWeaKi9hsHsHsXa07e",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OPD-004",
+    "name": "AMALGO METER ",
+    "vendor": "ATS DENTAL",
+    "model": "TAC ULTRA MIX",
+    "serialNumber": "231018",
+    "departmentId": "20VWeaKi9hsHsHsXa07e",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OPD-005",
+    "name": "ULTRA SOUND ",
+    "vendor": "FUKUDA",
+    "model": "UF-870AG",
+    "serialNumber": "50000159",
+    "departmentId": "20VWeaKi9hsHsHsXa07e",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OPD-006",
+    "name": "PATIENT MONITOR",
+    "vendor": "PHILIPS",
+    "model": "MX 550",
+    "serialNumber": "DE671N8578",
+    "departmentId": "20VWeaKi9hsHsHsXa07e",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OPD-007",
+    "name": "X RAY FILM VIEWER",
+    "vendor": "AMRAY",
+    "model": "DESIGN",
+    "serialNumber": "08/-6527",
+    "departmentId": "20VWeaKi9hsHsHsXa07e",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OPD-008",
+    "name": "ENT UNIT",
+    "vendor": "MEDITOP",
+    "model": "MT1000",
+    "serialNumber": "181256",
+    "departmentId": "20VWeaKi9hsHsHsXa07e",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OPD-009",
+    "name": "ENT CHAIR",
+    "vendor": "OPTOMIC",
+    "model": "OP-S7",
+    "serialNumber": "48181513",
+    "departmentId": "20VWeaKi9hsHsHsXa07e",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OPD-010",
+    "name": "X RAY FILM VIEWER",
+    "vendor": "AMRAY",
+    "model": "DESIGN",
+    "serialNumber": "08/-6504",
+    "departmentId": "20VWeaKi9hsHsHsXa07e",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OPD-011",
+    "name": "GYPSUN SUCTION",
+    "vendor": "LAWTON",
+    "model": "HB8881",
+    "serialNumber": "213373",
+    "departmentId": "20VWeaKi9hsHsHsXa07e",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OPD-012",
+    "name": "GYPSUN CUTTER",
+    "vendor": "MARTUN",
+    "model": "ELECTRONIC POWER",
+    "serialNumber": "21-551-00",
+    "departmentId": "20VWeaKi9hsHsHsXa07e",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OPD-013",
+    "name": "GYPSUN CUTTER",
+    "vendor": "HEBU MEDICAL",
+    "model": "HB 8894",
+    "serialNumber": "72768899230",
+    "departmentId": "20VWeaKi9hsHsHsXa07e",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OPD-014",
+    "name": "EXAMINATION LAMP",
+    "vendor": "DR MACH",
+    "model": "MACH 120F",
+    "serialNumber": "08/-06896",
+    "departmentId": "20VWeaKi9hsHsHsXa07e",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OPD-015",
+    "name": "EXAMINATION LAMP",
+    "vendor": "DR MACH",
+    "model": "MACH 120F",
+    "serialNumber": "08/-06874",
+    "departmentId": "20VWeaKi9hsHsHsXa07e",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OPD-016",
+    "name": "X RAY FILM VIEWER",
+    "vendor": "AMRAY",
+    "model": "DESIGN",
+    "serialNumber": "08/-6527",
+    "departmentId": "20VWeaKi9hsHsHsXa07e",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OPD-017",
+    "name": "BABY WEIGHING SCALE",
+    "vendor": "MID MARK",
+    "model": "BWB-800",
+    "serialNumber": "V739469",
+    "departmentId": "20VWeaKi9hsHsHsXa07e",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OPD-018",
+    "name": "EXAMINATION LAMP",
+    "vendor": "DR MACH",
+    "model": "MACH 120F",
+    "serialNumber": "08/-06875",
+    "departmentId": "20VWeaKi9hsHsHsXa07e",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OPD-019",
+    "name": "DIATHERMY MACHINE",
+    "vendor": "S.K.Y",
+    "model": "SUPER FRECATOR",
+    "serialNumber": "N/A",
+    "departmentId": "20VWeaKi9hsHsHsXa07e",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OPD-020",
+    "name": "DEFIBRILLATOR",
+    "vendor": "PHILIPS",
+    "model": "HEART START XL",
+    "serialNumber": "US0  48478",
+    "departmentId": "20VWeaKi9hsHsHsXa07e",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OPD-021",
+    "name": "PORTABLE SUCTION",
+    "vendor": "WEINMANN",
+    "model": "ACCU VAC BASIC",
+    "serialNumber": "43917",
+    "departmentId": "20VWeaKi9hsHsHsXa07e",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OPD-022",
+    "name": "WEIGHING SCALE",
+    "vendor": "AE ADAM",
+    "model": "MWD-300L",
+    "serialNumber": "AE99YE236093",
+    "departmentId": "20VWeaKi9hsHsHsXa07e",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OPD-023",
+    "name": "THERMOMETER",
+    "vendor": "WELCH ALLYN",
+    "model": "SURE TEMP PLUS",
+    "serialNumber": "12210259",
+    "departmentId": "20VWeaKi9hsHsHsXa07e",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OPD-024",
+    "name": "PATIENT MONITOR",
+    "vendor": "GE",
+    "model": "CARE SCAPE B 650",
+    "serialNumber": "S20330046HA",
+    "departmentId": "20VWeaKi9hsHsHsXa07e",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OPD-025",
+    "name": "VITAL SIGN MONITOR",
+    "vendor": "GE",
+    "model": "DINAMAB V100",
+    "serialNumber": "SH615431583SA",
+    "departmentId": "20VWeaKi9hsHsHsXa07e",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OPD-026",
+    "name": "BABY WEIGHING SCALE",
+    "vendor": "FAZZINI",
+    "model": "S7550",
+    "serialNumber": "LOT 10.07",
+    "departmentId": "20VWeaKi9hsHsHsXa07e",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OPD-027",
+    "name": "GLUCOMETER",
+    "vendor": "CONTOUR CARE",
+    "model": "7963E",
+    "serialNumber": "15F7771",
+    "departmentId": "20VWeaKi9hsHsHsXa07e",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OPD-028",
+    "name": "THERMOMETER",
+    "vendor": "WELCH ALLYN",
+    "model": "SURE TEMP PLUS",
+    "serialNumber": "8330686",
+    "departmentId": "20VWeaKi9hsHsHsXa07e",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OPD-029",
+    "name": "ECG MACHINE",
+    "vendor": "GE",
+    "model": "MAC 1200ST",
+    "serialNumber": "550043211",
+    "departmentId": "20VWeaKi9hsHsHsXa07e",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OPD-030",
+    "name": "ECG MACHINE",
+    "vendor": "GE",
+    "model": "MAC 1200ST",
+    "serialNumber": "550031578",
+    "departmentId": "20VWeaKi9hsHsHsXa07e",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OPD-031",
+    "name": "X RAY FILM VIEWER",
+    "vendor": "AMRAY",
+    "model": "DESIGN",
+    "serialNumber": "08/-6534",
+    "departmentId": "20VWeaKi9hsHsHsXa07e",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OPD-032",
+    "name": "AUTO REFRACTOR",
+    "vendor": "TOP CON",
+    "model": "KR 800",
+    "serialNumber": "4733599",
+    "departmentId": "20VWeaKi9hsHsHsXa07e",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OPD-033",
+    "name": "APPLANATION TONOMETER",
+    "vendor": "NIDAK",
+    "model": "NT-2000",
+    "serialNumber": "29911",
+    "departmentId": "20VWeaKi9hsHsHsXa07e",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OPD-034",
+    "name": "SLIT LAMP",
+    "vendor": "HAAG STTEIT BERN",
+    "model": "AT 900",
+    "serialNumber": "10002989",
+    "departmentId": "20VWeaKi9hsHsHsXa07e",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OPD-035",
+    "name": "SLIT LAMP",
+    "vendor": "TOP CON",
+    "model": "SL-3G",
+    "serialNumber": "3702979",
+    "departmentId": "20VWeaKi9hsHsHsXa07e",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OPD-036",
+    "name": "COMPUTERIZED LENS METER",
+    "vendor": "TOP CON",
+    "model": "CL300",
+    "serialNumber": "2810969",
+    "departmentId": "20VWeaKi9hsHsHsXa07e",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OPD-037",
+    "name": "EXAMINATION LAMP",
+    "vendor": "DR MACH",
+    "model": "MACH 130F",
+    "serialNumber": "08/-06881",
+    "departmentId": "20VWeaKi9hsHsHsXa07e",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OPD-038",
+    "name": "X RAY FILM VIEWER",
+    "vendor": "AMRAY",
+    "model": "DESIGN",
+    "serialNumber": "08/-6528",
+    "departmentId": "20VWeaKi9hsHsHsXa07e",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OPD-039",
+    "name": "X RAY FILM VIEWER",
+    "vendor": "AMRAY",
+    "model": "DESIGN",
+    "serialNumber": "08/-6503",
+    "departmentId": "20VWeaKi9hsHsHsXa07e",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OPD-040",
+    "name": "X RAY FILM VIEWER",
+    "vendor": "AMRAY",
+    "model": "DESIGN",
+    "serialNumber": "08/-6510",
+    "departmentId": "20VWeaKi9hsHsHsXa07e",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OPD-041",
+    "name": "PATIENT MONITOR",
+    "vendor": "PHILIPS",
+    "model": "MX 550",
+    "serialNumber": "DE671N9501",
+    "departmentId": "20VWeaKi9hsHsHsXa07e",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OPD-042",
+    "name": "EXAMINATION LAMP",
+    "vendor": "DRAGON",
+    "model": "DUL LP001",
+    "serialNumber": "N/A",
+    "departmentId": "20VWeaKi9hsHsHsXa07e",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  }
+]

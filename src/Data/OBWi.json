@@ -1,0 +1,252 @@
+[
+  {
+    "deviceCode": "OBW-001",
+    "name": "C.T.G",
+    "vendor": "GE",
+    "model": "COROMETRIC 170",
+    "serialNumber": "SNM3UW1748P",
+    "departmentId": "wMCBO1ns2Nu28Ui91yRg",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OBW-002",
+    "name": "C.T.G",
+    "vendor": "GE    ",
+    "model": "COROMETRIC 170",
+    "serialNumber": "SAS08202145PA",
+    "departmentId": "wMCBO1ns2Nu28Ui91yRg",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OBW-003",
+    "name": "C.T.G",
+    "vendor": "PHILIPS",
+    "model": "AVALON FM30",
+    "serialNumber": "DE53113007",
+    "departmentId": "wMCBO1ns2Nu28Ui91yRg",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OBW-004",
+    "name": "C.T.G",
+    "vendor": "HUNTLEIGH",
+    "model": "BD 4000",
+    "serialNumber": "614AX0101243-02",
+    "departmentId": "wMCBO1ns2Nu28Ui91yRg",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OBW-005",
+    "name": "C.T.G",
+    "vendor": "ANALOGIC",
+    "model": "FETAL GRAD LITE",
+    "serialNumber": "FB013210",
+    "departmentId": "wMCBO1ns2Nu28Ui91yRg",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OBW-006",
+    "name": "DEFIBRILATOR",
+    "vendor": "MEDTRONIC",
+    "model": "LIFEPAK 20 E   ",
+    "serialNumber": "37579626",
+    "departmentId": "wMCBO1ns2Nu28Ui91yRg",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OBW-007",
+    "name": "ULTRA SOUND",
+    "vendor": "GE",
+    "model": "LOGIQ P9 R2",
+    "serialNumber": "LP9000818",
+    "departmentId": "wMCBO1ns2Nu28Ui91yRg",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OBW-008",
+    "name": "PATIENT BED",
+    "vendor": "STRYKER",
+    "model": "FL28C",
+    "serialNumber": "R 60093",
+    "departmentId": "wMCBO1ns2Nu28Ui91yRg",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OBW-009",
+    "name": "PATIENT BED",
+    "vendor": "STRYKER",
+    "model": "FL28C",
+    "serialNumber": "R 60104",
+    "departmentId": "wMCBO1ns2Nu28Ui91yRg",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OBW-010",
+    "name": "PATIENT BED",
+    "vendor": "LINET",
+    "model": "1GMR2311-26",
+    "serialNumber": "20080046936",
+    "departmentId": "wMCBO1ns2Nu28Ui91yRg",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OBW-011",
+    "name": "PATIENT BED",
+    "vendor": "LINET",
+    "model": "1GMR2311-26",
+    "serialNumber": "20080046929",
+    "departmentId": "wMCBO1ns2Nu28Ui91yRg",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OBW-012",
+    "name": "PATIENT BED",
+    "vendor": "LINET",
+    "model": "1GRA6928-316",
+    "serialNumber": "20150088193",
+    "departmentId": "wMCBO1ns2Nu28Ui91yRg",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OBW-013",
+    "name": "PATIENT BED",
+    "vendor": "LINET",
+    "model": "1GRA6928-316",
+    "serialNumber": "20150088232",
+    "departmentId": "wMCBO1ns2Nu28Ui91yRg",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OBW-014",
+    "name": "PATIENT BED",
+    "vendor": "PARAMOUNT",
+    "model": "PA5231S-0202L",
+    "serialNumber": "9011-06000027",
+    "departmentId": "wMCBO1ns2Nu28Ui91yRg",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OBW-015",
+    "name": "PATIENT BED",
+    "vendor": "PARAMOUNT",
+    "model": "PA5231S-0202L",
+    "serialNumber": "9011060000 HI",
+    "departmentId": "wMCBO1ns2Nu28Ui91yRg",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OBW-016",
+    "name": "PATIENT BED",
+    "vendor": null,
+    "model": null,
+    "serialNumber": null,
+    "departmentId": "wMCBO1ns2Nu28Ui91yRg",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OBW-017",
+    "name": "VITAL SIGNS MONITOR",
+    "vendor": "GE",
+    "model": "DINAMAP V100",
+    "serialNumber": "SH615431588SA",
+    "departmentId": "wMCBO1ns2Nu28Ui91yRg",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OBW-018",
+    "name": "EXMANITION LAMP",
+    "vendor": "DR MACH",
+    "model": "MACH 120F",
+    "serialNumber": "08/06870",
+    "departmentId": "wMCBO1ns2Nu28Ui91yRg",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OBW-019",
+    "name": "WEIGHING SCALE",
+    "vendor": "HEALTH O METER",
+    "model": "N/A",
+    "serialNumber": "N/A",
+    "departmentId": "wMCBO1ns2Nu28Ui91yRg",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OBW-020",
+    "name": "SUCTION UNIT",
+    "vendor": "YUWELL",
+    "model": "7E-D",
+    "serialNumber": "2017-03140689",
+    "departmentId": "wMCBO1ns2Nu28Ui91yRg",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OBW-021",
+    "name": "THERMOMETER",
+    "vendor": "WELCH ALLYN",
+    "model": "SURE TEMP PLUS",
+    "serialNumber": "(21)19202959",
+    "departmentId": "wMCBO1ns2Nu28Ui91yRg",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OBW-022",
+    "name": "GLUCOMETER",
+    "vendor": "CONTOUR CARE",
+    "model": "7951H",
+    "serialNumber": "15F5245",
+    "departmentId": "wMCBO1ns2Nu28Ui91yRg",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OBW-023",
+    "name": "BLOOD WARMER",
+    "vendor": "BIEGLER",
+    "model": "BW585",
+    "serialNumber": "14108",
+    "departmentId": "wMCBO1ns2Nu28Ui91yRg",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OBW-024",
+    "name": "PATIENT MONITOR",
+    "vendor": "PHILIPS",
+    "model": "MX 550",
+    "serialNumber": "DE671N9472",
+    "departmentId": "wMCBO1ns2Nu28Ui91yRg",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OBW-025",
+    "name": "PATIENT MONITOR",
+    "vendor": "PENLON",
+    "model": "PM 8000",
+    "serialNumber": "AA0B132550",
+    "departmentId": "wMCBO1ns2Nu28Ui91yRg",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  }
+]

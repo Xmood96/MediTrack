@@ -1,0 +1,82 @@
+[
+  {
+    "deviceCode": "CSSD-001",
+    "name": "STRILIZER",
+    "vendor": "CISA",
+    "model": "CISA-4210",
+    "serialNumber": "17834",
+    "departmentId": "aNEqyjRSGPvYEZ9JNUiL",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "CSSD-002",
+    "name": "STRILIZER",
+    "vendor": "CISA",
+    "model": "CISA-4210",
+    "serialNumber": "21417",
+    "departmentId": "aNEqyjRSGPvYEZ9JNUiL",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "CSSD-003",
+    "name": "WASHER   ",
+    "vendor": "CISA",
+    "model": "N/A",
+    "serialNumber": "18113",
+    "departmentId": "aNEqyjRSGPvYEZ9JNUiL",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "CSSD-004",
+    "name": "STERILIZER",
+    "vendor": "STERM WEBER  ",
+    "model": "SW28PLUS",
+    "serialNumber": "AS200557",
+    "departmentId": "aNEqyjRSGPvYEZ9JNUiL",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "CSSD-005",
+    "name": "SEALER MACHINE",
+    "vendor": "COMINOX",
+    "model": "FLASH",
+    "serialNumber": "F07617",
+    "departmentId": "aNEqyjRSGPvYEZ9JNUiL",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "CSSD-006",
+    "name": "DISTRILLED WATER        ",
+    "vendor": "GFL",
+    "model": "2012",
+    "serialNumber": "11267415I",
+    "departmentId": "aNEqyjRSGPvYEZ9JNUiL",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "CSSD-007",
+    "name": "ULTRA SONIC",
+    "vendor": "TPC",
+    "model": "UC-1000",
+    "serialNumber": "1725P00894",
+    "departmentId": "aNEqyjRSGPvYEZ9JNUiL",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "CSSD-008",
+    "name": "BIOLOGICAL INCUBATER",
+    "vendor": "BIONOUA",
+    "model": "N/A",
+    "serialNumber": "IC10/20FR-64",
+    "departmentId": "aNEqyjRSGPvYEZ9JNUiL",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  }
+]

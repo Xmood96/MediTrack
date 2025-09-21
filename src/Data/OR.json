@@ -1,0 +1,452 @@
+[
+  {
+    "deviceCode": "OR-001",
+    "name": "ANESTHISIA MACHINE",
+    "vendor": "GE",
+    "model": "DATEXOHMEDA CARDIO CAP 5  ",
+    "serialNumber": "AMXM 0/08",
+    "departmentId": "TtfOQmLDZY8nleDM9Tj7",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OR-002",
+    "name": "ANESTHISIA MACHINE",
+    "vendor": "GE",
+    "model": "AESPIRE ",
+    "serialNumber": "AMXM 0/099",
+    "departmentId": "TtfOQmLDZY8nleDM9Tj7",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OR-003",
+    "name": "ANESTHISIA MACHINE",
+    "vendor": "DRAGER",
+    "model": "PRIMUS  ",
+    "serialNumber": "ASFL-0028",
+    "departmentId": "TtfOQmLDZY8nleDM9Tj7",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OR-004",
+    "name": "BABY WARMER",
+    "vendor": "FANEM",
+    "model": "MULTI SYSTEM 2051",
+    "serialNumber": "AAE-36963",
+    "departmentId": "TtfOQmLDZY8nleDM9Tj7",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OR-005",
+    "name": "BLOOD WARMER",
+    "vendor": "BIEGLER MEDIZINE",
+    "model": "BW 585",
+    "serialNumber": "N/A",
+    "departmentId": "TtfOQmLDZY8nleDM9Tj7",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OR-006",
+    "name": "BLOOD WARMER",
+    "vendor": "ASTOTHERM",
+    "model": "ASTOTHERM PLUS",
+    "serialNumber": "DEU5318",
+    "departmentId": "TtfOQmLDZY8nleDM9Tj7",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OR-007",
+    "name": "BP APPRUTUS",
+    "vendor": "FAZZINI",
+    "model": "N/A",
+    "serialNumber": "N/A",
+    "departmentId": "TtfOQmLDZY8nleDM9Tj7",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OR-008",
+    "name": "DIATHERMY MACHINE",
+    "vendor": "ALSA",
+    "model": "EXCELL 250",
+    "serialNumber": "259707/08",
+    "departmentId": "TtfOQmLDZY8nleDM9Tj7",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OR-009",
+    "name": "DIATHERMY MACHINE",
+    "vendor": "ERBE",
+    "model": "V10200S",
+    "serialNumber": "11299953",
+    "departmentId": "TtfOQmLDZY8nleDM9Tj7",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OR-010",
+    "name": "DEFIBRILATOR",
+    "vendor": "GE",
+    "model": "RESPONDER 3000",
+    "serialNumber": "101132289",
+    "departmentId": "TtfOQmLDZY8nleDM9Tj7",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OR-011",
+    "name": "DEFIBRILATOR",
+    "vendor": "NIHON KOHDEN",
+    "model": "CARDIO LIFE",
+    "serialNumber": "2978",
+    "departmentId": "TtfOQmLDZY8nleDM9Tj7",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OR-012",
+    "name": "WARMER",
+    "vendor": "WARM AIR",
+    "model": "HYPER THERMA SYSTEM",
+    "serialNumber": "151-1359954",
+    "departmentId": "TtfOQmLDZY8nleDM9Tj7",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OR-013",
+    "name": "WARMER",
+    "vendor": "WARM AIR",
+    "model": "HYPER THERMA SYSTEM",
+    "serialNumber": "144-1359936",
+    "departmentId": "TtfOQmLDZY8nleDM9Tj7",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OR-014",
+    "name": "INFUSION PUMP",
+    "vendor": "FRESENIUS",
+    "model": "OPTIMA VS UK",
+    "serialNumber": "027230/22383783",
+    "departmentId": "TtfOQmLDZY8nleDM9Tj7",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OR-015",
+    "name": "LIGHT SOURCE ENDO SCOPE",
+    "vendor": "KARL STORZ",
+    "model": "20113320",
+    "serialNumber": "FH 5372",
+    "departmentId": "TtfOQmLDZY8nleDM9Tj7",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OR-016",
+    "name": "OPERATING LAMP",
+    "vendor": "DR MACH",
+    "model": "MACH M3   ",
+    "serialNumber": "08/05684",
+    "departmentId": "TtfOQmLDZY8nleDM9Tj7",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OR-017",
+    "name": "OPERATING LAMP",
+    "vendor": "DR MACH",
+    "model": "MACH M3   ",
+    "serialNumber": "08/05687",
+    "departmentId": "TtfOQmLDZY8nleDM9Tj7",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OR-018",
+    "name": "OPERATING LAMP",
+    "vendor": "DR MACH",
+    "model": "MACH M3   ",
+    "serialNumber": "08/05688",
+    "departmentId": "TtfOQmLDZY8nleDM9Tj7",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OR-019",
+    "name": "OPERATING LAMP",
+    "vendor": "DR MACH",
+    "model": "MACH M3   ",
+    "serialNumber": "08/06019",
+    "departmentId": "TtfOQmLDZY8nleDM9Tj7",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OR-020",
+    "name": "OR  TABEL",
+    "vendor": "EASHMAN",
+    "model": "T20",
+    "serialNumber": "T2AD-BG-2938",
+    "departmentId": "TtfOQmLDZY8nleDM9Tj7",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OR-021",
+    "name": "OR TABEL",
+    "vendor": "EASHMAN",
+    "model": "T20",
+    "serialNumber": "T2AD-BG-2939",
+    "departmentId": "TtfOQmLDZY8nleDM9Tj7",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OR-022",
+    "name": "PATIENT BED",
+    "vendor": "LINET",
+    "model": "ELEGANZA",
+    "serialNumber": "20080044327",
+    "departmentId": "TtfOQmLDZY8nleDM9Tj7",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OR-023",
+    "name": "PATIENT MONITOR",
+    "vendor": "GE  ",
+    "model": "DASH 5000",
+    "serialNumber": "SD008336025GA ",
+    "departmentId": "TtfOQmLDZY8nleDM9Tj7",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OR-024",
+    "name": "PATIENT MONITOR",
+    "vendor": "PHILIPS",
+    "model": "DX550",
+    "serialNumber": "DE671N9475",
+    "departmentId": "TtfOQmLDZY8nleDM9Tj7",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OR-025",
+    "name": "PATIENT MONITOR",
+    "vendor": "PHILIPS",
+    "model": "DX550",
+    "serialNumber": "DE671N8533",
+    "departmentId": "TtfOQmLDZY8nleDM9Tj7",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OR-026",
+    "name": "VITAL SIGNS MONITOR",
+    "vendor": "GE",
+    "model": "DINAMAP V100",
+    "serialNumber": "SDT 09340198SP",
+    "departmentId": "TtfOQmLDZY8nleDM9Tj7",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OR-027",
+    "name": "SUCTION UNIT",
+    "vendor": "k GEMMY",
+    "model": "SU-305P",
+    "serialNumber": "1316231",
+    "departmentId": "TtfOQmLDZY8nleDM9Tj7",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OR-028",
+    "name": "SUCTION UNIT",
+    "vendor": "FAZZINI",
+    "model": "F60",
+    "serialNumber": "80040",
+    "departmentId": "TtfOQmLDZY8nleDM9Tj7",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OR-029",
+    "name": "SUCTION UNIT",
+    "vendor": "FAZZINI",
+    "model": "F60",
+    "serialNumber": "80061",
+    "departmentId": "TtfOQmLDZY8nleDM9Tj7",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OR-030",
+    "name": "SUCTION UNIT",
+    "vendor": "FAZZINI",
+    "model": "F60",
+    "serialNumber": "80133",
+    "departmentId": "TtfOQmLDZY8nleDM9Tj7",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OR-031",
+    "name": "SUCTION UNIT",
+    "vendor": "CA-MI",
+    "model": "NEW ASPIRET",
+    "serialNumber": "53916",
+    "departmentId": "TtfOQmLDZY8nleDM9Tj7",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OR-032",
+    "name": "PULSE OXIMETER",
+    "vendor": "PHILIPS",
+    "model": "SURE SIGN VMI   ",
+    "serialNumber": "NB93600840",
+    "departmentId": "TtfOQmLDZY8nleDM9Tj7",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OR-033",
+    "name": "UV  LIGHT",
+    "vendor": "ANLY ELECTRONIC",
+    "model": "N/A",
+    "serialNumber": "N/A",
+    "departmentId": "TtfOQmLDZY8nleDM9Tj7",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OR-034",
+    "name": "WARMING CABINET",
+    "vendor": "MAC MEDICALS",
+    "model": "N/A",
+    "serialNumber": "N/A",
+    "departmentId": "TtfOQmLDZY8nleDM9Tj7",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OR-035",
+    "name": "WATER DISTILATOR",
+    "vendor": "G.F.L",
+    "model": "2008",
+    "serialNumber": "109695081",
+    "departmentId": "TtfOQmLDZY8nleDM9Tj7",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OR-036",
+    "name": "X RAY FILM VIEWER",
+    "vendor": "AMRAY",
+    "model": "DESIGN",
+    "serialNumber": "08/-6509",
+    "departmentId": "TtfOQmLDZY8nleDM9Tj7",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OR-037",
+    "name": "X RAY FILM VIEWER",
+    "vendor": "AMRAY",
+    "model": "DESIGN",
+    "serialNumber": "08/-6511",
+    "departmentId": "TtfOQmLDZY8nleDM9Tj7",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OR-038",
+    "name": "X RAY FILM VIEWER",
+    "vendor": "RHEIX",
+    "model": "AA-06",
+    "serialNumber": "N/A",
+    "departmentId": "TtfOQmLDZY8nleDM9Tj7",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OR-039",
+    "name": "TOURNIQUET",
+    "vendor": "VBM",
+    "model": "4500EL",
+    "serialNumber": "0310-45480/ELC",
+    "departmentId": "TtfOQmLDZY8nleDM9Tj7",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OR-040",
+    "name": "TOURNIQUET",
+    "vendor": "VBM",
+    "model": "TOURNIQUET 9000",
+    "serialNumber": "1010-09567",
+    "departmentId": "TtfOQmLDZY8nleDM9Tj7",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OR-042",
+    "name": "VITAL SIGN MONITOR",
+    "vendor": "MASIMO",
+    "model": "ROOT",
+    "serialNumber": "2000055494",
+    "departmentId": "TtfOQmLDZY8nleDM9Tj7",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OR-043",
+    "name": "VITAL SIGN MONITOR",
+    "vendor": "MASIMO",
+    "model": "ROOT",
+    "serialNumber": "2000057821",
+    "departmentId": "TtfOQmLDZY8nleDM9Tj7",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OR-044",
+    "name": "SYRING PUMP",
+    "vendor": "FRESENIUS VIAL",
+    "model": "OPTIMA VS UK",
+    "serialNumber": "027230/22383404",
+    "departmentId": "TtfOQmLDZY8nleDM9Tj7",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OR-045",
+    "name": "SYRING PUMP",
+    "vendor": "TOP",
+    "model": "TOP 5300",
+    "serialNumber": "N/A",
+    "departmentId": "TtfOQmLDZY8nleDM9Tj7",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  },
+  {
+    "deviceCode": "OR-046",
+    "name": "INFUSION PUMP",
+    "vendor": "TOP",
+    "model": "TOP 3300",
+    "serialNumber": "CNX34844S",
+    "departmentId": "TtfOQmLDZY8nleDM9Tj7",
+    "ppm": "2025-08-01T00:00:00.000Z",
+    "nextPpm": "2026-02-01T00:00:00.000Z"
+  }
+]

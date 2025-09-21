@@ -1,0 +1,75 @@
+@import "tailwindcss";
+@plugin "daisyui";
+
+/* الثيم الفاتح */
+@plugin "daisyui/theme" {
+    name: "meditrack-light";
+    default: true;
+    color-scheme: light;
+  
+    --font-sans: Inter, ui-sans-serif, system-ui, Segoe UI, Roboto,
+      Helvetica Neue, Arial, Noto Sans, Apple Color Emoji,
+      Segoe UI Emoji, Segoe UI Symbol;
+  
+    /* خلفيات فاتحة ناعمة */
+    --color-base-100: #ffffff; /* أبيض */
+    --color-base-200: #F9FAFB; /* رمادي سماوي فاتح */
+    --color-base-300: #E5E7EB; /* رمادي فاتح */
+    --color-base-content: #111827; /* نص داكن واضح */
+  
+    /* ألوان رئيسية عصرية */
+    --color-primary: #6366F1; /* بنفسجي أزرق */
+    --color-primary-content: #ffffff;
+  
+    --color-secondary: #06B6D4; /* تركوازي سماوي */
+    --color-secondary-content: #ffffff;
+  
+    --color-accent: #10B981; /* أخضر تركوازي */
+    --color-accent-content: #ffffff;
+  
+    --color-neutral: #F3F4F6; /* حيادي فاتح */
+    --color-neutral-content: #1F2937;
+  
+    /* إشعارات */
+    --color-info: #3B82F6; /* أزرق */
+    --color-success: #16A34A; /* أخضر */
+    --color-warning: #F59E0B; /* أصفر برتقالي */
+    --color-error: #EF4444; /* أحمر */
+  }
+  
+
+/* الثيم الداكن */
+@plugin "daisyui/theme" {
+    name: "meditrack-dark";
+    color-scheme: dark;
+  
+    --font-sans: Inter, ui-sans-serif, system-ui, Segoe UI, Roboto,
+      Helvetica Neue, Arial, Noto Sans, Apple Color Emoji,
+      Segoe UI Emoji, Segoe UI Symbol;
+  
+    /* خلفيات غامقة ناعمة */
+    --color-base-100: #1E1E2F; /* أزرق بنفسجي داكن */
+    --color-base-200: #2A2A3D; /* رمادي بنفسجي */
+    --color-base-300: #3B3B4F; /* أغمق */
+    --color-base-content: #F3F4F6; /* نص فاتح مريح */
+  
+    /* ألوان رئيسية عصرية */
+    --color-primary: #818CF8; /* بنفسجي أفتح */
+    --color-primary-content: #1E1E2F;
+  
+    --color-secondary: #22D3EE; /* سماوي تركوازي فاتح */
+    --color-secondary-content: #1E1E2F;
+  
+    --color-accent: #34D399; /* أخضر تركوازي */
+    --color-accent-content: #1E1E2F;
+  
+    --color-neutral: #2D2D40; /* حيادي غامق */
+    --color-neutral-content: #F3F4F6;
+  
+    /* إشعارات */
+    --color-info: #38BDF8; /* أزرق فاتح */
+    --color-success: #4ADE80; /* أخضر فاتح */
+    --color-warning: #FBBF24; /* أصفر ذهبي */
+    --color-error: #F87171; /* أحمر وردي */
+  }
+  
